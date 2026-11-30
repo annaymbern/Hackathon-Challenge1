@@ -3,6 +3,46 @@
 Patricia Cerdà, Helena Collart, Jana Biosca and Anna Ymbern
 This is our logbook. Every time we make an important decision, change direction or find a problem, we write it here: what we believed, what we found, what we decided and why. Newest entries go at the top.
 
+## 30 Nov 2026 (evening)
+### Back to Open Food Facts, and the model finally earns its place
+
+- **What we believed:** the supermarket catalogues were the way to grow.
+- **What we found:** the brief is Open Food Facts, and we had drifted away from it. The supermarket data is good for one thing, prices, and that is how we use it now.
+- **Decided:** products come from Open Food Facts, prices from Mercadona, joined on the barcode.
+
+### The data
+
+- Open Food Facts' search API was down all evening ("page temporarily unavailable"). For big downloads they ask people to use their full daily export anyway, so we read that instead: 4.8 million products, of which **321,356 are sold in Spain** and **56,370 fall in our 28 categories**.
+- **Only 1,505 of Mercadona's 3,523 food products are in Open Food Facts.** That surprised us. For the other 2,018 we take the product from Mercadona's own listing, and the app says so on each one.
+- **Result: 59,338 products, 3,791 with a price.** We started this project with 8.
+- Open Prices, the Open Food Facts price database, has only 1,153 prices for Spain. It still adds 268 products from shops we have no other data for (Bonpreu, Lidl, Carrefour, Consum).
+
+### The comparison
+
+1,000 products held out of training. A suggestion is right if Open Food Facts files it as the same kind of product:
+
+| Method | Precision@3 |
+|---|---|
+| Shared word count (declared baseline) | 43.2% |
+| Jaccard | 56.1% |
+| TF-IDF on pieces of words | 59.0% |
+| Pretrained embeddings | 51.8% |
+| Our yogurt model | 51.3% |
+| **Finetuned on the 28 categories** | **68.2%** |
+| Half TF-IDF, half finetuned | 66.9% |
+
+- **The pretrained model loses to TF-IDF**, and our yogurt model does not help outside yogurts. Finetuning is what makes the difference: +16 points over the pretrained model.
+- **Our Work 3 rule** (beat the baseline by 10 points): +25 over shared word count. Against the strongest method with no AI, TF-IDF, it is +9.2, just under 10. The two intervals do not overlap (65.9–70.5 against 56.6–61.1), so the gain is real, but we are not going to round it up.
+- **Where it still fails:** on the OpenCesta pairs, where "different" means one word changes the product (integral rice against white, Greek yogurt against plain), the finetuned model scores an AUC of 0.59 and TF-IDF 0.77. The model knows what kind of product something is; it blurs the one word that changes it.
+- **Decided:** the app averages the two. It costs 1.3 points on the first test and gains 0.14 AUC on the second. We chose the 50/50 split before looking at the results, so it is not tuned to the test.
+
+### The app
+
+- It now searches the whole catalogue: pick an aisle, type a product, see the closest ones with Mercadona's price per kilo and the saving.
+- The vectors for all 24,391 products are saved in the repo (17 MB), so the app runs without downloading any model. The yogurt version is still in `app/yogurts.py`.
+- It shows Nutri-Score and Eco-Score when Open Food Facts has them, which is the environmental side of the brief.
+- **A failure we will show on purpose:** search Hojiblanca extra virgin olive oil and the top suggestion is plain olive oil, which is a different product. It is the same mistake the OpenCesta pairs measure.
+
 ## 30 Nov 2026
 ### From 300 yogurts to the whole supermarket
 
