@@ -20,6 +20,9 @@ data/*.duckdb
 !data/catalog_split.csv
 !data/off_spain.parquet
 !data/off_spain.report.json
+!data/products.parquet
+!data/products.report.json
+!data/off_split.csv
 !data/own_brands.csv
 
 

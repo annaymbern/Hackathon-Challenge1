@@ -1,0 +1,114 @@
+{
+  "products": 59338,
+  "from_open_food_facts": 57320,
+  "from_mercadona_only": 2018,
+  "mercadona_subcategories_mapped_to_our_categories": 70,
+  "with_ingredients": 23167,
+  "with_price": 3791,
+  "with_price_per_kilo": 3672,
+  "price_from_mercadona": 3523,
+  "price_from_open_prices_only": 268,
+  "with_aisle": 59338,
+  "per_category": {
+    "Aceite, especias y salsas": {
+      "products": 8091,
+      "priced": 187,
+      "priced_with_ingredients": 139
+    },
+    "Agua y refrescos": {
+      "products": 1000,
+      "priced": 263,
+      "priced_with_ingredients": 152
+    },
+    "Aperitivos": {
+      "products": 5972,
+      "priced": 202,
+      "priced_with_ingredients": 153
+    },
+    "Arroz, legumbres y pasta": {
+      "products": 2691,
+      "priced": 115,
+      "priced_with_ingredients": 90
+    },
+    "Azúcar, caramelos y chocolate": {
+      "products": 4349,
+      "priced": 215,
+      "priced_with_ingredients": 178
+    },
+    "Bebé": {
+      "products": 37,
+      "priced": 37,
+      "priced_with_ingredients": 26
+    },
+    "Bodega": {
+      "products": 320,
+      "priced": 320,
+      "priced_with_ingredients": 58
+    },
+    "Cacao, café e infusiones": {
+      "products": 2497,
+      "priced": 119,
+      "priced_with_ingredients": 91
+    },
+    "Carne": {
+      "products": 517,
+      "priced": 250,
+      "priced_with_ingredients": 129
+    },
+    "Cereales y galletas": {
+      "products": 5927,
+      "priced": 148,
+      "priced_with_ingredients": 131
+    },
+    "Charcutería y quesos": {
+      "products": 9136,
+      "priced": 399,
+      "priced_with_ingredients": 284
+    },
+    "Congelados": {
+      "products": 3580,
+      "priced": 265,
+      "priced_with_ingredients": 192
+    },
+    "Conservas, caldos y cremas": {
+      "products": 2530,
+      "priced": 149,
+      "priced_with_ingredients": 121
+    },
+    "Fruta y verdura": {
+      "products": 170,
+      "priced": 170,
+      "priced_with_ingredients": 70
+    },
+    "Huevos, leche y mantequilla": {
+      "products": 2874,
+      "priced": 165,
+      "priced_with_ingredients": 123
+    },
+    "Marisco y pescado": {
+      "products": 79,
+      "priced": 79,
+      "priced_with_ingredients": 54
+    },
+    "Panadería y pastelería": {
+      "products": 4320,
+      "priced": 340,
+      "priced_with_ingredients": 267
+    },
+    "Pizzas y platos preparados": {
+      "products": 127,
+      "priced": 127,
+      "priced_with_ingredients": 93
+    },
+    "Postres y yogures": {
+      "products": 3632,
+      "priced": 177,
+      "priced_with_ingredients": 162
+    },
+    "Zumos": {
+      "products": 1489,
+      "priced": 64,
+      "priced_with_ingredients": 54
+    }
+  }
+}
