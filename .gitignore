@@ -17,6 +17,8 @@ data/*.duckdb
 !data/supermarkets.parquet
 !data/supermarkets.provenance.json
 !data/external_pairs.csv
+!data/off_spain.parquet
+!data/off_spain.report.json
 !data/own_brands.csv
 
 
@@ -24,3 +26,6 @@ data/*.duckdb
 .vscode/
 .idea/
 .DS_Store
+
+# Per-category download checkpoints: rebuilt by src/build_catalog.py
+data/off_catalog/
