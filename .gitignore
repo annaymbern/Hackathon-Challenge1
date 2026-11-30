@@ -17,6 +17,7 @@ data/*.duckdb
 !data/supermarkets.parquet
 !data/supermarkets.provenance.json
 !data/external_pairs.csv
+!data/catalog_split.csv
 !data/off_spain.parquet
 !data/off_spain.report.json
 !data/own_brands.csv

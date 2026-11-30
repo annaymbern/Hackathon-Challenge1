@@ -12,5 +12,12 @@
     "ci_high":0.5673629142,
     "auc_equivalent_vs_different":0.5395124717,
     "ranks_classes_in_order":false
+  },
+  "tfidf_char":{
+    "auc_match_vs_different":0.7686675609,
+    "ci_low":0.6989687928,
+    "ci_high":0.8367864765,
+    "auc_equivalent_vs_different":0.84138322,
+    "ranks_classes_in_order":true
   }
 }

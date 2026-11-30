@@ -106,6 +106,20 @@ def score_jaccard(left, right):
     return np.array(scores, dtype=float)
 
 
+def score_tfidf(left, right):
+    """Character pieces weighted by rarity, the same as in catalog_benchmark.py.
+
+    Fitted on the names of both sides of every pair, so the weights come from
+    this vocabulary and not from the labels, which it never sees."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from textprep import clean
+    vectorizer = TfidfVectorizer(analyzer='char_wb', ngram_range=(3, 5), sublinear_tf=True,
+                                 preprocessor=clean, min_df=1)
+    both = vectorizer.fit_transform(list(left) + list(right))
+    a, b = both[:len(left)], both[len(left):]
+    return np.asarray(a.multiply(b).sum(axis=1)).ravel()
+
+
 def _embedding_scorer(model_name):
     def score(left, right):
         from similarity import embed
@@ -147,13 +161,18 @@ def bootstrap_interval(scores, labels, rounds=BOOTSTRAP_ROUNDS, seed=SEED):
 
 
 def available_methods(include_models):
-    methods = {'word_overlap': score_word_overlap, 'jaccard': score_jaccard}
+    methods = {'word_overlap': score_word_overlap, 'jaccard': score_jaccard,
+               'tfidf_char': score_tfidf}
     if include_models:
         from similarity import DEFAULT_MODEL, finetuned_model_name
         methods['embeddings'] = _embedding_scorer(DEFAULT_MODEL)
         finetuned = finetuned_model_name()
         if finetuned:
             methods['embeddings_finetuned'] = _embedding_scorer(finetuned)
+        from catalog_benchmark import catalog_model_name
+        catalogue_model = catalog_model_name()
+        if catalogue_model:
+            methods['embeddings_finetuned_catalog'] = _embedding_scorer(catalogue_model)
     return methods
 
 
