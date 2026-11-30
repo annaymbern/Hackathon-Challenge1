@@ -54,7 +54,26 @@ def build_split(products, test_fraction=TEST_FRACTION, path=SPLIT_PATH, seed=RAN
     """
     path = Path(path)
     if path.exists():
-        return pd.read_csv(path, dtype={'barcode': str})
+        saved = pd.read_csv(path, dtype={'barcode': str})
+        known = set(saved['barcode'].astype(str).str.strip())
+        current = set(products['barcode'].astype(str).str.strip())
+        missing = current - known
+        if missing:
+            # Silently reusing the old split would drop every new product out
+            # of both training and testing, and the benchmark would still print
+            # a number as if nothing had happened. Rebuilding it quietly is no
+            # better: the numbers in our log were measured on the old split, so
+            # a new one makes them incomparable without anybody noticing.
+            raise SystemExit(
+                f'{path} covers {len(known)} products but the dataset now has '
+                f'{len(current)}, so {len(missing)} would be left out of both '
+                'training and testing.\n\n'
+                'The dataset changed, so the old split no longer applies and '
+                'any number measured against it stops being comparable.\n'
+                f'Delete {path.name} to build a new one, retrain, and rerun the '
+                'benchmark. Note in the log that the figures came from a '
+                'different dataset than the earlier ones.')
+        return saved
 
     rng = np.random.default_rng(seed)
     tagged = np.array(products.index[products['types'].apply(bool)].tolist())
