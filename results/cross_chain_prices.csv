@@ -1,0 +1,477 @@
+﻿kind,method,brand,mercadona_sku,dia_sku,mercadona_name,mercadona_price_per_unit_safe,mercadona_unit,dia_name,dia_price_per_unit_safe,dia_unit,dia_vs_mercadona_pct
+same product,brand-size-name,Hellmann's,35840,101007,Mayonesa Hellmann's,5.889,L,Mayonesa Hellmann's 450 ml,6.56,L,11.394124639157743
+same product,brand-size-name,Schweppes,27488,56781,Tónica Zero Schweppes,2.91,L,Tónica zero Schweppes 330 ml,2.91,L,0.0
+same product,brand-size-name,Luengo,13926,282304,Soja texturizada Luengo,13.5,kg,Soja texturizada Luengo 200 g,13.45,kg,-0.37037037037037646
+same product,brand-size-name,El Pavo,52889,45244,Placas para canelones El Pavo,10.8,kg,Placas para canelones El pavo 125 g,10.8,kg,0.0
+same product,brand-size-name,Valor,12130,109821,Chocolate puro Valor con almendras enteras,19.8,kg,Chocolate puro con almendras enteras Valor 250 g,19.8,kg,0.0
+same product,brand-size-name,Nestlé,12562,216,Chocolate con leche extrafino Nestlé,12.0,kg,Chocolate con leche Nestlé Extrafino 125 g,12.0,kg,0.0
+same product,brand-size-name,Valor,12107,140040,Chocolate con leche Valor almendras enteras,19.8,kg,Chocolate con leche con almendras enteras Valor 250 g,19.8,kg,0.0
+same product,brand-size-name,Nocilla,16264,101751,Crema al cacao con avellanas Nocilla original,8.195,kg,Crema de cacao con avellanas original Nocilla 360 g,11.08,kg,35.20439292251372
+same product,brand-size-name,Heineken,27100,12517,Cerveza Heineken,2.788,L,Cerveza Heineken 33 cl,2.09,L,-25.03586800573888
+same product,brand-size-name,Amstel,66445,5396,Cerveza Amstel,1.849,L,Cerveza Amstel 33 cl,2.3,L,24.391563007030825
+same product,brand-size-name,Alhambra,66518,303032,Cerveza reserva 1925 Alhambra,4.516,L,Cerveza reserva 1925 Alhambra 33 cl,3.27,L,-27.59078830823738
+same product,brand-size-name,El Águila,27456,293649,Cerveza El Águila sin filtrar,2.697,L,Cerveza sin filtrar El Águila 33 cl,2.85,L,5.672969966629582
+same product,brand-size-name,Mahou,67026,237317,"Cerveza 0,0% sin alcohol tostada Mahou",3.485,L,"Cerveza tostada 0,0% alcohol Mahou 33 cl",2.7,L,-22.525107604017215
+same product,brand-size-name,Estrella Galicia,26999,133106,"Cerveza 0,0% sin alcohol Estrella Galicia",2.64,L,"Cerveza 0,0% alcohol Estrella Galicia pack 6 x 25 cl",2.66,L,0.7575757575757569
+same product,brand-size-name,Mahou,11621,308081,"Cerveza sin gluten 0,0% sin alcohol tostada Mahou",2.607,L,"Cerveza tostada 0,0% alcohol sin gluten Mahou 33 cl",2.61,L,0.11507479861909697
+same product,brand-size-name,El Gaitero,28811,187062,Sidra El Gaitero,3.734,L,Sidra El Gaitero 75 cl,3.92,L,4.981253347616499
+same product,brand-size-name,Jaume Serra,28908,116160,Cava brut nature Jaume Serra,5.267,L,Cava brut nature Jaume Serra 75 cl,5.27,L,0.05695842035313703
+same product,brand-size-name,Don Simón,66747,112380,Tinto de verano limón Don Simón,1.0,L,Tinto de verano con limón Don Simón 1.5 L,1.0,L,0.0
+same product,brand-size-name,Don Simón,66105,154918,Vino blanco Don Simón,1.7,L,Vino blanco Don Simón 1 L,1.7,L,0.0
+same product,brand-size-name,El Coto,66324,161480,Vino blanco El Coto DO Rioja,5.267,L,Vino blanco D.O. Rioja El coto 75 cl,5.27,L,0.05695842035313703
+same product,brand-size-name,Diamante,66352,70959,Vino blanco semidulce Diamante DO Rioja,5.867,L,Vino blanco semidulce D.O. Rioja Diamante 75 cl,6.2,L,5.675813874211699
+same product,brand-size-name,Don Simón,66107,35430,Vino tinto Don Simón,1.7,L,Vino tinto Don Simón 1 L,1.7,L,0.0
+same product,brand-size-name,El Coto,66320,102921,Vino tinto crianza El Coto DO Rioja,7.934,L,Vino tinto crianza D.O. Rioja El Coto 75 cl,7.93,L,-0.05041593143434442
+same product,brand-size-name,Coto de Imaz,66346,134741,Vino tinto reserva Coto de Imaz DO Rioja,10.6,L,Vino tinto reserva D.O. Rioja Coto de Imaz 75 cl,10.6,L,0.0
+same product,brand-size-name,Bonka,11753,119950,Café molido natural Bonka,13.0,kg,Café molido natural Bonka 250 g,16.2,kg,24.615384615384617
+same product,brand-size-name,Kellogg's,9210,19372,Cereales copos de maíz Corn Flakes Kellogg's,6.0,kg,Cereales copos de maíz corn flakes Kellogg's Corn Flakes 500 g,6.0,kg,0.0
+same product,brand-size-name,Asturiana,10531,17548P6,Leche semidesnatada Asturiana,1.17,L,Leche semidesnatada Asturiana pack 6 x 1 L,1.17,L,0.0
+same product,brand-size-name,Asturiana,10712,17548,Leche semidesnatada Asturiana,1.17,L,Leche semidesnatada Asturiana 1 L,1.17,L,0.0
+same product,brand-size-name,Asturiana,10532,16066P6,Leche desnatada Asturiana,1.13,L,Leche desnatada Asturiana pack 6 x 1 L,1.13,L,0.0
+same product,brand-size-name,Asturiana,10801,16066,Leche desnatada Asturiana,1.13,L,Leche desnatada Asturiana 1 L,1.13,L,0.0
+same product,brand-size-name,Asturiana,10530,16065P6,Leche entera Asturiana,1.29,L,Leche entera Asturiana pack 6 x 1 L,1.29,L,0.0
+same product,brand-size-name,Asturiana,10617,16065,Leche entera Asturiana,1.29,L,Leche entera Asturiana 1 L,1.29,L,0.0
+same product,brand-size-name,Buitoni,63440,545,Masa para empanadillas y postres Buitoni,7.813,kg,Masa para empanadillas y postres Buitoni 160 g,8.0,kg,2.3934468194035663
+same product,brand-size-name,KH-7,23801,283410,Quitagrasas KH-7,4.744,L,Quitagrasas KH-7 780 ml,4.74,L,-0.0843170320404596
+same product,brand-size-name,San Miguel,27187,29359,"Cerveza 0,0% sin alcohol San Miguel",1.96,L,"Cerveza 0,0% alcohol San Miguel pack 6 x 25 cl",2.39,L,21.93877551020409
+same product,brand-size-name,Borsao,67024,132859,Vino tinto Borsao DO Campo de Borja,3.0,L,Vino tinto D.O. Campo de Borja Borsao 75 cl,4.33,L,44.333333333333336
+same product,brand-size-name,Heineken,27114,38339,Cerveza Heineken,2.48,L,Cerveza Heineken pack 6 x 25 cl,2.53,L,2.0161290322580516
+same product,brand-size-name,Mahou,66027,1722,Cerveza clásica Mahou,1.819,L,Cerveza clásica Mahou pack 12 x 33 cl,1.87,L,2.8037383177570208
+same product,brand-size-name,Danone,20057,204986,Yogur sabor coco Danone,2.084,kg,Yogur sabor coco Danone 4 x 125 g,2.08,kg,-0.19193857965451588
+same product,brand-size-name,Don Simón,66944,66989,Sangría Don Simón,1.234,L,Sangría Don Simón 1.5 L,1.53,L,23.987034035656407
+same product,brand-size-name,Mahou,27178,14752,Cerveza clásica Mahou,2.394,L,Cerveza clásica Mahou 33 cl,2.39,L,-0.1670843776106934
+same product,brand-size-name,Asturiana,10504,74720P6,Leche entera Asturiana,1.314,L,Leche entera Asturiana pack 6 x 1.5 L,1.31,L,-0.30441400304414
+same product,brand-size-name,Asturiana,10505,5716P6,Leche semidesnatada Asturiana,1.194,L,Leche semidesnatada Asturiana pack 6 x 1.5 L,1.19,L,-0.335008375209378
+same product,brand-size-name,Asturiana,10502,5716,Leche semidesnatada Asturiana,1.194,L,Leche semidesnatada Asturiana botella 1.5 L,1.19,L,-0.335008375209378
+same product,brand-size-name,Asturiana,10599,74722,Leche desnatada Asturiana,1.154,L,Leche desnatada Asturiana botella 1.5 L,1.15,L,-0.34662045060658286
+same product,brand-size-name,Asturiana,10506,74720,Leche entera Asturiana,1.314,L,Leche entera Asturiana botella 1.5 L,1.31,L,-0.30441400304414
+same product,brand-size-name,Asturiana,10516,74722P6,Leche desnatada Asturiana,1.154,L,Leche desnatada Asturiana pack 6 x 1.5 L,1.15,L,-0.34662045060658286
+same product,brand-size-name,Kellogg's,35987,130840,Cereales de arroz inflado Choco Krispies Kellogg's con chocolate,6.786,kg,Cereales de arroz inflado Kellogg's Choco Krispies 420 g,8.69,kg,28.057765988800476
+same product,brand-size-name,Nocilla,16265,101748,Crema al cacao y leche con avellanas Nocilla,8.195,kg,Crema de cacao y leche de avellanas dúo Nocilla 360 g,11.08,kg,35.20439292251372
+same product,brand-size-name,Gallina blanca,18151,297553,Caldo de pollo con jamón ibérico Gourmet Gallina blanca,1.95,L,Caldo gourmet de pollo con jamón Gallina Blanca 1 L,1.95,L,0.0
+same product,brand-size-name,Alpro,52513,248783,Postre de soja sabor natural con coco Alpro,5.75,kg,Postre natural de soja con coco Alpro 400 g,5.73,kg,-0.3478260869565153
+same product,brand-size-name,Señorío de los Llanos,35730,16810,Vino tinto tempranillo crianza Señorío de los Llanos DO Valdepeñas,2.667,L,Vino tinto crianza D.O. Valdepeñas Señorío de Los Llanos 75 cl,2.85,L,6.861642294713177
+same product,brand-size-name,San Pellegrino,27894,146199P6,Agua mineral con gas grande San Pellegrino,1.39,L,Agua mineral con gas San Pellegrino pack 6 x 1 L,1.39,L,0.0
+same product,brand-size-name,San Pellegrino,27893,146199,Agua mineral con gas grande San Pellegrino,1.39,L,Agua mineral con gas San Pellegrino 1 L,1.39,L,0.0
+same product,brand-size-name,Fonter,27598,47769P6,Agua mineral con gas grande Fonter,1.0,L,Agua mineral con gas Fonter pack 6 x 1 L,1.04,L,4.0000000000000036
+same product,brand-size-name,Fonter,27597,47769,Agua mineral con gas grande Fonter,1.0,L,Agua mineral con gas Fonter 1 L,1.04,L,4.0000000000000036
+same product,brand-size-name,Coca-Cola,26997,250112,Refresco Coca-Cola zero azúcar zero cafeína,2.364,L,Coca-Cola zero azúcar zero cafeína 12 x 330 ml,2.94,L,24.365482233502544
+same product,brand-size-name,Coca-Cola,27559,126847,Refresco Coca-Cola zero azúcar zero cafeína,3.0,L,Coca-Cola zero azúcar zero cafeína 330 ml,3.0,L,0.0
+same product,brand-size-name,Nescafé,11136,234,Café soluble natural Nescafé classic,39.75,kg,Café soluble natural Nescafé 200 g,40.45,kg,1.7610062893081757
+same product,brand-size-name,Nescafé,11111,1727,Café soluble natural Nescafé classic,49.5,kg,Café soluble natural Nescafé 100 g,49.9,kg,0.8080808080808133
+same product,brand-size-name,Nescafé,11101,233,Café soluble descafeinado Nescafé classic,39.75,kg,Café soluble descafeinado Nescafé 200 g,40.45,kg,1.7610062893081757
+same product,brand-size-name,Nescafé,11104,1725,Café soluble descafeinado Nescafé classic,49.5,kg,Café soluble descafeinado Nescafé 100 g,49.9,kg,0.8080808080808133
+same product,brand-size-name,La vaca que ríe,51068,88287,Queso fundido con palitos La vaca que ríe,18.572,kg,Queso fundido con palitos de pan La Vaca que ríe 140 g,18.57,kg,-0.010768899418478473
+same product,brand-size-name,Gallina Blanca,8044,530,Sopa de pollo Gallina Blanca con fideos finos,11.972,kg,Sopa de pollo con fideos Gallina Blanca 71 g,11.97,kg,-0.016705646508508032
+same product,brand-size-name,Gallina blanca,18499,180486,Caldo de pescado con bogavante Gourmet Gallina blanca,1.95,L,Caldo gourmet de pescado Gallina Blanca 1 L,1.95,L,0.0
+same product,brand-size-name,Alpro,8179,274008,Postre de soja sabor arándanos Alpro,5.75,kg,Postre de soja con arándanos Alpro 400 g,5.73,kg,-0.3478260869565153
+same product,brand-size-name,Coca-Cola,17707,276989,Refresco Coca-Cola zero azúcar zero cafeína,0.8,L,"Coca-Cola zero azúcar zero cafeína 1,25 L",1.35,L,68.75
+same product,brand-size-name,Coca-Cola,27462,124639,Refresco Coca-Cola zero azúcar zero cafeína,1.095,L,Coca-Cola zero azúcar zero cafeína 2 L,1.18,L,7.762557077625565
+same product,brand-size-name,Coca-Cola,28180,250113,Refresco Coca-Cola zero azúcar zero cafeína,1.045,L,Coca-Cola zero azúcar zero cafeína 2 x 2 L,1.13,L,8.133971291866015
+same product,brand-size-name,Dodot,52879,257079,Pañales bebé talla 3 Dodot Sensitive de 6-10 kg,0.392,unit,Pañales 6-10 kg talla 3 Dodot Sensitive 56 unidades,0.39,unit,-0.5102040816326481
+same product,brand-size-name,Dodot,47287,297264,Pañales bebé talla 2 Dodot Sensitive de 4-8 kg,0.362,unit,Pañales 4-8 kg talla 2 Dodot Sensitive 58 unidades,0.36,unit,-0.5524861878453025
+same product,brand-size-name,Gillette,17618,288475,Maquinilla de afeitar recargable Gillette Labs Body + Intimate 2 hojas,9.7,unit,Maquinilla de afeitar body intimate Gillette Labs 1 unidad,16.9,unit,74.22680412371135
+same product,brand-size-name,Pantene,35614,168171,Ampollas tratamiento intensivo Repara & Protege Pantene cabello dañado,1.417,unit,Ampollas tratamiento intensivo repara y protege Pantene 3 unidades,1.06,unit,-25.194071983062805
+same product,brand-size-name,Bezoya,27314,44302P6,Agua mineral grande Bezoya,0.5,L,"Agua mineral Bezoya pack 6 x 1,5 L",0.5,L,0.0
+same product,brand-size-name,Bezoya,27230,44302,Agua mineral grande Bezoya,0.5,L,"Agua mineral Bezoya 1,5 L",0.5,L,0.0
+same product,brand-size-name,Lanjarón,27291,47768P6,Agua mineral grande Lanjarón,0.4,L,"Agua mineral Lanjarón pack 6 x 1,5 L",0.48,L,19.999999999999996
+same product,brand-size-name,Lanjarón,27216,47768,Agua mineral grande Lanjarón,0.42,L,"Agua mineral Lanjarón 1,5 L",0.48,L,14.28571428571428
+same product,brand-size-name,Coca-Cola,27426,79802,Refresco Coca-Cola zero azúcar,2.728,L,Coca-Cola zero azúcar 12 x 330 ml,2.94,L,7.771260997067442
+same product,brand-size-name,Coca-Cola,27414,28235,Refresco Coca-Cola zero azúcar,3.0,L,Coca-Cola zero azúcar 330 ml,3.0,L,0.0
+same product,brand-size-name,Coca-Cola,27449,82492,Refresco Coca-Cola zero azúcar,1.045,L,Coca-Cola zero azúcar 2 x 2 L,1.09,L,4.306220095693791
+same product,brand-size-name,Coca-Cola,9887,280018,Refresco Coca-Cola zero azúcar,1.32,L,"Coca-Cola zero azúcar 2 x 1,25 L",1.32,L,0.0
+same product,brand-size-name,Coca-Cola,29361,83180,Refresco Coca-Cola zero azúcar,3.2,L,Coca-Cola zero azúcar 500 ml,3.2,L,0.0
+same product,brand-size-name,El Pavo,6856,39200,Placas para lasaña precocidas El Pavo,8.25,kg,Placas para lasaña El pavo 200 g,8.25,kg,0.0
+same product,brand-size-name,Huesitos,12526,91974,Barritas de barquillo Huesitos bañadas de chocolate con leche,9.75,kg,Barritas de barquillo recubierta de chocolate con leche Huesitos 200 g,12.5,kg,28.205128205128215
+same product,brand-size-name,Nestlé,8920,24020,Surtido bombones Caja Roja Nestlé,28.283,kg,Bombones Nestlé Caja Roja 198 g,35.1,kg,24.102817947176746
+same product,brand-size-name,Suchard,8950,184619,Turrón de chocolate Suchard,17.174,kg,Turrón de chocolate con oreo Suchard 230 g,21.7,kg,26.35379061371841
+same product,brand-size-name,El Águila,9777,259406,"Cerveza 0,0% sin alcohol El Águila sin filtrar",2.697,L,Cerveza sin filtrar El Águila 33 cl,2.85,L,5.672969966629582
+same product,brand-size-name,Burgo de Arias,51044,37869,Queso fresco de vaca Burgo de Arias,15.741,kg,Queso fresco Burgo de Arias 3 x 72 g,15.74,kg,-0.006352836541512197
+same product,brand-size-name,Burgo de Arias,51043,57737,Queso fresco 0% MG de vaca Burgo de Arias,15.741,kg,Queso fresco 0% M.G. Burgo de Arias 3 x 72 g,15.74,kg,-0.006352836541512197
+same product,brand-size-name,Gallina Blanca,7024,150913,Caldo de pollo casero Gallina Blanca,2.3,L,Caldo de pollo Gallina Blanca 1 L,2.3,L,0.0
+same product,brand-size-name,Gallina blanca,18480,189160,Caldo de verduras casero Gallina blanca,1.8,L,Caldo de verduras Gallina Blanca 1 L,1.8,L,0.0
+same product,brand-size-name,Puleva,10281,121677P6,Bebida láctea Omega 3 Puleva con nueces y leche desnatada,1.69,L,Bebida láctea omega 3 con nueces Puleva pack 6 x 1 L,1.95,L,15.384615384615397
+same product,brand-size-name,Puleva,10282,121677,Bebida láctea Omega 3 Puleva con nueces y leche desnatada,1.69,L,Bebida láctea omega 3 con nueces Puleva 1 L,1.95,L,15.384615384615397
+same product,brand-size-name,Inés Rosales,82908,136186,Tortas de aceite Inés Rosales,11.945,kg,Tortas de aceite de oliva Inés Rosales 180 g,11.94,kg,-0.04185851820845965
+same product,brand-size-name,Buitoni,9860,305492,Masa gruesa para empanadas Buitoni estilo Argentino,6.858,kg,Masa gruesa para empanadillas estilo argentino Buitoni 350 g,6.83,kg,-0.40828229804606986
+same product,brand-size-name,Puleva,10043,81206,Batido de chocolate 90% leche Puleva,2.0,L,Batido de chocolate Puleva 6 x 200 ml,2.29,L,14.500000000000002
+same product,brand-size-name,Coca-Cola,13816,81844,Refresco Coca-Cola zero azúcar,1.352,L,"Coca-Cola zero azúcar 1,25 L",1.35,L,-0.14792899408283544
+same product,brand-size-name,Coca-Cola,27445,28236,Refresco Coca-Cola zero azúcar,1.095,L,Coca-Cola zero azúcar 2 L,1.18,L,7.762557077625565
+same product,brand-size-name,Solán de Cabras,27327,56684P6,Agua mineral grande Solán de Cabras,0.567,L,"Agua mineral Solán de Cabras pack 6 x 1,5 L",0.57,L,0.5291005291005346
+same product,brand-size-name,Solán de Cabras,27356,56684,Agua mineral grande Solán de Cabras,0.567,L,"Agua mineral Solán de Cabras 1,5 L",0.57,L,0.5291005291005346
+same product,brand-size-name,Font Vella,27350,85P6,Agua mineral grande Font Vella,0.447,L,"Agua mineral Font Vella pack 6 x 1,5 L",0.49,L,9.619686800894844
+same product,brand-size-name,Durex,77427,264897,Preservativos natural Durex,0.592,unit,Preservativos natural comfort Durex 12 unidades,0.59,unit,-0.33783783783783994
+same product,brand-size-name,Font Vella,27204,85,Agua mineral grande Font Vella,0.46,L,"Agua mineral Font Vella 1,5 L",0.49,L,6.521739130434767
+same product,brand-size-name,Dodot,11556,298680,Pañales bebé talla 6 Dodot de 13-18 kg,0.395,unit,Pañales 14-19 kg talla 6 Dodot 48 unidades,0.39,unit,-1.2658227848101222
+same product,brand-size-name,Dodot,35391,290891,Pañales bebé talla 5 Dodot de 11-16 kg,0.351,unit,Pañales 12-17 kg talla 5 Dodot 56 unidades,0.34,unit,-3.1339031339031265
+same product,brand-size-name,Dodot,35390,290892,Pañales bebé talla 4 Dodot de 9-14 kg,0.327,unit,Pañales 10-15 kg talla 4 Dodot 62 unidades,0.31,unit,-5.198776758409796
+same product,brand-size-name,Marcilla,11847,161808,Café molido mezcla Marcilla gran aroma,17.8,kg,Café molido mezcla Marcilla 250 g,18.2,kg,2.2471910112359383
+same product,brand-size-name,Puleva,10146,30052P6,Bebida láctea Omega 3 Puleva con leche desnatada,1.69,L,Leche desnatada omega 3 Puleva pack 6 x 1 L,1.89,L,11.834319526627212
+same product,brand-size-name,Puleva,10884,30052,Bebida láctea Omega 3 Puleva con leche desnatada,1.69,L,Leche desnatada omega 3 Puleva 1 L,1.89,L,11.834319526627212
+same product,brand-size-name,Gillette,15565,271814,Maquinilla depilación recargable Gillette Venus 3 hojas Comfortglide,7.95,unit,Maquinilla depilación comfortglide breeze Gillette Venus 1 unidad,7.99,unit,0.5031446540880502
+same product,brand-size-name,Alpro,21369,278516,Postre de soja sabor mango Alpro sin azúcares añadidos,6.5,kg,Postre de soja sabor mango sin azúcar Alpro 400 g,5.75,kg,-11.538461538461542
+same product,brand-size-name,Coca-Cola,27406,696,Refresco Coca-Cola light,3.0,L,Coca-Cola light 330 ml,3.0,L,0.0
+same product,brand-size-name,Schweppes,27667,47500,Tónica original Schweppes,2.91,L,Tónica Schweppes 330 ml,2.91,L,0.0
+same product,brand-size-name,Kas,28435,60725,Bitter Kas sin alcohol,3.0,L,Bitter Kas 330 ml,3.0,L,0.0
+same product,brand-size-name,Schweppes,16461,72661,Tónica original Schweppes,1.6,L,Tónica Schweppes 1 L,1.99,L,24.374999999999993
+same product,brand-size-name,Antonio,19958,310338,Berenjenas de Almagro aliñada Antonio,10.258,kg,Berenjena de Almagro aliñada Antonio 350 g,10.26,kg,0.019496977968413987
+same product,brand-size-name,Milka,12016,12964,Chocolate con leche Milka galleta,13.167,kg,Chocolate con leche relleno de galleta choco-swing Milka 300 g,14.27,kg,8.377003113845216
+same product,brand-size-name,Hero Solo,9058,1024,Papilla verduritas con pollo y ternera Hero Solo +6 meses,7.66,kg,Puré de verduritas con pollo y ternera Hero Solo 235 g,7.66,kg,0.0
+same product,brand-size-name,Nativa,9407,108337,Leche de continuación en polvo 2 Nativa Nestlé,13.438,kg,Leche infantil en polvo de continuación 6 a 12 meses 2 Nativa 800 g,16.19,kg,20.479237981842545
+same product,brand-size-name,Nidina,9408,107434,Leche de continuación en polvo 2 Nidina Nestlé,22.438,kg,Leche infantil en polvo de continuación +6 meses 2 Nidina 800 g,21.94,kg,-2.2194491487654733
+same product,brand-size-name,Nestlé,18498,315067,Papilla 8 cereales con miel Nestlé +6 meses,9.375,kg,Papilla de 8 cereales con miel 0% azúcares añadidos Nestlé 480 g,11.02,kg,17.546666666666667
+same product,brand-size-name,San Miguel,27103,14746,Cerveza especial San Miguel,1.516,L,Cerveza San Miguel 33 cl,1.88,L,24.010554089709757
+same product,brand-size-name,Estrella Galicia,27357,24286,Cerveza especial Estrella Galicia,2.394,L,Cerveza Estrella Galicia 33 cl,2.73,L,14.035087719298245
+same product,brand-size-name,Estrella Galicia,66587,10681,Cerveza especial Estrella Galicia,2.44,L,Cerveza Estrella Galicia pack 12 x 25 cl,2.65,L,8.606557377049185
+same product,brand-size-name,1906,67092,125144,Cerveza extra 1906 reserva especial,3.879,L,Cerveza reserva 1906 33 cl,3.67,L,-5.3879865944831185
+same product,brand-size-name,Corona,52724,308080,Cerveza Corona,4.213,L,"Cerveza 0,0% alcohol Corona 33 cl",3.52,L,-16.4490861618799
+same product,brand-size-name,J&B,28613,947,Whisky escocés J&B,15.643,L,Whisky J&B 70 cl,17.07,L,9.122291120629033
+same product,brand-size-name,Tulipán,86505,275561,Margarina Tulipán Original,7.25,kg,Margarina Tulipán 400 g,7.23,kg,-0.27586206896551557
+same product,brand-size-name,Wasa,82150,144918,Pan tostado con copos de avena Vitalité Kaura Wasa,8.75,kg,Pan de avena vitalité Wasa 280 g,9.14,kg,4.457142857142871
+same product,brand-size-name,Alpro,22981,283428,Postre de coco natural Alpro sin azúcares añadidos,7.429,kg,Postre vegetal de coco natural Alpro 350 g,6.57,kg,-11.562794454166102
+same product,brand-size-name,Alpro,13917,260027,Postre de soja sabor lima limón Alpro,5.75,kg,Postre de soja sabor vainilla Alpro 400 g,5.98,kg,4.0000000000000036
+same product,brand-size-name,Estrella Galicia,66586,57921,Cerveza especial Estrella Galicia,2.304,L,Cerveza Estrella Galicia pack 10 x 33 cl,2.65,L,15.017361111111116
+same product,brand-size-name,Gillette,35785,271810,Recambios maquinilla depilación Gillette Venus 3 hojas Comfortglide,2.65,unit,Recambio maquinilla de depilación comfortglide breeze Gillette Venus 4 unidades,2.65,unit,0.0
+same product,brand-size-name,ColaCao,10066,295078,Batido de chocolate ColaCao Energy,3.923,L,Batido de cacao energy Colacao 4 x 188 ml,3.92,L,-0.0764720876879954
+same product,brand-size-name,Aquarius,16438,306606,Bebida isotónica melocotón rojo Aquarius,1.194,L,"Aquarius de melocotón rojo 1,5 L",1.47,L,23.11557788944725
+same product,brand-size-name,Campofrío,53007,125955,Salchichas cocidas estilo Frankfurt Campofrío sabor ahumado,4.375,kg,Salchichas cocidas Frankfurt Campofrío 4 x 140 g,4.38,kg,0.11428571428571122
+same product,brand-size-name,Fanta,27602,686,Refresco Fanta limón,2.394,L,Fanta de limón 330 ml,2.58,L,7.769423558897248
+same product,brand-size-name,Fanta,27502,687,Refresco Fanta naranja,2.394,L,Fanta de naranja 330 ml,2.58,L,7.769423558897248
+same product,brand-size-name,Fanta,27610,684,Refresco Fanta limón,0.995,L,Fanta de limón 2 L,1.0,L,0.5025125628140614
+same product,brand-size-name,Fanta,17542,66536,Refresco Fanta naranja,0.975,L,Fanta de naranja 2 x 2 L,0.98,L,0.512820512820511
+same product,brand-size-name,Fanta,27508,45198,Refresco Fanta naranja,0.995,L,Fanta de naranja 6 x 330 ml,2.52,L,153.26633165829145
+own brands,own-brand-score,Hacendado / Dia La Almazara del Olivar,4717,266129,Aceite de oliva virgen extra Hacendado,3.75,L,Aceite de oliva virgen extra Dia La Almazara del Olivar 3 L,3.9,L,4.0000000000000036
+own brands,own-brand-score,Hacendado / Dia La Almazara del Olivar,4740,112529,Aceite de oliva virgen extra Hacendado,4.1,L,Aceite de oliva virgen extra Dia La Almazara del Olivar 1 L,4.1,L,0.0
+own brands,own-brand-score,Hacendado / Dia La Almazara del Olivar,4749,216284,Aceite de oliva virgen Hacendado,3.9,L,Aceite de oliva virgen Dia La Almazara del Olivar 1 L,3.9,L,0.0
+own brands,own-brand-score,Hacendado / Dia Selección Mundial,26496,106144,Vinagre balsámico de Módena Hacendado,4.6,L,Vinagre balsámico de Módena Dia Selección Mundial 500 ml,4.58,L,-0.43478260869563856
+own brands,own-brand-score,Hacendado / Diasol,4041,49894,"Aceite de girasol refinado 0,2º Hacendado",1.72,L,Aceite refinado de girasol Diasol 5 L,1.72,L,0.0
+own brands,own-brand-score,Hacendado / Diasol,4040,101,"Aceite de girasol refinado 0,2º Hacendado",1.85,L,Aceite refinado de girasol Diasol 1 L,1.85,L,0.0
+own brands,own-brand-score,Hacendado / Dia,19731,419,Sal fina Hacendado,0.45,kg,Sal fina Dia 1 Kg,0.45,kg,0.0
+own brands,own-brand-score,Hacendado / Dia,19733,51835,Sal gruesa Hacendado,0.45,kg,Sal gruesa Dia 1 Kg,0.45,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Vegecampo,34138,299128,Cebolla en polvo Hacendado,15.667,kg,Cebolla en polvo Dia Vegecampo 60 g,15.67,kg,0.01914852875470885
+own brands,own-brand-score,Hacendado / Dia Salseo,13406,209164,Mayonesa Hacendado,2.4,L,Mayonesa Dia Salseo 500 ml,2.96,L,23.33333333333334
+own brands,own-brand-score,Hacendado / Dia Salseo,17346,79155,Salsa Barbacoa Hacendado,3.286,kg,Salsa barbacoa Dia Salseo 350 g,3.29,kg,0.12172854534389099
+own brands,own-brand-score,Hacendado / Dia Toni Tónico,21704,43684,Tónica Hacendado,1.122,L,Tónica Dia Toni Tónico 330 ml,1.12,L,-0.17825311942959443
+own brands,own-brand-score,Hacendado / Dia Vegecampo,33114,116850,Aceitunas verdes sin hueso Hacendado,8.223,kg,Aceitunas verdes sin hueso Dia Vegecampo 3 x 75 g,8.22,kg,-0.036483035388545915
+own brands,own-brand-score,Hacendado / Dia Vegecampo,52734,142058,Aceitunas negras sin hueso Hacendado,7.0,kg,Aceitunas negras sin hueso Dia Vegecampo 150 g,7.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Vegecampo,5480,129845,Pepinillos agridulces Hacendado,4.584,kg,Pepinillos agridulces Dia Vegecampo 360 g,4.58,kg,-0.08726003490400203
+own brands,own-brand-score,Hacendado / Dia Snack Maniac,13597,307787,Maíz frito gigante Hacendado,9.334,kg,Maíz frito gigante Dia Snack Maniac 150 g,9.67,kg,3.5997428755089045
+own brands,own-brand-score,Hacendado / Dia Naturmundo,34838,275044,Nuez macadamia Hacendado tostada con sal,29.0,kg,Nuez de macadamia tostada con sal Dia Naturmundo 100 g,28.9,kg,-0.34482758620689724
+own brands,own-brand-score,? / ?,5940,260924,Castañas,7.5,kg,Castañas 500 g,7.5,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Snack Maniac,15810,277832,Patatas light Hacendado,9.0,kg,Patatas light Dia Snack Maniac 150 g,9.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Arrozona,5042,310496,Arroz redondo J Sendra Hacendado,1.6,kg,Arroz redondo J.Sendra Dia Arrozona 1 Kg,1.6,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Arrozona,5020,28809,Arroz vaporizado Hacendado,1.55,kg,Arroz vaporizado Dia Arrozona 1 Kg,1.55,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Al Diante,6253,6265,Fideuá Hacendado,1.7,kg,Fideuá Dia Al Diante 500 g,1.7,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Al Diante,6261,290665,Fideo grueso Hacendado,1.7,kg,Fideo grueso Dia Al Diante 500 g,1.7,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Al Diante,6305,305753,Pajaritas vegetales Hacendado,2.0,kg,Pajaritas vegetales Dia Al Diante 500 g,2.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Al Diante,6344,310271,Hélices con vegetales Hacendado,1.6,kg,Hélices vegetales Dia Al Diante 1 Kg,1.6,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Al Diante,6246,74729,Tallarines Hacendado,1.7,kg,Tallarines Dia Al Diante 500 g,1.7,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Selección Mundial,35981,258837,Noodles de arroz Hacendado,7.0,kg,Noodles de arroz Dia Selección Mundial 200 g,7.25,kg,3.571428571428581
+own brands,own-brand-score,Hacendado / Dia Temptation,60722,235055,Chocolate negro 85% cacao Hacendado,17.5,kg,Chocolate negro 85% cacao Dia Temptation 100 g,17.5,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Temptation,12476,300066,Chocolate blanco Hacendado,11.0,kg,Chocolate blanco Dia Temptation 100 g,10.9,kg,-0.9090909090909038
+own brands,own-brand-score,Hacendado / Dia Dulce Noel ,36143,295580,Turrón de pistacho Hacendado,18.334,kg,Turrón de pistacho Dia Dulce Noel 150 g,19.93,kg,8.705137994982003
+own brands,own-brand-score,Steinburg / Dia Ramblers,66463,192,Cerveza Clásica Steinburg,0.91,L,Cerveza clásica Dia Ramblers 33 cl,0.97,L,6.593406593406592
+own brands,own-brand-score,Steinburg / Dia Ramblers,12036,36797,Cerveza especial Steinburg,1.061,L,Cerveza especial Dia Ramblers 33 cl,1.06,L,-0.09425070688029447
+own brands,own-brand-score,Steinburg / Dia Ramblers,66465,263592P6,Cerveza Clásica Steinburg,0.95,L,Cerveza clásica Dia Ramblers pack 6 x 1 L,0.95,L,0.0
+own brands,own-brand-score,Steinburg / Dia Ramblers,66466,263592,Cerveza Clásica Steinburg,0.95,L,Cerveza clásica Dia Ramblers 1 L,0.95,L,0.0
+own brands,own-brand-score,Hacendado / Dia Temptation,20919,284307,Cacao soluble instantáneo Hacendado,4.688,kg,Cacao soluble instantáneo Dia Temptation 800 g,5.24,kg,11.774744027303763
+own brands,own-brand-score,Hacendado / Dia Temptation,13038,237,Cacao soluble Hacendado,5.6,kg,Cacao soluble Dia Temptation 500 g,5.58,kg,-0.35714285714284477
+own brands,own-brand-score,Hacendado / Dia Cafetería,14799,120827,Café en grano natural Hacendado,9.8,kg,Café en grano natural Dia Cafetería 500 g,9.98,kg,1.8367346938775508
+own brands,own-brand-score,Hacendado / Dia Cafetería,22164,230,Café soluble descafeinado Hacendado,22.0,kg,Café soluble descafeinado Dia Cafetería 200 g,22.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Cafetería,22719,229,Café soluble descafeinado Hacendado,31.0,kg,Café soluble descafeinado Dia Cafetería 100 g,31.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,21581,50652,Queso rallado 4 quesos Hacendado,8.75,kg,Queso rallado 4 quesos Dia Láctea 200 g,8.75,kg,0.0
+own brands,own-brand-score,Hacendado / Dia El Cencerro,51194,265592,Queso fresco de cabra Hacendado,11.8,kg,Queso fresco de cabra Dia El Cencerro 250 g,11.8,kg,0.0
+own brands,own-brand-score,Hacendado / Dia El Cencerro,51191,115196,Queso fresco de vaca Hacendado,6.4,kg,Queso fresco de vaca Dia El Cencerro 250 g,6.4,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,52411,223231,Queso fresco Burgos sin lactosa Hacendado,7.6,kg,Queso fresco de Burgos sin lactosa Dia Láctea 4 x 62.5 g,5.96,kg,-21.578947368421055
+own brands,own-brand-score,Hacendado / Dia Selección Mundial,51218,263576,Burrata fresca Hacendado,14.667,kg,Burrata fresca Dia Selección Mundial 150 g,14.67,kg,0.020454080589082935
+own brands,own-brand-score,Hacendado / Dia Mari Marinera,18086,138259,Atún en aceite de girasol Hacendado,10.0,kg,Atún en aceite de girasol Dia Mari Marinera 650 g,10.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Mari Marinera,18002,262432,Atún claro en aceite de oliva Hacendado,13.612,kg,Atún claro en aceite de oliva Dia Mari Marinera 6 x 60 g,13.61,kg,-0.01469291801352579
+own brands,own-brand-score,Hacendado / Dia Mari Marinera,18018,262439,Atún claro al natural Hacendado,11.667,kg,Atún claro al natural Dia Mari Marinera 6 x 60 g,11.67,kg,0.025713551041395277
+own brands,own-brand-score,Hacendado / Dia Mari Marinera,18037,119959,Atún en salsa de tomate Hacendado,13.462,kg,Atún en salsa de tomate Dia Mari Marinera 3 x 52 g,13.46,kg,-0.014856633486848292
+own brands,own-brand-score,Hacendado / Dia Mari Marinera,18210,182509,Sardinillas en aceite de oliva Hacendado,16.539,kg,Sardinillas en aceite de oliva Dia Mari Marinera 2 x 65 g,16.54,kg,0.006046314771124273
+own brands,own-brand-score,Hacendado / Dia Mari Marinera,18552,26914,Almejones al natural Hacendado,23.81,kg,Almejones al natural Dia Mari Marinera 63 g,23.81,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Vegecampo,16712,47592,Maíz dulce Hacendado,3.691,kg,Maíz dulce Dia Vegecampo 3 x 140 g,3.69,kg,-0.027092928745597877
+own brands,own-brand-score,Hacendado / Dia Vegecampo,16714,303537,Maíz dulce Hacendado,5.953,kg,Maíz dulce Dia Vegecampo 3 x 70 g,5.95,kg,-0.050394758945071505
+own brands,own-brand-score,Hacendado / Dia Vegecampo,18562,4118,Espárragos blancos medianos Hacendado,10.0,kg,Espárragos blancos medianos Dia Vegecampo 205 g,9.71,kg,-2.8999999999999915
+own brands,own-brand-score,Hacendado / Dia Fruticampo,15220,4916,Piña en su jugo Hacendado rodajas,4.286,kg,Piña en su jugo en rodajas Dia Fruticampo 490 g,4.29,kg,0.09332711152589823
+own brands,own-brand-score,Hacendado / Dia Fruticampo,60918,270,Melocotón en almíbar Hacendado,4.063,kg,Melocotón en almíbar Dia Fruticampo 480 g,4.06,kg,-0.07383706620723851
+own brands,own-brand-score,Hacendado / Dia Fruticampo,15206,75604,Melocotón en almíbar Hacendado,6.812,kg,Melocotón en almíbar Dia Fruticampo 3 x 115 g,6.81,kg,-0.029359953024088448
+own brands,own-brand-score,Hacendado / Dia Al Punto,8448,305837,Crema de pollo Hacendado con verduras,2.0,L,Crema de pollo con verduras Dia Al Punto 500 ml,2.0,L,0.0
+own brands,own-brand-score,Hacendado / Dia Al Punto,13499,27907,Crema de calabaza Hacendado,2.0,L,Crema de calabaza Dia Al Punto 500 ml,2.4,L,19.999999999999996
+own brands,own-brand-score,Hacendado / Dia Al Punto,60308,27906,Crema de verduras Hacendado,2.0,L,Crema de verduras Dia Al Punto 500 ml,2.4,L,19.999999999999996
+own brands,own-brand-score,Hacendado / Dia Al Punto,7325,27865,Caldo de pescado Hacendado,0.95,L,Caldo de pescado Dia Al Punto 1 L,0.95,L,0.0
+own brands,own-brand-score,Hacendado / Dia Al Punto,52768,78583,Caldo de cocido Hacendado,0.9,L,Caldo de cocido Dia Al Punto 1 L,0.9,L,0.0
+own brands,own-brand-score,Hacendado / Dia Vegecampo,16043,13105,Tomate triturado Hacendado,1.25,kg,Tomate triturado Dia Vegecampo 800 g,1.25,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Vegecampo,16041,5616,Tomate entero pelado Hacendado,2.813,kg,Tomate entero pelado Dia Vegecampo 480 g,2.81,kg,-0.10664770707430327
+own brands,own-brand-score,? / ?,5501,197478,Arándanos,14.889,kg,Arándanos 225 g,16.84,kg,13.10363355497348
+own brands,own-brand-score,? / ?,68130,11462,Lechuga Iceberg,0.9,unit,Lechuga iceberg unidad,1.0,unit,11.111111111111116
+own brands,own-brand-score,? / ?,69122,50077,Lechuga corazón romana,1.1,unit,Corazón de lechuga romana unidad,0.85,unit,-22.72727272727274
+own brands,own-brand-score,? / Dia Al Punto,69849,272834,Ensalada César,12.381,kg,Ensalada César Dia Al Punto 210 g,13.29,kg,7.341894838866003
+own brands,own-brand-score,? / ?,69386,20298,Patatas guarnición,2.55,kg,Patatas de guarnición 1 Kg,1.99,kg,-21.96078431372549
+own brands,own-brand-score,Hacendado / Dia Láctea,10381,504P6,Leche semidesnatada Hacendado,0.83,L,Leche semidesnatada Dia Láctea pack 6 x 1 L,0.83,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10382,504,Leche semidesnatada Hacendado,0.83,L,Leche semidesnatada Dia Láctea 1 L,0.83,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10721,130063P6,Leche semidesnatada sin lactosa Hacendado,0.94,L,Leche semidesnatada sin lactosa Dia Láctea pack 6 x 1 L,0.94,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10722,130063,Leche semidesnatada sin lactosa Hacendado,0.94,L,Leche semidesnatada sin lactosa Dia Láctea 1 L,0.94,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10683,34609P6,Leche semidesnatada calcio Hacendado,1.05,L,Leche semidesnatada calcio Dia Láctea pack 6 x 1 L,1.05,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10685,34609,Leche semidesnatada calcio Hacendado,1.05,L,Leche semidesnatada calcio Dia Láctea 1 L,1.05,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10383,607P6,Leche desnatada Hacendado,0.81,L,Leche desnatada Dia Láctea pack 6 x 1 L,0.81,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10384,607,Leche desnatada Hacendado,0.81,L,Leche desnatada Dia Láctea 1 L,0.81,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10730,185450P6,Leche desnatada sin lactosa Hacendado,0.91,L,Leche desnatada sin lactosa Dia Láctea pack 6 x 1 L,0.91,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10731,185450,Leche desnatada sin lactosa Hacendado,0.91,L,Leche desnatada sin lactosa Dia Láctea 1 L,0.91,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10686,46626P6,Leche desnatada calcio Hacendado,1.02,L,Leche desnatada calcio Dia Láctea pack 6 x 1 L,1.02,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10687,46626,Leche desnatada calcio Hacendado,1.02,L,Leche desnatada calcio Dia Láctea 1 L,1.02,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10379,608P6,Leche entera Hacendado,0.96,L,Leche entera Dia Láctea pack 6 x 1 L,0.96,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10380,608,Leche entera Hacendado,0.96,L,Leche entera Dia Láctea 1 L,0.96,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10698,225278P6,Leche entera sin lactosa Hacendado,1.03,L,Leche entera sin lactosa Dia Láctea pack 6 x 1 L,1.03,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,10699,225278,Leche entera sin lactosa Hacendado,1.03,L,Leche entera sin lactosa Dia Láctea 1 L,1.03,L,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,60345,57797,Leche condensada Hacendado,5.223,kg,Leche condensada Dia Láctea 450 g,5.22,kg,-0.057438253877084566
+own brands,own-brand-score,Hacendado / Dia Láctea,20722,268200,Mantequilla con sal Hacendado,8.2,kg,Mantequilla con sal Dia Láctea 250 g,8.2,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,20727,268201,Mantequilla con sal Hacendado,9.8,kg,Mantequilla sin sal Dia Láctea 250 g,8.6,kg,-12.244897959183687
+own brands,own-brand-score,Hacendado / Dia Láctea,10275,145041,Nata para montar Hacendado,3.75,L,Nata para montar Dia Láctea 3 x 200 ml,3.75,L,0.0
+own brands,own-brand-score,Bosque Verde / Dia Super Paco,71342,288585,Estropajo suciedad resistente Bosque Verde,0.3,unit,Estropajo suciedad resistente Dia Super Paco 3 unidades,0.3,unit,0.0
+own brands,own-brand-score,Bosque Verde / Dia Super Paco,71343,288578,Estropajo limpieza delicada Bosque Verde,0.3,unit,Estropajo limpieza delicada Dia Super Paco 3 unidades,0.4,unit,33.33333333333335
+own brands,own-brand-score,Bosque Verde / Dia Super Paco,71380,288582,Estropajo salvauñas suciedad resistente Bosque Verde,0.25,unit,Estropajo salvauñas suciedad resistente Dia Super Paco 3 unidades,0.25,unit,0.0
+own brands,own-brand-score,Bosque Verde / Dia Aniquilax,86480,297947,Insecticida moscas y mosquitos Bosque Verde perfumado,3.334,L,Insecticida moscas y mosquitos perfumado Dia Aniquilax 750 ml,3.32,L,-0.4199160167966509
+own brands,own-brand-score,Bosque Verde / Dia Aniquilax,35530,297949,Insecticida moscas y mosquitos Bosque Verde sin perfume,3.334,L,Insecticida moscas y mosquitos sin perfume Dia Aniquilax 750 ml,3.32,L,-0.4199160167966509
+own brands,own-brand-score,Bosque Verde / Dia Aniquilax,72090,297941,Insecticida cucarachas y hormigas Bosque Verde,7.125,L,Insecticida cucarachas y hormigas Dia Aniquilax 400 ml,7.13,L,0.070175438596487
+own brands,own-brand-score,Bosque Verde / Dia Super Paco,52833,299131,Difusor ambientador eléctrico Bosque Verde,2.2,unit,Difusor ambientador eléctrico Dia Super Paco 1 unidad,1.6,unit,-27.27272727272727
+own brands,own-brand-score,Bosque Verde / Dia La Llama,49173,300024,Papel Multiusos Resistente Bosque Verde,3.75,unit,Papel multiusos resistente Dia La Llama 1 unidad,2.99,unit,-20.266666666666666
+own brands,own-brand-score,Bosque Verde / Dia La Llama,47819,276677,Papel higiénico Doble Rollo Bosque Verde,0.4,unit,Papel higiénico doble rollo Dia La Llama 6 unidades,0.4,unit,0.0
+own brands,own-brand-score,Bosque Verde / Dia Super Paco,71407,301364,Fregona Microfibra Resistente Bosque Verde,3.5,unit,Fregona de microfibra resistente Dia Super Paco 1 unidad,3.5,unit,0.0
+own brands,own-brand-score,Hacendado / Dia Dulce Noel ,15860,3264,Figuritas de mazapán Hacendado,11.5,kg,Figuritas de mazapán Dia Dulce Noel 200 g,12.45,kg,8.260869565217387
+own brands,own-brand-score,Hacendado / Dia Al Punto,63627,276130,Pizza jamón y queso familiar Hacendado,5.667,kg,Pizza jamón y queso familiar Dia Al Punto 600 g,5.82,kg,2.6998411858126126
+own brands,own-brand-score,Hacendado / Dia Al Punto,11994,309960,Lasaña de pollo Hacendado,7.715,kg,Lasaña de pollo Dia Al Punto 350 g,7.86,kg,1.8794556059624101
+own brands,own-brand-score,Hacendado / Dia Caprichoso,68137,294946,Natillas sabor vainilla Hacendado,2.1,kg,Natillas sabor vainilla Dia Caprichoso 4 x 125 g,2.1,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Caprichoso,68322,27195,Cuajada Hacendado,2.4,kg,Cuajada Dia Caprichoso 4 x 125 g,2.4,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Fidias,20559,135285,Yogur griego natural Hacendado,1.934,kg,Yogur griego natural Dia Fidias 6 x 125 g,2.12,kg,9.617373319544997
+own brands,own-brand-score,Hacendado / Dia Fidias,52441,303597,Yogur griego natural Hacendado con azúcar de caña,2.0,kg,Yogur griego natural con azúcar de caña Dia Fidias 6 x 125 g,2.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,20584,310849,Yogur natural con azúcar de caña Hacendado,1.4,kg,Yogur natural con azúcar de caña Dia Láctea 6 x 125 g,1.4,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,20040,5114,Yogur sabor fresa Hacendado,1.5,kg,Yogur sabor fresa Dia Láctea 4 x 125 g,1.5,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Láctea,20041,275849,Yogur sabor limón Hacendado,1.5,kg,Yogur sabor limón Dia Láctea 4 x 125 g,1.58,kg,5.3333333333333455
+own brands,own-brand-score,Hacendado / Dia Láctea,60955,14277,Yogur con frutas Hacendado,2.0,kg,Yogur con frutas Dia Láctea 8 x 125 g,1.99,kg,-0.5000000000000004
+own brands,own-brand-score,Hacendado / Dia Saborfera,21772,310323,Smoothie fresa y plátano Hacendado,6.6,L,Smoothie fresa y plátano Dia Saborfera 250 ml,5.0,L,-24.242424242424242
+own brands,own-brand-score,Hacendado / Dia Saborfera,39216,146289,Zumo de melocotón y uva Hacendado,1.25,L,Zumo de melocotón y uva Dia Saborfera pack 6 x 200 ml,1.25,L,0.0
+own brands,own-brand-score,Hacendado / Dia Saborfera,39191,693,Zumo de piña Hacendado,1.75,L,Zumo de piña Dia Saborfera 1 L,1.35,L,-22.857142857142854
+own brands,own-brand-score,Hacendado / ?,5250,176479,Zumo de naranja recién exprimido Hacendado,7.8,L,Zumo de naranja recién exprimido 250 ml,7.8,L,0.0
+own brands,own-brand-score,Hacendado / Dia Saborfera,39394,221311,Zumo de tomate Hacendado,1.05,L,Zumo de tomate Dia Saborfera 1 L,1.05,L,0.0
+own brands,own-brand-score,Hacendado / Dia Saborfera,39403,281,Zumo de manzana Hacendado,0.8,L,Zumo de manzana Dia Saborfera 1 L,0.8,L,0.0
+own brands,own-brand-score,Bosque Verde / Dia Aniquilax,52422,285562,Colgador antipolillas Lavanda Bosque Verde,0.9,unit,Colgador antipolillas lavanda Dia Aniquilax 2 unidades,0.78,unit,-13.33333333333333
+own brands,own-brand-score,Bosque Verde / Dia Super Paco,71314,288588,Borrador mágico Bosque Verde,0.484,unit,Borrador mágico Dia Super Paco 3 unidades,0.48,unit,-0.8264462809917328
+own brands,own-brand-score,Bosque Verde / Dia La Llama,47818,276678,Papel higiénico Doble Rollo Bosque Verde,0.384,unit,Papel higiénico doble rollo Dia La Llama 12 unidades,0.38,unit,-1.041666666666663
+own brands,own-brand-score,Bosque Verde / Dia La Llama,47291,288727,Papel higiénico húmedo WC Bosque Verde,0.016,unit,Papel higiénico húmedo Dia La Llama 80 unidades,0.02,unit,25.0
+own brands,own-brand-score,Hacendado / Dia Cafetería,11178,218159,Café molido natural Hacendado,8.8,kg,Café molido natural Dia Cafetería 2 x 250 g,8.98,kg,2.0454545454545503
+own brands,own-brand-score,Hacendado / Dia Cafetería,15922,120826,Café molido mezcla Hacendado,8.8,kg,Café molido mezcla Dia Cafetería 2 x 250 g,8.98,kg,2.0454545454545503
+own brands,own-brand-score,Hacendado / Dia Al Punto,86820,222880,"Relleno fajitas pollo, pimientos y cebolla Hacendado ultracongelado",6.5,kg,"Relleno para fajitas con pollo, pimientos y cebolla Dia Al Punto 300 g",6.3,kg,-3.076923076923077
+own brands,own-brand-score,Hacendado / Dia Snack Maniac,34212,129665,Palomitas de maíz sabor mantequilla Hacendado para microondas,4.445,kg,Palomitas sabor mantequilla para microondas Dia Snack Maniac 270 g,4.44,kg,-0.11248593925758943
+own brands,own-brand-score,Hacendado / Dia Snack Maniac,86146,294394,Patatas fritas extra crujientes Hacendado,9.0,kg,Patatas fritas gourmet extra crujientes Dia Snack Maniac 150 g,9.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Snack Maniac,33639,1530,Tiras de maíz frito sabor barbacoa Hacendado,5.334,kg,Tiras de maíz sabor barbacoa Dia Snack Maniac 150 g,5.33,kg,-0.07499062617172259
+own brands,own-brand-score,Hacendado / Dia Temptation,29062,58237,Chocolate negro 72% de cacao Hacendado con almendras enteras,13.25,kg,Chocolate negro con almendras enteras Dia Temptation 200 g,12.45,kg,-6.037735849056613
+own brands,own-brand-score,Hacendado / Dia Temptation,12037,34719,Chocolate extrafino con leche Hacendado almendras enteras,10.0,kg,Chocolate con leche y almendras enteras Dia Temptation 200 g,10.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Temptation,12946,11176,Chocolate extrafino con leche Hacendado 0% azúcares añadidos,13.5,kg,Chocolate con leche sin azúcares añadidos Dia Temptation 100 g,13.5,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Saborfera,39606,205791,Bebida tropical Hacendado sin azúcares añadidos,1.0,L,Bebida de zumo tropical sin azúcares añadidos Dia Saborfera 1 L,0.99,L,-1.0000000000000009
+own brands,own-brand-score,Hacendado / Dia Saborfera,8247,288689,Bebida de melocotón Hacendado sin azúcares añadidos,1.0,L,Bebida de zumo de melocotón sin azúcares añadidos Dia Saborfera 1 L,0.99,L,-1.0000000000000009
+own brands,own-brand-score,Hacendado / Dia Saborfera,39119,288687,Bebida de piña Hacendado sin azúcares añadidos,0.95,L,Bebida de zumo de piña sin azúcares añadidos Dia Saborfera 1 L,0.95,L,0.0
+own brands,own-brand-score,Hacendado / Dia Saborfera,8790,288688,Bebida de naranja Hacendado sin azúcares añadidos,1.05,L,Bebida de zumo de naranja sin azúcares añadidos Dia Saborfera 1 L,0.99,L,-5.714285714285716
+own brands,own-brand-score,Hacendado / Dia Saborfera,39132,277775,Bebida de mango Hacendado sin azúcares añadidos,1.25,L,Bebida de zumo de mango sin azúcares añadidos Dia Saborfera 1 L,1.2,L,-4.0000000000000036
+own brands,own-brand-score,Hacendado / Dia Vegecampo,22910,219480,Aceitunas verdes rellenas de anchoa Hacendado,6.667,kg,Aceitunas rellenas de anchoa Dia Vegecampo 3 x 150 g,6.67,kg,0.04499775011248541
+own brands,own-brand-score,Hacendado / Dia Vegecampo,23217,69057,Aceitunas verdes rellenas de anchoa Hacendado,12.0,kg,Aceitunas rellenas de anchoa Dia Vegecampo 3 x 50 g,12.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Vegecampo,22911,302,Aceitunas verdes rellenas de anchoa Hacendado,7.0,kg,Aceitunas rellenas de anchoa Dia Vegecampo 150 g,7.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Vegecampo,33178,273335,Aceitunas verdes rellenas de jalapeño Hacendado,11.667,kg,Aceitunas rellenas de jalapeño Dia Vegecampo 150 g,11.67,kg,0.025713551041395277
+own brands,own-brand-score,Hacendado / Dia,22349,304818,Azúcar moreno de caña Hacendado,1.9,kg,Azúcar moreno de caña integral Dia 1 Kg,1.89,kg,-0.5263157894736858
+own brands,own-brand-score,Hacendado / Dia Temptation,15633,82867,Chocolate con leche Hacendado avellanas troceadas,11.0,kg,Chocolate con leche y avellanas Dia Temptation 150 g,11.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Temptation,19988,82868,Chocolate con leche Hacendado almendras enteras,16.667,kg,Chocolate con leche y almendras Dia Temptation 150 g,11.93,kg,-28.421431571368583
+own brands,own-brand-score,Hacendado / Dia Cafetería,11172,1161,Café molido natural Hacendado,10.0,kg,Café molido natural descafeinado Dia Cafetería 250 g,10.0,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Cafetería,15923,1160,Café molido mezcla Hacendado,10.0,kg,Café molido mezcla descafeinado Dia Cafetería 250 g,10.8,kg,8.000000000000007
+own brands,own-brand-score,Hacendado / Dia Cafetería,11021,306436,Café en grano Hacendado descafeinado,12.5,kg,Café en grano descafeinado natural Dia Cafetería 500 g,11.98,kg,-4.159999999999997
+own brands,own-brand-score,Hacendado / Dia Láctea,22216,20423,Queso rallado emmental gratinar Hacendado,8.0,kg,Queso rallado para gratinar Dia Láctea 200 g,7.25,kg,-9.375
+own brands,own-brand-score,Hacendado / Dia Láctea,51236,263634,Queso rallado sin lactosa de vaca Hacendado,12.0,kg,Queso rallado sin lactosa Dia Láctea 150 g,11.93,kg,-0.5833333333333357
+own brands,own-brand-score,Hacendado / Dia Láctea,52406,26824,Queso fresco Burgos natural Hacendado,4.1,kg,Queso fresco natural Dia Láctea 2 x 250 g,4.3,kg,4.878048780487809
+own brands,own-brand-score,Hacendado / Dia Láctea,52408,115669,Queso fresco Burgos natural Hacendado,4.6,kg,Queso fresco de Burgos Dia Láctea 4 x 62.5 g,3.68,kg,-19.999999999999996
+own brands,own-brand-score,Hacendado / Dia Láctea,52409,73062,Queso fresco Burgos desnatado 0% MG Hacendado,4.6,kg,Queso fresco de Burgos 0% M.G. Dia Láctea 4 x 62.5 g,4.6,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Selección Mundial,51197,309064,Queso feta mezcla Hacendado en dados,16.0,kg,Queso feta D.O.P. en dados Dia Selección Mundial 150 g,17.27,kg,7.937499999999997
+own brands,own-brand-score,Hacendado / Dia Selección Mundial,51201,263621,Mozzarella fresca di bufala campana Hacendado,14.8,kg,Mozzarella di bufala campana D.O.P. Dia Selección Mundial 125 g,14.8,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Vegecampo,61006,265079,"Coliflor, brócoli y zanahoria Hacendado ultracongelada",1.8,kg,"Brócoli, coliflor y zanahoria Dia Vegecampo 1 Kg",1.8,kg,0.0
+own brands,own-brand-score,Hacendado / Dia Mari Marinera,18031,262440,Atún claro en escabeche blanco Hacendado,12.778,kg,Atún claro en escabeche Dia Mari Marinera 6 x 60 g,12.78,kg,0.015651901706048577
+own brands,own-brand-score,Hacendado / Dia Vegecampo,70744,245783,Espárragos blancos delgados Hacendado cortos,12.273,kg,Espárragos blancos delgados Dia Vegecampo 110 g,12.27,kg,-0.0244439012466402
+own brands,own-brand-score,Bosque Verde / Dia Super Paco,72537,296705,Ambientador spray Ropa Limpia Bosque Verde,4.0,L,Ambientador ropa limpia Dia Super Paco 300 ml,4.33,L,8.250000000000002
+own brands,own-brand-score,Bosque Verde / Dia Super Paco,43113,269409,Limpiador WC con lejía Bosque Verde en gel,0.95,L,Gel limpiador WC lejía perfumada Dia Super Paco 1 L,0.95,L,0.0
+own brands,own-brand-score,Hacendado / Dia Al Punto,80870,312939,Maxi tortillas de trigo Hacendado,4.167,kg,Tortillas de trigo maxi Gremlins Dia Al Punto 360 g,4.17,kg,0.07199424046075986
+own brands,own-brand-score,Hacendado / Dia Al Punto,22343,30479,Pizza Prosciutto Hacendado jamón y queso,9.75,kg,Pizza jamón y queso Dia Al Punto 400 g,6.03,kg,-38.153846153846146
+own brands,own-brand-score,Hacendado / Dia Caprichoso,20593,140493,Copa crema de chocolate y nata Hacendado,3.044,kg,Copa de chocolate y nata Dia Caprichoso 4 x 115 g,3.02,kg,-0.7884362680683266
+own brands,own-brand-score,Hacendado / Dia Saborfera,39129,146291,Zumo de piña y uva Hacendado,1.2,L,"Zumo de piña, manzana y uva Dia Saborfera 1 L",1.15,L,-4.166666666666674
+own brands,own-brand-score,Hacendado / Dia Saborfera,39032,131262,Zumo pura naranja con pulpa Hacendado,1.85,L,Zumo de naranja sin pulpa Dia Saborfera 1 L,1.85,L,0.0
+own brands,own-brand-score,Deliplus / Dia Planeta Bebé,22931,301822,Toallitas infantiles cara y manos Deliplus,0.028,unit,Toallitas para cara y manos Dia Planeta Bebé 20 unidades,0.03,unit,7.14285714285714
+own brands,own-brand-score,Bosque Verde / Dia La Llama,47293,305601,Papel higiénico húmedo WC Bosque Verde,0.054,unit,Papel higiénico húmedo sensitive Dia La Llama 15 unidades,0.05,unit,-7.407407407407396
+own brands,own-brand-equivalent,Hacendado / Dia Temptation,12524,300058,Chocolate negro 85% cacao extrafino y edulcorante Hacendado 0% azúcares añadidos,23.0,kg,Chocolate negro 85% cacao sin azúcares añadidos Dia Temptation 100 g,22.9,kg,-0.43478260869566077
+own brands,own-brand-substitute,Hacendado / Dia La Almazara del Olivar,4706,12360,Aceite de oliva virgen extra Hacendado Gran Selección,7.0,L,Aceite de oliva virgen extra Dia La Almazara del Olivar 750 ml,6.6,L,-5.714285714285716
+own brands,own-brand-substitute,Hacendado / Dia La Almazara del Olivar,4640,104,Aceite de oliva 1º Hacendado,3.8,L,Aceite de oliva suave Dia La Almazara del Olivar 1 L,3.6,L,-5.263157894736836
+own brands,own-brand-equivalent,Hacendado / Dia,19732,19518,Sal yodada fina Hacendado,0.5,kg,Sal yodada Dia 1 Kg,0.5,kg,0.0
+own brands,own-brand-substitute,Hacendado / Dia Vegecampo,60573,297926,Pimentón dulce Hacendado,17.334,kg,Pimentón dulce de la Vera Dia Vegecampo 75 g,24.67,kg,42.32144917503173
+own brands,own-brand-substitute,Hacendado / Dia Salseo,17382,287019,Salsa de Soja sin gluten Hacendado,10.0,L,Salsa de soja Dia Salseo 250 ml,4.8,L,-52.0
+own brands,own-brand-equivalent,Hacendado / Dia Naturmundo,15301,293253,Dátiles desecados sin hueso Hacendado,6.6,kg,Dátiles sin hueso Dia Naturmundo 250 g,6.76,kg,2.4242424242424176
+own brands,own-brand-equivalent,Hacendado / Dia Selección Mundial,5002,53397,Arroz basmati aromático Hacendado,2.1,kg,Arroz basmati Dia Selección Mundial 1 Kg,2.1,kg,0.0
+own brands,own-brand-substitute,Hacendado / Dia Selección Mundial,8138,275006,Pasta penne rigate Hacendado,1.7,kg,Pasta penne Dia Selección Mundial 500 g,2.78,kg,63.52941176470588
+own brands,own-brand-substitute,Hacendado / Dia Selección Mundial,6142,306663,Pasta fresca tortellini rellena de carne Hacendado,7.8,kg,Pasta fresca Tortello rellena de carne Dia Selección Mundial 250 g,7.56,kg,-3.076923076923077
+own brands,own-brand-substitute,Hacendado / Dia Temptation,23773,1553,Chocolate negro 72% de cacao Hacendado,16.5,kg,Chocolate negro Dia Temptation 100 g,11.5,kg,-30.303030303030297
+own brands,own-brand-substitute,Hacendado / Dia Temptation,11630,10445,Crema de avellanas y cacao Hacendado,5.875,kg,Crema al cacao Dia Temptation 400 g,4.73,kg,-19.48936170212765
+own brands,own-brand-equivalent,Deliplus / Dia Planeta Bebé,35356,296952,Toallitas bebé Aqua Deliplus,0.025,unit,Toallitas aqua Dia Planeta Bebé 60 unidades,0.03,unit,19.999999999999996
+own brands,own-brand-equivalent,Hacendado / Dia Al Punto,13496,304800,Croquetas de cocido Hacendado ultracongeladas,5.572,kg,Croquetas de cocido Dia Al Punto 350 g,5.57,kg,-0.0358937544867155
+own brands,own-brand-substitute,Hacendado / Dia Nuestra Alacena,8667,274104,Pechuga de pollo 92% Hacendado lonchas,14.25,kg,Pechuga de pollo Dia Nuestra Alacena 200 g,11.75,kg,-17.543859649122805
+own brands,own-brand-equivalent,Hacendado / Dia Nuestra Alacena,59335,273961,Mortadela con aceitunas Hacendado lonchas,5.0,kg,Mortadela con aceitunas Dia Nuestra Alacena 250 g,5.0,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Nuestra Alacena,12086,274140,Salchichón extra Hacendado lonchas,12.25,kg,Salchichón extra Dia Nuestra Alacena 2 x 100 g,7.3,kg,-40.408163265306115
+own brands,own-brand-equivalent,Valblu / Dia Láctea,17662,309066,Queso cottage Valblu,6.75,kg,Queso fresco cottage Dia Láctea 200 g,6.75,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Selección Mundial,86276,222761,Queso roquefort  de oveja Hacendado,19.5,kg,Queso roquefort Dia Selección Mundial 100 g,19.5,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Vegecampo,13865,10242,Alcachofa troceada Hacendado ultracongelada,6.375,kg,Alcachofa troceada Dia Vegecampo 400 g,6.38,kg,0.07843137254901489
+own brands,own-brand-equivalent,Hacendado / Dia Vegecampo,52534,1389,Menestra de verduras Hacendado ultracongelada,1.75,kg,Menestra de verduras Dia Vegecampo 1 Kg,1.75,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Vegecampo,61251,253954,Ajo troceado Hacendado ultracongelado,6.334,kg,Ajo troceado Dia Vegecampo 150 g,6.33,kg,-0.0631512472371254
+own brands,own-brand-equivalent,Hacendado / Dia Al Punto,61300,304390,Tempura de verduras Hacendado ultracongelada,6.75,kg,Verduras en tempura Dia Al Punto 400 g,6.73,kg,-0.2962962962962945
+own brands,own-brand-equivalent,Hacendado / Dia Mari Marinera,62228,72170,Filetes de merluza del Cabo sin piel Hacendado ultracongelados,8.834,kg,Filetes de merluza del cabo sin piel MSC Dia Mari Marinera 600 g,9.33,kg,5.614670590898796
+own brands,own-brand-equivalent,Hacendado / Dia Vegecampo,16561,52958,Espárragos blancos muy gruesos Hacendado enteros,10.154,kg,Espárragos blancos muy gruesos 6/12 piezas Dia Vegecampo 325 g,10.15,kg,-0.039393342525106956
+own brands,own-brand-equivalent,Hacendado / Dia Vegecampo,15534,283024,Patatas cocidas Hacendado,4.75,kg,Patatas cocidas enteras Dia Vegecampo 400 g,4.75,kg,0.0
+own brands,own-brand-substitute,Hacendado / Dia Láctea,10922,271330,Leche semidesnatada Hacendado,1.09,L,Leche semidesnatada pasteurizada Dia Láctea 1 L,1.09,L,0.0
+own brands,own-brand-substitute,Hacendado / Dia Láctea,10933,271329,Leche entera Hacendado,1.15,L,Leche entera pasteurizada Dia Láctea 1 L,1.15,L,0.0
+own brands,own-brand-substitute,Hacendado / Dia Vegedia,52639,267682P6,Bebida de avena Hacendado 0% azúcar,0.75,L,Bebida de avena Dia Vegedia pack 6 x 1 L,0.95,L,26.66666666666666
+own brands,own-brand-substitute,Hacendado / Dia Vegedia,52640,267682,Bebida de avena Hacendado 0% azúcar,0.75,L,Bebida de avena Dia Vegedia 1 L,0.95,L,26.66666666666666
+own brands,own-brand-substitute,Hacendado / Diasol,60307,55576,Margarina con sal Hacendado,3.0,kg,Margarina vitaminada con sal Diasol 500 g,3.0,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Láctea,13598,63568,Nata montada azucarada Hacendado,5.8,kg,Nata montada Dia Láctea 250 g,5.8,kg,0.0
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,21852,288576,Bayeta multiusos Bosque Verde microfibra,0.95,unit,Bayeta multiusos Dia Super Paco 1 unidad,0.99,unit,4.210526315789487
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,49402,301698,Vinagre de Limpieza Bosque Verde concentrado,0.9,L,Vinagre de limpieza Dia Super Paco 1 L,0.9,L,0.0
+own brands,own-brand-equivalent,Bosque Verde / Dia Super Paco,35504,298252,Sal lavavajillas Bosque Verde en grano,0.5,kg,Sal para lavavajillas Dia Super Paco 2 Kg,0.5,kg,0.0
+own brands,own-brand-substitute,Hacendado / Dia Selección Mundial,53444,263686,Salmón ahumado Hacendado,37.0,kg,Salmón ahumado Noruego Dia Selección Mundial 100 g,36.9,kg,-0.2702702702702786
+own brands,own-brand-equivalent,Hacendado / Dia,21311,186089,Bífidus con mango probióticos Hacendado,2.6,kg,Bífidus con mango Dia 4 x 125 g,2.58,kg,-0.7692307692307665
+own brands,own-brand-equivalent,Hacendado / Dia Caprichoso,68138,294947,Natillas de chocolate con leche Hacendado,2.1,kg,Natillas de chocolate Dia Caprichoso 4 x 125 g,2.1,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Fidias,20512,165956,Yogur griego natural Hacendado,2.1,kg,Yogur griego Dia Fidias 1 Kg,2.1,kg,0.0
+own brands,own-brand-substitute,Hacendado / Dia Láctea,22313,128591,Yogur natural Hacendado,1.334,kg,Yogur natural desnatado Dia Láctea 6 x 125 g,1.4,kg,4.94752623688155
+own brands,own-brand-equivalent,Hacendado / Dia Láctea,20849,219339,Postre lácteo cremoso natural azucarado sin lactosa Hacendado,3.1,kg,Postre sin lactosa natural azucarado Dia Láctea 4 x 125 g,2.9,kg,-6.451612903225811
+own brands,own-brand-equivalent,Bosque Verde / Dia Super Paco,43088,51517,Toallitas Limpiagafas Bosque Verde monodosis,0.05,unit,Toallitas limpiagafas Dia Super Paco 30 unidades,0.05,unit,0.0
+own brands,own-brand-equivalent,Bosque Verde / Dia Aniquilax,52466,285561,Bolsitas antipolillas Lavanda Bosque Verde,0.065,unit,Bolsa antipolillas lavanda Dia Aniquilax 24 unidades,0.06,unit,-7.692307692307699
+own brands,own-brand-substitute,Deliplus / Dia Planeta Bebé,17790,268404,Pañales bebé talla 4 Deliplus de 10-15 kg,0.173,unit,Pañales 8-15 kg talla 4 Dia Planeta Bebé 44 unidades,0.19,unit,9.826589595375722
+own brands,own-brand-equivalent,Deliplus / Dia Planeta Bebé,17788,268403,Pañales bebé talla 3 Deliplus de 5-10 kg,0.155,unit,Pañales 4-9 kg talla 3 Dia Planeta Bebé 50 unidades,0.17,unit,9.677419354838722
+own brands,own-brand-equivalent,Hacendado / Dia El diablo,21697,86976,Bebida energética Zero Energy Drink Hacendado,1.6,L,Bebida energética zero Dia El diablo 250 ml,1.6,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Hola Cola,21717,222479,Refresco cola Hacendado zero azúcar zero cafeína,1.061,L,Refresco de cola zero sin cafeína Dia Hola Cola 330 ml,1.06,L,-0.09425070688029447
+own brands,own-brand-substitute,? / Dia Nuestra Alacena,58278,274057,Jamón de cebo ibérico cortado a tapas,79.0,kg,Jamón de cebo ibérico 50% Dia Nuestra Alacena 90 g,54.0,kg,-31.645569620253166
+own brands,own-brand-substitute,Hacendado / Dia Selección Mundial,23037,182969,Queso grana padano Hacendado en escamas,24.0,kg,Queso rallado Grana Padano D.O.P. Dia Selección Mundial 100 g,16.5,kg,-31.25
+own brands,own-brand-substitute,Hacendado / Dia Mari Marinera,18092,262434,Atún claro en aceite de girasol Hacendado,15.0,kg,Atún claro en aceite de oliva Dia Mari Marinera 3 x 60 g,16.39,kg,9.266666666666667
+own brands,own-brand-equivalent,Hacendado / Dia Mari Marinera,18621,117162,Mejillones picantes en escabeche Hacendado pequeños,26.087,kg,Mejillones en escabeche picantes 14/18 piezas Dia Mari Marinera 69 g,26.09,kg,0.011499980833362677
+own brands,own-brand-equivalent,Hacendado / Dia Mari Marinera,18622,176765,Mejillones en salsa de vieira Hacendado pequeños,28.986,kg,Mejillones en salsa vieira 13/18 piezas Dia Mari Marinera 69 g,28.84,kg,-0.5036914372455681
+own brands,own-brand-equivalent,Hacendado / Dia Vegecampo,16124,309076,Pimientos rojos asados Hacendado en tiras extra,7.5,kg,Pimientos asados en tiras Dia Vegecampo 3 x 60 g,7.5,kg,0.0
+own brands,own-brand-substitute,Hacendado / Dia Vegedia,86168,293332P6,Bebida de avena con calcio sin azúcares añadidos Hacendado,1.2,L,Bebida de avena 0% azúcares Dia Vegedia pack 6 x 1 L,0.75,L,-37.5
+own brands,own-brand-substitute,Delikuit / Dia Deligato,16578,297337,Paté con salmón gato adulto Delikuit,3.5,kg,Paté para gato con salmón y trucha Dia Deligato 100 g,5.9,kg,68.57142857142857
+own brands,own-brand-substitute,Delikuit / Dia Deligato,16580,297338,Paté con pollo gato adulto Delikuit,3.5,kg,Paté para gato esterilizado con pollo Dia Deligato 100 g,5.9,kg,68.57142857142857
+own brands,own-brand-equivalent,Hacendado / Dia,21329,252335,Bífidus con nueces y cereales probióticos Hacendado 0% MG,2.6,kg,Bífidus con nueces y cereales doble 0% Dia 4 x 125 g,2.58,kg,-0.7692307692307665
+own brands,own-brand-equivalent,Deliplus / Dia Botikit,47828,296950,Toallitas Dermo higiene corporal Deliplus tamaño gigantes,0.067,unit,Toallitas de higiene corporal Dia Botikit 60 unidades,0.07,unit,4.47761194029852
+own brands,own-brand-equivalent,Hacendado / Dia Temptation,12530,300061,Chocolate negro 70% cacao fundir Hacendado 0% azúcares añadidos,16.25,kg,Chocolate negro para postres sin azúcares añadidos Dia Temptation 200 g,14.95,kg,-8.000000000000007
+own brands,own-brand-substitute,Hacendado / Dia Láctea,15660,254921,Yogur líquido piña y coco Hacendado 0% MG 0% azúcares añadidos,1.5,kg,Yogur líquido sabor piña y coco Dia Láctea 1 Kg,1.49,kg,-0.666666666666671
+own brands,own-brand-equivalent,Hacendado / Dia Vegecampo,34182,305817,Colorante alimentario Hacendado,11.177,kg,Colorante Dia Vegecampo 85 g,11.18,kg,0.02684083385524616
+own brands,own-brand-substitute,Hacendado / Dia Vegecampo,67693,299147,Molinillo pimienta negra Hacendado,28.462,kg,Pimienta negra molida Dia Vegecampo 65 g,18.31,kg,-35.66861077928466
+own brands,own-brand-equivalent,Hacendado / Dia Vegecampo,34163,297205,Cúrcuma molida Hacendado,21.667,kg,Cúrcuma Dia Vegecampo 60 g,21.5,kg,-0.7707573729635042
+own brands,own-brand-equivalent,Hacendado / Dia Naturmundo,60869,144801,Piñones Hacendado,50.715,kg,Piñones al natural Dia Naturmundo 70 g,49.29,kg,-2.8098195800059234
+own brands,own-brand-substitute,Hacendado / Dia Get Move,21700,207367,Bebida isotónica Iso On blue Hacendado,1.4,L,Bebida isotónica Dia Get Move 500 ml,1.4,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia El diablo,21699,64449,Bebida energética Energy Drink Hacendado,1.6,L,Bebida energética Dia El diablo 250 ml,1.6,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Hola Cola,21726,10065,Refresco cola Hacendado,0.4,L,Refresco de cola Dia Hola Cola 2 L,0.4,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Hola Cola,21713,5392,Refresco cola Hacendado,1.061,L,Refresco de cola Dia Hola Cola 330 ml,1.06,L,-0.09425070688029447
+own brands,own-brand-equivalent,Hacendado / Dia Hola Cola,21727,130617,Refresco cola Hacendado zero azúcar,0.4,L,Refresco de cola zero Dia Hola Cola 2 L,0.4,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Hola Cola,21715,107157,Refresco cola Hacendado zero azúcar,1.061,L,Refresco de cola zero Dia Hola Cola 330 ml,1.06,L,-0.09425070688029447
+own brands,own-brand-equivalent,Hacendado / Dia Upss,29046,300610,Refresco de limón Hacendado zero azúcar fresh gas,1.122,L,Refresco de limón zero Dia Upss 330 ml,1.12,L,-0.17825311942959443
+own brands,own-brand-equivalent,Hacendado / Dia Upss,21720,43867,Refresco de naranja Hacendado fresh gas,1.122,L,Refresco de naranja Dia Upss 330 ml,1.12,L,-0.17825311942959443
+own brands,own-brand-equivalent,Hacendado / Dia Upss,21722,207361,Refresco de naranja Hacendado zero azúcar fresh gas,1.122,L,Refresco de naranja zero Dia Upss 330 ml,1.12,L,-0.17825311942959443
+own brands,own-brand-equivalent,Hacendado / Dia Snack Maniac,33640,277828,Nachos Hacendado,6.0,kg,Nachos naturales Dia Snack Maniac bolsa 150 g,6.6,kg,9.999999999999986
+own brands,own-brand-substitute,Hacendado / Dia Snack Maniac,33642,252314,Cuquitos sabor queso Hacendado,8.5,kg,Bolazos sabor queso Dia Snack Maniac 100 g,9.9,kg,16.470588235294127
+own brands,own-brand-substitute,Hacendado / Dia,19817,222283,Edulcorante granulado stevia Hacendado,14.75,kg,Edulcorante stevia en polvo Dia 200 g,14.75,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Temptation,11609,3053,Cacao en polvo a la taza Hacendado,4.625,kg,Chocolate a la taza en polvo Dia Temptation 400 g,4.63,kg,0.108108108108107
+own brands,own-brand-equivalent,Hacendado / Dia Arom'arte,19940,273822,Café en cápsula ristretto Hacendado,0.19,unit,Cápsulas de café ristretto Dia Arom'arte 20 unidades,0.19,unit,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Cafetería,67659,308673,Café cortado en cápsula Hacendado,0.21,unit,Cápsulas de café cortado Dia Cafetería 16 unidades,0.21,unit,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Cafetería,22163,34615,Café soluble Classic Hacendado,19.5,kg,Café soluble clásico Dia Cafetería 200 g,19.5,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Arom'arte,10666,308137,Café con leche cappuccino Hacendado,3.4,L,Café latte cappuccino Dia Arom'arte 250 ml,3.4,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Arom'arte,10644,308135,Café con leche espresso Hacendado,3.4,L,Café latte espresso Dia Arom'arte 250 ml,3.4,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Arom'arte,10672,310648,Café con leche descafeinado Hacendado,3.4,L,Café latte descafeinado Dia Arom'arte 250 ml,3.56,L,4.705882352941182
+own brands,own-brand-substitute,Hacendado / Dia Naturmundo,14142,247479,Tortitas de arroz con chocolate con leche Hacendado,14.616,kg,Tortitas de arroz integral con chocolate negro Dia Naturmundo 130 g,14.62,kg,0.027367268746569806
+own brands,own-brand-equivalent,Hacendado / Dia Nuestra Alacena,67972,273810,Pechuga de pavo Hacendado finas lonchas,9.875,kg,Pechuga de pavo Dia Nuestra Alacena 2 x 200 g,9.98,kg,1.0632911392405076
+own brands,own-brand-equivalent,Hacendado / Dia Nuestra Alacena,59332,274755,Chopped Hacendado,4.5,kg,Chopped pork Dia Nuestra Alacena 500 g,5.18,kg,15.111111111111097
+own brands,own-brand-equivalent,Hacendado / Dia Nuestra Alacena,59334,273960,Mortadela Hacendado lonchas,5.0,kg,Mortadela Dia Nuestra Alacena 250 g,5.0,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Nuestra Alacena,11969,273952,Mortadela de pavo Hacendado finas lonchas,7.5,kg,Mortadela de pavo Dia Nuestra Alacena 200 g,7.5,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Nuestra Alacena,60964,307966,Pepperoni Hacendado lonchas,21.334,kg,Pepperoni Dia Nuestra Alacena 75 g,13.2,kg,-38.12693353332709
+own brands,own-brand-equivalent,Hacendado / Dia Láctea,51110,13096,Queso rallado mozzarella pizza-Roma de vaca Hacendado,8.0,kg,Queso mozzarella rallado Dia Láctea 200 g,8.0,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Selección Mundial,51072,48095,Queso fresco mascarpone de vaca Hacendado,11.0,kg,Queso mascarpone Dia Selección Mundial 250 g,11.0,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Selección Mundial,51230,308965,Mozzarella fresca light de vaca Hacendado,7.2,kg,Mozzarella light Dia Selección Mundial 125 g,7.92,kg,9.999999999999986
+own brands,own-brand-equivalent,Hacendado / Dia Vegecampo,61101,265078,Ensaladilla Hacendado ultracongelada,1.1,kg,Ensaladilla Dia Vegecampo 1 Kg,1.1,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Al Punto,61034,267133,Parrillada de verduras Hacendado ultracongeladas,4.125,kg,Parrillada de verduras asadas Dia Al Punto 400 g,4.13,kg,0.12121212121212199
+own brands,own-brand-equivalent,Hacendado / Dia Al Punto,35653,267137,Pisto de verduras Hacendado ultracongelado,4.667,kg,Pisto de verduras con tomate Dia Al Punto 450 g,4.42,kg,-5.292479108635096
+own brands,own-brand-substitute,Hacendado / Dia Selección Mundial,24511,274390,Lomos de salmón sin piel Hacendado congelado,23.8,kg,Lomos de salmón Dia Selección Mundial 250 g,23.56,kg,-1.0084033613445453
+own brands,own-brand-equivalent,Hacendado / Dia Al Punto,15545,294456,Churros Hacendado ultracongelados,3.0,kg,Churros Dia Al Punto 500 g,2.98,kg,-0.666666666666671
+own brands,own-brand-equivalent,Hacendado / Dia Mari Marinera,18619,50596,Mejillones en escabeche Hacendado pequeños,26.087,kg,Mejillones en escabeche 14/18 piezas Dia Mari Marinera 69 g,26.09,kg,0.011499980833362677
+own brands,own-brand-equivalent,Hacendado / Dia Mari Marinera,18602,16527,Mejillones en escabeche Hacendado medianos,40.58,kg,Mejillones en escabeche 8/12 piezas Dia Mari Marinera 69 g,40.58,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Mari Marinera,18620,145495,Mejillones al natural Hacendado pequeños,26.087,kg,Mejillones al natural 13/18 piezas Dia Mari Marinera 69 g,26.09,kg,0.011499980833362677
+own brands,own-brand-equivalent,Hacendado / Dia Vegecampo,16314,57465,Acelgas troceadas Hacendado,4.236,kg,Acelgas Dia Vegecampo 425 g,4.24,kg,0.0944287063267435
+own brands,own-brand-equivalent,Hacendado / Dia Al Punto,15604,43231,Gazpacho tradicional Hacendado,1.6,L,Gazpacho Dia Al Punto 1 L,1.59,L,-0.6249999999999978
+own brands,own-brand-equivalent,Deliplus / Dia Botikit,52740,297953,Stick de árnica Cata Pum Deliplus,4.0,unit,Stick de árnica Dia Botikit 1 unidad,4.0,unit,0.0
+own brands,own-brand-equivalent,? / Dia Vegecampo,69753,212745,Rúcula lavada,17.0,kg,Rúcula Dia Vegecampo 50 g,19.8,kg,16.470588235294127
+own brands,own-brand-substitute,+Proteínas / Dia Láctea,10676,48888P6,Leche desnatada +Proteínas & calcio,1.35,L,Leche desnatada omega 3 Dia Láctea pack 6 x 1 L,1.19,L,-11.851851851851858
+own brands,own-brand-substitute,+Proteínas / Dia Láctea,10678,48888,Leche desnatada +Proteínas & calcio,1.35,L,Leche desnatada omega 3 Dia Láctea 1 L,1.19,L,-11.851851851851858
+own brands,own-brand-substitute,Hacendado / Dia Vegedia,86167,302799,Bebida de avena con calcio barista Hacendado sin azúcares añadidos,1.2,L,Bebida de avena barista Dia Vegedia 1 L,0.99,L,-17.499999999999993
+own brands,own-brand-equivalent,Hacendado / Dia Vegedia,23925,267684P6,Bebida de almendras 0% azúcar Hacendado,1.1,L,Bebida de almendras 0% azúcares Dia Vegedia pack 6 x 1 L,1.49,L,35.45454545454545
+own brands,own-brand-equivalent,Hacendado / Dia Vegedia,23926,267684,Bebida de almendras 0% azúcar Hacendado,1.1,L,Bebida de almendras 0% azúcares Dia Vegedia 1 L,1.49,L,35.45454545454545
+own brands,own-brand-substitute,Hacendado / Dia Vegedia,23048,267683P6,Bebida de arroz sin azúcares añadidos Hacendado,1.05,L,Bebida de arroz Dia Vegedia pack 6 x 1 L,0.99,L,-5.714285714285716
+own brands,own-brand-substitute,Hacendado / Dia Vegedia,23047,267683,Bebida de arroz sin azúcares añadidos Hacendado,1.05,L,Bebida de arroz Dia Vegedia 1 L,0.99,L,-5.714285714285716
+own brands,own-brand-substitute,Hacendado / Dia Arom'arte,10688,311430,Bebida de avena con café Hacendado,3.6,L,Café cappuccino avena Dia Arom'arte 250 ml,3.6,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Láctea,10055,115833,Batido de chocolate 90% leche Hacendado,1.459,L,Batido de cacao 90% leche Dia Láctea 6 x 200 ml,1.46,L,0.06854009595613775
+own brands,own-brand-substitute,Hacendado / Diasol,20846,55574,Margarina Hacendado,3.0,kg,Margarina ligera Diasol 500 g,2.9,kg,-3.3333333333333326
+own brands,own-brand-equivalent,Bosque Verde / Dia Super Paco,71344,288581,Estropajo acero inoxidable Bosque Verde limpieza muy fuerte,0.25,unit,Estropajo acero inoxidable Dia Super Paco 3 unidades,0.25,unit,0.0
+own brands,own-brand-equivalent,Bosque Verde / Dia Super Paco,71055,288575,Posavajillas Bosque Verde,1.35,unit,Bayeta posavajillas Dia Super Paco 1 unidad,1.15,unit,-14.814814814814826
+own brands,own-brand-equivalent,Bosque Verde / Dia Super Paco,60620,288572,Bayeta polvo Bosque Verde microfibra,0.9,unit,Bayeta atrapa polvo Dia Super Paco 1 unidad,0.9,unit,0.0
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,43218,274782,Limpiacristales y multiusos Bosque Verde,1.1,L,Limpiacristales Dia Super Paco 1 L,1.1,L,0.0
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,44300,305385,Friegasuelos Classic Bosque Verde concentrado,1.7,L,Friegasuelos concentrado mascotas Dia Super Paco 1 L,1.95,L,14.705882352941169
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,20960,305382,Friegasuelos Poetic Bosque Verde concentrado,1.7,L,Friegasuelos concentrado floral Dia Super Paco 1 L,1.85,L,8.823529411764719
+own brands,own-brand-equivalent,? / Dia,2439,273364,Bolsa de rafia,0.65,unit,Bolsa de rafia 4 asas Dia 1 unidad,0.75,unit,15.384615384615374
+own brands,own-brand-substitute,Bosque Verde / Dia La Llama,47835,276676,Papel higiénico doble hoja Bosque Verde,0.2,unit,Papel higiénico Dia La Llama 12 unidades,0.2,unit,0.0
+own brands,own-brand-equivalent,? / Dia Mari Marinera,87775,269304,Patas de pulpo cocido,41.0,kg,Pata de pulpo cocido Dia Mari Marinera 250 g,39.96,kg,-2.536585365853661
+own brands,own-brand-equivalent,Hacendado / Dia Al Punto,80895,262522,Tortilla de patata y cebolla Hacendado,4.5,kg,Tortilla de patatas con cebolla Dia Al Punto 600 g,4.5,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Al Punto,80773,267420,Tortilla de patata con chorizo Hacendado,5.667,kg,Tortilla de patatas con chorizo Dia Al Punto 600 g,6.15,kg,8.52302805717311
+own brands,own-brand-substitute,Hacendado / Dia Caprichoso,68265,3387,Flan de huevo sin azúcares añadidos Hacendado,4.75,kg,Flan de huevo Dia Caprichoso 4 x 100 g,4.0,kg,-15.789473684210531
+own brands,own-brand-equivalent,Hacendado / Dia Láctea,20221,128592,Yogur natural edulcorado Hacendado 0% MG 0% azúcares añadidos,1.4,kg,Yogur natural desnatado edulcorado Dia Láctea 6 x 125 g,1.4,kg,0.0
+own brands,own-brand-equivalent,+Proteínas / Dia Láctea,86418,304179,Batido lácteo sabor chocolate +Proteínas 30 g,3.94,L,Batido alto en proteínas sabor chocolate Dia Láctea 330 ml,3.94,L,0.0
+own brands,own-brand-equivalent,+Proteínas / Dia Láctea,86419,304180,Batido lácteo sabor vainilla +Proteínas 30 g,3.94,L,Batido alto en proteínas sabor vainilla Dia Láctea 330 ml,3.94,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Saborfera,86385,50689,Fruta + leche tropical Hacendado sin azúcares añadidos,0.95,L,Bebida de fruta y leche tropical Dia Saborfera 1 L,0.95,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Saborfera,86387,173780,Fruta + leche tropical Hacendado sin azúcares añadidos,1.0,L,Bebida de fruta y leche tropical Dia Saborfera pack 6 x 200 ml,1.0,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Saborfera,86388,163217,Fruta + leche mediterráneo Hacendado sin azúcares añadidos,0.95,L,Bebida de fruta y leche mediterráneo Dia Saborfera 1 L,0.95,L,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Saborfera,86392,146653,Fruta + leche mediterráneo Hacendado sin azúcares añadidos,1.0,L,Bebida de fruta y leche mediterráneo Dia Saborfera pack 6 x 200 ml,1.0,L,0.0
+own brands,own-brand-substitute,Hacendado / Dia Saborfera,21762,310321,Smoothie mango y naranja Hacendado,6.6,L,Smoothie tropical con mango Dia Saborfera 250 ml,5.0,L,-24.242424242424242
+own brands,own-brand-equivalent,Hacendado / Dia Arom'arte,10355,273825,Café en cápsula descafeinado Hacendado,0.193,unit,Cápsulas de café descafeinado Dia Arom'arte 20 unidades,0.19,unit,-1.5544041450777257
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,22774,288570,Bayeta pequeña Bosque Verde microfibra,0.5,unit,Bayeta multiusos pequeña Dia Super Paco 3 unidades,0.5,unit,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Cafetería,23293,308672,Café en cápsula descafeinado Hacendado,0.204,unit,Cápsulas de café descafeinado Dia Cafetería 16 unidades,0.19,unit,-6.8627450980392135
+own brands,own-brand-equivalent,Hacendado / Dia Upss,21719,35484,Refresco de naranja Hacendado fresh gas,1.122,L,Refresco de naranja Dia Upss 2 L,0.48,L,-57.2192513368984
+own brands,own-brand-substitute,Hacendado / Dia Snack Maniac,22245,277827,Patatas fritas clásicas Hacendado,6.0,kg,Patatas fritas artesanas Dia Snack Maniac 2 x 150 g,6.0,kg,0.0
+own brands,own-brand-equivalent,? / ?,69581,11461,Cogollos de lechuga,0.35,unit,Cogollos 3 unidades,0.4,unit,14.285714285714302
+own brands,own-brand-substitute,Hacendado / Dia Selección Mundial,17577,306664,Pasta fresca girasoles rellena de pesto y queso de oveja Hacendado,7.8,kg,Pasta fresca media luna rellena de queso Dia Selección Mundial 250 g,7.56,kg,-3.076923076923077
+own brands,own-brand-substitute,Hacendado / Dia El diablo,21708,310405,Bebida energética Zero Furious Energy drink Hacendado,2.0,L,Bebida energética candy zero Dia El diablo 500 ml,1.98,L,-1.0000000000000009
+own brands,own-brand-substitute,Hacendado / Dia El diablo,21706,305552,Bebida energética Zero Katrine Energy drink Hacendado,2.0,L,Bebida energética cítrica zero Dia El diablo 500 ml,1.98,L,-1.0000000000000009
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,49073,297913,Bolsas zip congelación medianas Bosque Verde reutilizables,0.06,unit,Bolsas de congelación doble zip 1 litro Dia Super Paco 20 unidades,0.06,unit,0.0
+own brands,own-brand-substitute,Compy / Dia Deliperro,52135,296071,Snack palitos con pollo y ternera perro adulto Compy,5.5,kg,Snack para perros palitos con pollo Dia Deliperro 200 g,5.5,kg,0.0
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,49074,297915,Bolsas zip congelación grandes Bosque Verde reutilizables,0.084,unit,Bolsas de congelación doble zip 3 litros Dia Super Paco 15 unidades,0.09,unit,7.14285714285714
+own brands,own-brand-equivalent,Compy / Dia Deligato,22008,296061,Snack barritas de pollo e hígado gato Compy,21.0,kg,Snack para gatos sticks de pollo e hígado Dia Deligato 10 x 5 g,25.8,kg,22.857142857142865
+own brands,own-brand-equivalent,Hacendado / Dia Naturmundo,16833,119605,Combinado frutos secos Hacendado,13.0,kg,Mix de frutos secos clásico Dia Naturmundo 200 g,13.0,kg,0.0
+own brands,own-brand-equivalent,Hacendado / Dia Snack Maniac,13889,296683,Garfitos de maíz sabor queso Hacendado,9.375,kg,Ganchitos sabor queso Dia Snack Maniac 80 g,9.38,kg,0.053333333333349664
+own brands,own-brand-equivalent,Hacendado / Dia Al Punto,22453,218533,Fideos orientales sabor pollo Hacendado,12.308,kg,Noodles sabor pollo Dia Al Punto 65 g,12.31,kg,0.01624959376016477
+own brands,own-brand-equivalent,Hacendado / Dia Temptation,12362,33080,Huevos sorpresa de chocolate Hacendado dibujo,31.667,kg,Huevo de chocolate con sorpresa Dia Temptation 60 g,31.5,kg,-0.5273628698645338
+own brands,own-brand-substitute,Steinburg / Dia Ramblers,66771,81852,Cerveza Shandy Steinburg sabor limón,1.091,L,Cerveza shandy sin alcohol Dia Ramblers 33 cl,1.09,L,-0.09165902841429263
+own brands,own-brand-substitute,Hacendado / Dia Nuestra Alacena,20273,273737,Jamón cocido extrafino Hacendado lonchas,16.0,kg,Jamón cocido extra 97% Dia Nuestra Alacena 150 g,13.27,kg,-17.062500000000004
+own brands,own-brand-substitute,Hacendado / Dia Selección Mundial,8180,312981,Queso lonchas cheddar de vaca Hacendado,9.75,kg,Queso cheddar vintage Dia Selección Mundial 200 g,12.45,kg,27.692307692307683
+own brands,own-brand-substitute,Hacendado / Dia Láctea,51232,263519,Queso en porciones light Hacendado,6.0,kg,Queso de untar natural light Dia Láctea 250 g,4.68,kg,-22.000000000000007
+own brands,own-brand-equivalent,Hacendado / Dia Fruticampo,61089,305811,Mix frutos rojos Hacendado ultracongeladas,6.667,kg,Frutos rojos congelados Dia Fruticampo 300 g,6.63,kg,-0.5549722513874311
+own brands,own-brand-equivalent,Hacendado / Dia Patatas Unidas,61421,262863,Patatas prefritas corte fino Hacendado ultracongeladas,1.85,kg,Patatas corte fino Dia Patatas Unidas 1 Kg,1.85,kg,0.0
+own brands,own-brand-substitute,Hacendado / Dia Al Punto,63340,56444,Pizza masa fina 4 quesos Hacendado ultracongelada,6.411,kg,Pizza 4 quesos Dia Al Punto 390 g,7.08,kg,10.43518951801592
+own brands,own-brand-substitute,Hacendado / Dia Al Punto,21594,168839,Pizza Kebab con pollo asado Hacendado ultracongelada,7.25,kg,Pizza de pollo Dia Al Punto 400 g,6.75,kg,-6.896551724137934
+own brands,own-brand-substitute,Hacendado / Dia Mari Marinera,63101,293946,Filetes de merluza al huevo Hacendado ultracongelados,8.584,kg,Filetes de merluza empanados Dia Mari Marinera 600 g,7.82,kg,-8.900279589934756
+own brands,own-brand-substitute,? / Dia Vegecampo,69435,272828,Lechuga romana cortada y lavada,5.75,kg,Lechuga iceberg lavada Dia Vegecampo 200 g,4.45,kg,-22.608695652173903
+own brands,own-brand-equivalent,Bosque Verde / Dia Super Paco,44413,274589,Agua para plancha Bosque Verde perfume ropa limpia,1.5,L,Agua de plancha Dia Super Paco 1 L,0.99,L,-34.0
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,19908,310354,Limpiador WC Aqua Bosque Verde en gel antical,1.15,L,Gel limpiador WC brisa Dia Super Paco 1 L,1.19,L,3.4782608695652195
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,42203,310355,Limpiador WC Flor de Cerezo Bosque Verde en gel,1.15,L,Gel limpiador WC floral Dia Super Paco 1 L,1.19,L,3.4782608695652195
+own brands,own-brand-equivalent,Bosque Verde / Dia Super Paco,44215,274781,Limpiador Placas de Inducción Bosque Verde líquido,3.5,L,Limpiador de vitrocerámica e inducción Dia Super Paco 500 ml,3.5,L,0.0
+own brands,own-brand-substitute,Bosque Verde / Dia La Llama,49176,276689,Papel cocina Gigante Absorbente Bosque Verde,2.95,unit,Papel multiusos absorbente Dia La Llama 1 unidad,2.95,unit,0.0
+own brands,own-brand-substitute,Hacendado / Dia Selección Mundial,22612,302187,Taquitos de salmón ahumado Hacendado,38.0,kg,Salmón ahumado reducido en sal Dia Selección Mundial 100 g,37.0,kg,-2.631578947368418
+own brands,own-brand-substitute,Hacendado / ?,39010,180348,Zumo pura naranja Hacendado,1.85,L,Zumo de naranja recién exprimido 1 L,4.95,L,167.56756756756755
+own brands,own-brand-substitute,Hacendado / Dia Saborfera,21776,310315,Zumo de naranja Hacendado,3.334,L,Zumo de naranja 100% exprimido sin pulpa Dia Saborfera 330 ml,3.03,L,-9.11817636472706
+own brands,own-brand-equivalent,Bosque Verde / Dia La Llama,49619,276683,Papel hogar Compacto Absorbente Bosque Verde,0.767,unit,Papel de cocina absorbente Dia La Llama 3 unidades,0.77,unit,0.39113428943937656
+own brands,own-brand-substitute,Bosque Verde / Dia La Llama,12912,276681,Papel higiénico Suave Bosque Verde,0.463,unit,Papel higiénico perfumado 4 capas Dia La Llama 8 unidades,0.47,unit,1.5118790496760237
+own brands,own-brand-equivalent,Deliplus / Dia Botikit,79712,299285,Toallitas de manos hidroalcohólicas Deliplus 75% Alcohol,0.067,unit,Toallitas de manos desinfectantes Dia Botikit 15 unidades,0.07,unit,4.47761194029852
+own brands,own-brand-substitute,Bosque Verde / Dia Super Paco,14456,288352,Bolsas congelación grandes Bosque Verde reutilizables,0.038,unit,Bolsas de congelación 4 litros Dia Super Paco 30 unidades,0.02,unit,-47.36842105263158

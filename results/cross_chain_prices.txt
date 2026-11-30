@@ -1,0 +1,8 @@
+476 Mercadona-Dia pairs from OpenCesta, 476 with a checked price per kilo or litre on both sides.
+
+own brands (335 pairs):
+    cheaper at Mercadona 65, at Dia 68, within 1% 202
+    Dia vs Mercadona: median +0.0%, middle half -0.4% to +0.0%
+same product (141 pairs):
+    cheaper at Mercadona 57, at Dia 12, within 1% 72
+    Dia vs Mercadona: median +0.0%, middle half -0.0% to +7.8%
