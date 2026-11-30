@@ -19,5 +19,26 @@
     "ci_high":0.8367864765,
     "auc_equivalent_vs_different":0.84138322,
     "ranks_classes_in_order":true
+  },
+  "embeddings":{
+    "auc_match_vs_different":0.3959311424,
+    "ci_low":0.3194995873,
+    "ci_high":0.4699457707,
+    "auc_equivalent_vs_different":0.4171201814,
+    "ranks_classes_in_order":false
+  },
+  "embeddings_finetuned":{
+    "auc_match_vs_different":0.373015873,
+    "ci_low":0.3042173749,
+    "ci_high":0.4422908822,
+    "auc_equivalent_vs_different":0.4156462585,
+    "ranks_classes_in_order":false
+  },
+  "finetuned_on_28_categories":{
+    "auc_match_vs_different":0.5881958417,
+    "ci_low":0.513976962,
+    "ci_high":0.6606469462,
+    "auc_equivalent_vs_different":0.6443310658,
+    "ranks_classes_in_order":true
   }
 }

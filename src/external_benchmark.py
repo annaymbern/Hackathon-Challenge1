@@ -173,6 +173,10 @@ def available_methods(include_models):
         catalogue_model = catalog_model_name()
         if catalogue_model:
             methods['embeddings_finetuned_catalog'] = _embedding_scorer(catalogue_model)
+        from off_benchmark import off_model_name
+        off_model = off_model_name()
+        if off_model:
+            methods['finetuned_on_28_categories'] = _embedding_scorer(off_model)
     return methods
 
 

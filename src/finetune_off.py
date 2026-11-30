@@ -51,6 +51,80 @@ def build_triplets(table, train_index, positives=3, seed=RANDOM_SEED):
     return triplets, hard
 
 
+def train_on_cpu(table, triplets, output_dir, base_model=BASE_MODEL, epochs=1,
+                 batch_size=16, seed=RANDOM_SEED, max_length=64, lr=2e-5, log_every=25):
+    """The same training as finetune.train, written out so it runs on a laptop.
+
+    The library's fit() goes through a general-purpose trainer that, on our
+    two-core machine, spent minutes on the first step. This loop does exactly
+    what MultipleNegativesRankingLoss does: for each anchor, the positive must
+    score higher than every other positive in the batch and than the chosen
+    negative. Two choices make it fit a CPU:
+
+      Texts are cut at 64 word pieces. The name and the first ingredients
+      come first in the text, and they are what says what a product is; the
+      tail of a long ingredient list is mostly additives.
+
+      The word-embedding table (a quarter of a billion numbers, one row per
+      word piece in fifty languages) is frozen. Our 12,000 products would
+      only move the few thousand rows they use, and freezing it makes each
+      step several times cheaper. The twelve layers above it are trained.
+    """
+    import random
+    import time
+
+    import torch
+    import torch.nn.functional as F
+    from sentence_transformers import SentenceTransformer
+
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    model = SentenceTransformer(base_model, device='cpu')
+    model.max_seq_length = max_length
+    transformer = model[0].auto_model
+    transformer.embeddings.word_embeddings.weight.requires_grad = False
+    params = [p for p in model.parameters() if p.requires_grad]
+    optimiser = torch.optim.AdamW(params, lr=lr)
+    texts = table['text'].tolist()
+    steps = (len(triplets) + batch_size - 1) // batch_size * epochs
+    warmup = max(1, steps // 10)
+    schedule = torch.optim.lr_scheduler.LambdaLR(
+        optimiser, lambda s: min(1.0, (s + 1) / warmup) * max(0.0, (steps - s) / max(1, steps - warmup))
+        if s >= warmup else (s + 1) / warmup)
+
+    def encode(batch):
+        features = model.tokenize(batch)
+        return F.normalize(model(features)['sentence_embedding'], dim=-1)
+
+    model.train()
+    step, started = 0, time.time()
+    for _ in range(epochs):
+        order = list(range(len(triplets)))
+        random.shuffle(order)
+        for start in range(0, len(order), batch_size):
+            chunk = [triplets[i] for i in order[start:start + batch_size]]
+            anchors = encode([texts[a] for a, _, _ in chunk])
+            others = encode([texts[p] for _, p, _ in chunk] + [texts[n] for _, _, n in chunk])
+            scores = anchors @ others.T * 20.0
+            loss = F.cross_entropy(scores, torch.arange(len(chunk)))
+            optimiser.zero_grad()
+            loss.backward()
+            optimiser.step()
+            schedule.step()
+            step += 1
+            if step % log_every == 0 or step == steps:
+                rate = (time.time() - started) / step
+                print(f'    step {step}/{steps}  loss {loss.item():.3f}  '
+                      f'{rate:.1f} s/step, about {rate * (steps - step) / 60:.0f} min left',
+                      flush=True)
+    output_dir = Path(output_dir)
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    model.eval()
+    model.save(str(output_dir))
+    return output_dir
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -60,6 +134,10 @@ def main():
     parser.add_argument('--seed', type=int, default=RANDOM_SEED)
     parser.add_argument('--output', default=str(OUTPUT_DIR))
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--cpu-loop', action='store_true',
+                        help='Use the plain training loop above, for a machine without a GPU.')
+    parser.add_argument('--max-triplets', type=int, default=None,
+                        help='Train on a random subset, to fit a time budget.')
     args = parser.parse_args()
 
     table = load()
@@ -77,7 +155,15 @@ def main():
           f'{"  <- PROBLEM" if leaked else "  (none, as it should be)"}')
     if args.dry_run:
         return
-    saved = train(table, triplets, args.output, BASE_MODEL, args.epochs, args.batch_size, args.seed)
+    if args.max_triplets and len(triplets) > args.max_triplets:
+        triplets = triplets[:args.max_triplets]  # already shuffled with the seed
+        print(f'Using the first {len(triplets):,} triplets')
+    if args.cpu_loop:
+        saved = train_on_cpu(table, triplets, args.output, BASE_MODEL, args.epochs,
+                             args.batch_size, args.seed)
+    else:
+        saved = train(table, triplets, args.output, BASE_MODEL, args.epochs,
+                      args.batch_size, args.seed)
     print(f'Saved to {saved}. Now: python src/off_benchmark.py --methods all')
 
 

@@ -108,6 +108,21 @@ def _embedding_scorer(model_name):
     return score
 
 
+def _hybrid_scorer(model_name, weight=0.5):
+    """Half pieces-of-words, half meaning.
+
+    The two fail in different places: TF-IDF misses that "nata" and "crema"
+    are the same thing, embeddings miss that "aceite de oliva" and "aceite de
+    orujo de oliva" are not. Averaging the two cosine scores is the simplest
+    way to let each cover for the other."""
+    embedded = _embedding_scorer(model_name)
+
+    def score(queries, candidates, rng=None):
+        return (weight * np.asarray(score_tfidf(queries, candidates), dtype=np.float32)
+                + (1 - weight) * np.asarray(embedded(queries, candidates), dtype=np.float32))
+    return score
+
+
 def off_model_name():
     import os
     local = PROJECT_ROOT / 'models' / 'finetuned_off'
@@ -128,6 +143,9 @@ def methods(include_models):
         catalogue = off_model_name()
         if catalogue:
             chosen['finetuned_on_28_categories'] = _embedding_scorer(catalogue)
+        chosen['hybrid_tfidf_embeddings'] = _hybrid_scorer(DEFAULT_MODEL)
+        if catalogue:
+            chosen['hybrid_tfidf_finetuned'] = _hybrid_scorer(catalogue)
     return chosen
 
 
