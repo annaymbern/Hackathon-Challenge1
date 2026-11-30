@@ -1,0 +1,40 @@
+{
+  "built_at_utc": "2026-11-30T17:53:14+00:00",
+  "source": "OpenCesta daily releases (ODbL 1.0)",
+  "days_read": 93,
+  "days_missing": [
+    "2026-09-20"
+  ],
+  "from": "2026-08-28",
+  "to": "2026-11-29",
+  "daily_rows_read": 2469069,
+  "change_rows_kept": 62208,
+  "products_still_listed": 14458,
+  "products_whose_price_changed": 5704,
+  "went_up": 1827,
+  "went_down": 1900,
+  "median_change_pct_of_those_that_moved": 0.0,
+  "per_chain": {
+    "ahorramas": {
+      "products": 4469,
+      "changed": 1770,
+      "up": 628,
+      "down": 611,
+      "mean_change_pct": 0.66
+    },
+    "dia": {
+      "products": 5569,
+      "changed": 3089,
+      "up": 795,
+      "down": 986,
+      "mean_change_pct": 0.03
+    },
+    "mercadona": {
+      "products": 4420,
+      "changed": 845,
+      "up": 404,
+      "down": 303,
+      "mean_change_pct": 0.44
+    }
+  }
+}
