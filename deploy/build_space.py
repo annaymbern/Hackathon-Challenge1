@@ -49,8 +49,10 @@ def assemble():
 def upload(repo_id):
     from getpass import getpass
 
-    from huggingface_hub import HfApi
-    api = HfApi(token=getpass('Hugging Face write token: '))
+    from huggingface_hub import HfApi, get_token
+    # A token from `huggingface_hub.login()` or HF_TOKEN is used if there is
+    # one; otherwise it is asked for here, where it is not echoed or saved.
+    api = HfApi(token=get_token() or getpass('Hugging Face write token: '))
     api.create_repo(repo_id, repo_type='space', space_sdk='docker', exist_ok=True)
     api.upload_folder(folder_path=str(BUILD), repo_id=repo_id, repo_type='space',
                       commit_message='Update the app from the GitHub repo')

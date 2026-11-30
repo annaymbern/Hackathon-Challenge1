@@ -80,7 +80,8 @@ def train_on_cpu(table, triplets, output_dir, base_model=BASE_MODEL, epochs=1,
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    model = SentenceTransformer(base_model, device='cpu')
+    device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    model = SentenceTransformer(base_model, device=device)
     model.max_seq_length = max_length
     transformer = model[0].auto_model
     transformer.embeddings.word_embeddings.weight.requires_grad = False
@@ -107,7 +108,7 @@ def train_on_cpu(table, triplets, output_dir, base_model=BASE_MODEL, epochs=1,
             anchors = encode([texts[a] for a, _, _ in chunk])
             others = encode([texts[p] for _, p, _ in chunk] + [texts[n] for _, _, n in chunk])
             scores = anchors @ others.T * 20.0
-            loss = F.cross_entropy(scores, torch.arange(len(chunk)))
+            loss = F.cross_entropy(scores, torch.arange(len(chunk), device=scores.device))
             optimiser.zero_grad()
             loss.backward()
             optimiser.step()
@@ -134,8 +135,9 @@ def main():
     parser.add_argument('--seed', type=int, default=RANDOM_SEED)
     parser.add_argument('--output', default=str(OUTPUT_DIR))
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--cpu-loop', action='store_true',
-                        help='Use the plain training loop above, for a machine without a GPU.')
+    parser.add_argument('--plain-loop', '--cpu-loop', dest='cpu_loop', action='store_true',
+                        help='Use the plain training loop above (train_on_cpu). It uses a '
+                             'GPU when there is one; the numbers in our log came from it.')
     parser.add_argument('--max-triplets', type=int, default=None,
                         help='Train on a random subset, to fit a time budget.')
     args = parser.parse_args()

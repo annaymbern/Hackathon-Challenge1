@@ -7,6 +7,8 @@ in name and ingredients, with what each one costs per kilo at Mercadona and
 how much you would save. It covers 28 supermarket categories of Open Food
 Facts in Spain, plus everything Mercadona sells.
 
+**Try it online:** https://huggingface.co/spaces/helenacollart/same-thing-for-less
+
 ## Run the demo
 
 ```bash
@@ -19,7 +21,11 @@ streamlit run app/app.py
 That is everything. The data and the product vectors are in the repository,
 so the app needs no model download, no API key and no account. It opens in
 your browser: pick an aisle, type a product (`yogur griego`, `aceite de
-oliva`, `Hacendado`), and choose it from the list.
+oliva`, `Hacendado`), and choose it from the list. Three tabs:
+
+- **Closest match**: what the model thinks is the same product, mistakes included.
+- **Cheaper**: the close matches that cost less per kilo, with the saving.
+- **Greener**: the close matches with an Eco-Score at least as good as yours.
 
 The first version, yogurts only, still runs: `streamlit run app/yogurts.py`.
 
@@ -33,11 +39,15 @@ The first version, yogurts only, still runs: `streamlit run app/yogurts.py`.
 
 - **Products** come from [Open Food Facts](https://world.openfoodfacts.org/)
   (ODbL), read from its official daily export
-  ([openfoodfacts/product-database](https://huggingface.co/datasets/openfoodfacts/product-database))
-  by `src/build_off_export.py`. Only 1,505 of Mercadona's 3,523 food barcodes
+  ([openfoodfacts/product-database](https://huggingface.co/datasets/openfoodfacts/product-database),
+  7.7 GB, 4.8 million products) by `src/build_off_export.py`. It reads one
+  column at a time and keeps only the Spanish products, in 20 seconds; the
+  same filter as one DuckDB query took 5 minutes, so DuckDB does the joins
+  instead. Only 1,505 of Mercadona's 3,523 food barcodes
   are in Open Food Facts; for the rest we take the product from Mercadona's
   own listing, and the app says so.
-- **Prices** are joined on the barcode (`src/join_prices.py`): Mercadona's
+- **Prices** are joined on the barcode, in SQL run by DuckDB over the Parquet
+  files ([sql/catalogue.sql](sql/catalogue.sql)): Mercadona's
   shelf price from the day before, from
   [OpenCesta](https://github.com/ruvelro/opencesta) (ODbL), and
   [Open Prices](https://prices.openfoodfacts.org/) for other shops. Every
@@ -83,11 +93,16 @@ Reproduce it:
 
 ```bash
 python src/off_benchmark.py                      # the methods with no model
-python src/finetune_off.py --positives 1 --cpu-loop   # about 30 min on a laptop
-python src/off_benchmark.py --methods all        # everything
+python src/off_benchmark.py --methods all        # everything; downloads our model
 python src/external_benchmark.py --methods all
+python src/finetune_off.py --positives 1 --plain-loop   # retrain: 30 min on a laptop
 python src/build_index.py                        # the vectors the app reads
 ```
+
+Or in Colab, with nothing installed:
+[03_reproduce_and_publish.ipynb](https://colab.research.google.com/github/annaymbern/Hackathon-Challenge1/blob/main/notebooks/03_reproduce_and_publish.ipynb).
+The model is published as
+[helenacollart/supermarket-similarity](https://huggingface.co/helenacollart/supermarket-similarity).
 
 The yogurt-only results that came first (88.6% for our yogurt model, on 66
 yogurts) are in [results/benchmark_full.txt](results/benchmark_full.txt) and
@@ -111,16 +126,29 @@ in [LOG.md](LOG.md), together with why they were easier than this.
 |---|---|
 | `src/build_off_export.py` | Spanish products from the official Open Food Facts export |
 | `src/supermarkets.py` | Five Spanish chains: food filter, price cross-check, regional prices |
-| `src/join_prices.py` | Joins the two on the barcode: the table the app reads |
 | `src/price_history.py` | Daily prices since 28 August, stored only when they change |
+| `sql/catalogue.sql`, `src/join_prices.py` | The join on the barcode, in DuckDB: the table the app reads |
 | `src/textprep.py` | Cleans names and ingredient text, the same for every method |
+| `src/scoring.py` | Every method with no model, as a matrix of scores |
 | `src/off_benchmark.py` | The 28-category benchmark |
 | `src/external_benchmark.py` | The benchmark on pairs judged by OpenCesta, not by us |
 | `src/finetune_off.py` | Finetunes the model on the 28 categories |
 | `src/build_index.py` | Embeds the app's catalogue once |
-| `app/app.py` | The demo |
-| `src/catalog_benchmark.py`, `src/cross_chain_prices.py` | Side studies on the supermarket data, see LOG.md |
+| `app/app.py`, `app/look.py` | The demo, and how it looks and why |
+| `deploy/build_space.py` | Publishes the app on Hugging Face Spaces |
+| `extras/` | Side studies the app does not use, see [extras/README.md](extras/README.md) |
 | `src/build_yogurt_dataset.py`, `src/evaluation.py`, `src/benchmark.py`, `src/finetune.py`, `src/similarity.py`, `app/yogurts.py` | The yogurt version |
+
+## Tools, and what each one is for
+
+| Tool | Job |
+|---|---|
+| pyarrow | Reading the 7.7 GB Open Food Facts export column by column |
+| DuckDB | The joins and the report, in SQL over Parquet files |
+| scikit-learn | TF-IDF, the strongest method with no AI, and the food classifier in `supermarkets.py` |
+| sentence-transformers, PyTorch | The embedding model and its finetuning |
+| Hugging Face | Where the data comes from, where our model lives, and where the app runs |
+| Streamlit | The app |
 
 ## Data licences
 

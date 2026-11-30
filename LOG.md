@@ -3,6 +3,28 @@
 Patricia Cerdà, Helena Collart, Jana Biosca and Anna Ymbern
 This is our logbook. Every time we make an important decision, change direction or find a problem, we write it here: what we believed, what we found, what we decided and why. Newest entries go at the top.
 
+## 30 Nov 2026 (night)
+### How we get the data, then and now
+
+- **In Work 1 we said:** Open Food Facts for the products, Open Prices for the prices, DuckDB to handle the big files.
+- **The 300 yogurts (October):** the search API kept failing, so `build_yogurt_dataset.py` streamed the full Open Food Facts CSV export in chunks, and DuckDB queried the Open Prices export. Every yogurt still says `product_source_mode = stream`.
+- **The 28 categories (today):** same source, Open Food Facts' own export, but the Parquet version they publish daily on Hugging Face. 7.7 GB, 4.8 million products.
+- **We tried the filter in DuckDB first, as planned:** one SQL query, 5 min 19 s. Reading only the country column with pyarrow and fetching the rest only where there are Spanish products: 20 seconds. So pyarrow does the scan and DuckDB does what it is good at: the join with the prices, now in plain SQL in `sql/catalogue.sql`, and the report.
+- Rewriting the join in SQL also fixed something: the pandas version picked the aisle for products Mercadona does not sell from a table that included guesses, so legumes ended up under "Aperitivos". In SQL it learns only from products both sides really share. 4,237 products moved to the right aisle.
+
+### The app, redesigned
+
+- **Three tabs, which are also the demo:** Closest match (the AI, mistakes included), Cheaper (the reason anyone would use it), Greener (the course's angle).
+- **Price comes first,** because that is what is actually useful. The Cheaper tab only shows close matches that cost less per kilo, closest first, and the headline is the closest cheaper one, not the biggest saving: a big saving on a different product is no saving.
+- **Greener:** the close matches with an Eco-Score at least as good as yours. The Eco-Score is Open Food Facts' own. It is on 71% of the catalogue but only on 992 products that also have a price, because the products we took from Mercadona's website do not have one. We say that instead of hiding it.
+- **The look** borrows from what a Spanish shopper already reads: the yellow shelf label for your product's price, round offer stickers for the saving, the official Nutri-Score colours, and the pack photo first, like scanner apps such as Yuka.
+
+### Tidying up
+
+- The side studies the app does not use (the benchmark on the shops' own categories, the Mercadona vs Dia price comparison, the first API downloader) moved to `extras/`, with a note on what each one found.
+- The app can now be published on Hugging Face Spaces (`deploy/build_space.py`). It needs no model there, only the data and the precomputed vectors, so it builds in a couple of minutes. Work 2 planned this and we never did it.
+- The model goes on Hugging Face as `helenacollart/supermarket-similarity`, with a card that says what it was trained on, its numbers, and where it fails.
+
 ## 30 Nov 2026 (evening)
 ### Back to Open Food Facts, and the model finally earns its place
 

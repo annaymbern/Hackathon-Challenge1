@@ -128,7 +128,8 @@ def off_model_name():
     local = PROJECT_ROOT / 'models' / 'finetuned_off'
     if (local / 'config.json').exists():
         return str(local)
-    return os.environ.get('OFF_MODEL_ID') or None
+    # Published on the Hugging Face Hub, with the card in deploy/model_card.md.
+    return os.environ.get('OFF_MODEL_ID', 'helenacollart/supermarket-similarity')
 
 
 def methods(include_models):
