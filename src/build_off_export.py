@@ -11,6 +11,16 @@ It is 7.7 GB for 4.8 million products from every country. It is read one row
 group at a time, so it never has to fit in memory, and only the Spanish
 products are kept. The download is cached outside the repository.
 
+We tried this first in DuckDB, the tool we chose in Work 1, as one query:
+
+    SELECT count(*) FROM 'food.parquet' WHERE list_contains(countries_tags, 'en:spain')
+
+It took 5 min 19 s on our two-core machine, because it decodes every list of
+countries in full. Reading only the country column, one row group at a time,
+and fetching the other columns only for the groups that have Spanish rows,
+takes 20 seconds. So the scan stays here, in pyarrow, and DuckDB does what it
+is best at: the joins in sql/catalogue.sql, over the small files this writes.
+
 The output has the same columns as data/yogurts_spain.parquet, so everything
 that reads the yogurts (evaluation, pricing, the app) reads this too, plus:
 
@@ -47,7 +57,8 @@ COUNTRY = 'en:spain'
 COLUMNS = ['code', 'product_name', 'brands', 'ingredients_text', 'countries_tags',
            'categories_tags', 'quantity', 'obsolete', 'nutriscore_grade', 'nova_group',
            'environmental_score_grade', 'stores', 'labels_tags', 'last_modified_t',
-           'completeness', 'unique_scans_n']
+           'completeness', 'unique_scans_n', 'images', 'lang']
+IMAGE_ROOT = 'https://images.openfoodfacts.org/images/products'
 
 
 def pick_text(entries, prefer=('es', 'main', 'en')):
@@ -65,6 +76,30 @@ def pick_text(entries, prefer=('es', 'main', 'en')):
         if by_lang.get(lang):
             return by_lang[lang]
     return next((t for t in by_lang.values() if t), '')
+
+
+def image_url(code, images, lang=None):
+    """The front photo of the pack, as Open Food Facts serves it.
+
+    Photos are stored per language ("front_es", "front_fr"); the Spanish one
+    is preferred, then the product's main language, then any front photo.
+    Long barcodes are split into folders of three digits, which is how Open
+    Food Facts lays out its image server.
+    """
+    if images is None or len(images) == 0:
+        return None
+    fronts = {i.get('key'): i.get('rev') for i in images
+              if str(i.get('key') or '').startswith('front') and i.get('rev')}
+    for key in ['front_es', f'front_{lang}', 'front'] + sorted(fronts):
+        if key in fronts:
+            code = str(code)
+            if len(code) > 8:
+                padded = code.zfill(13)
+                folder = '/'.join([padded[:3], padded[3:6], padded[6:9], padded[9:]])
+            else:
+                folder = code
+            return f'{IMAGE_ROOT}/{folder}/{key}.{int(fronts[key])}.400.jpg'
+    return None
 
 
 def top_category(tags):
@@ -137,6 +172,8 @@ def to_project_columns(raw):
         'unique_scans_n': raw.get('unique_scans_n'),
         'last_modified_t': raw.get('last_modified_t'),
         'obsolete': raw['obsolete'].fillna(False).astype(bool) if 'obsolete' in raw else False,
+        'image_url': [image_url(c, i, l) for c, i, l in
+                      zip(raw['code'], raw['images'], raw.get('lang', [None] * len(raw)))],
     })
     valid = table['barcode'].str.fullmatch(r'\d{8}|\d{12}|\d{13}|\d{14}', na=False)
     table = table[valid & table['product_name'].ne('') & ~table['obsolete']]

@@ -1,5 +1,5 @@
 {
-  "built_at_utc": "2026-11-30T19:04:46+00:00",
+  "built_at_utc": "2026-11-30T20:50:18+00:00",
   "source": "https://huggingface.co/datasets/openfoodfacts/product-database (food.parquet), ODbL 1.0",
   "products_scanned": 4822524,
   "spanish_products": 321356,
@@ -8,7 +8,7 @@
   "mercadona_food_barcodes": 3523,
   "mercadona_barcodes_in_open_food_facts": 1505,
   "with_ingredients": 21754,
-  "own_brand_candidates": 11095,
+  "own_brand_candidates": 11508,
   "per_category": {
     "en:cheeses": 6502,
     "en:sauces": 4449,

@@ -514,12 +514,13 @@ def build(include_carrefour=False, offline_dir=None):
     covered = set(fresh['chain'].unique())
     if len(fresh):
         details = easy[easy['chain'].isin(covered)][['chain', 'sku'] + DETAIL_COLUMNS
-                                                    + ['ean', 'brand']].rename(
-            columns={'ean': 'ean_easy', 'brand': 'brand_easy'})
+                                                    + ['ean', 'brand', 'photo_url']].rename(
+            columns={'ean': 'ean_easy', 'brand': 'brand_easy', 'photo_url': 'photo_easy'})
         fresh = fresh.merge(details.drop_duplicates(['chain', 'sku']),
                             on=['chain', 'sku'], how='left')
         fresh['ean'] = fresh['ean'].fillna(fresh.pop('ean_easy'))
         fresh['brand'] = fresh['brand'].fillna(fresh.pop('brand_easy'))
+        fresh['photo_url'] = fresh['photo_url'].fillna(fresh.pop('photo_easy'))
         # Mercadona publishes no brand field, but its own brands are always in
         # the shelf name ("Yogur griego natural Hacendado").
         named = fresh['name'].str.extract(MERCADONA_BRANDS, expand=False)
