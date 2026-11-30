@@ -1,0 +1,16 @@
+{
+  "word_overlap":{
+    "auc_match_vs_different":0.5140565616,
+    "ci_low":0.4454361552,
+    "ci_high":0.5783055462,
+    "auc_equivalent_vs_different":0.4900226757,
+    "ranks_classes_in_order":false
+  },
+  "jaccard":{
+    "auc_match_vs_different":0.5031857814,
+    "ci_low":0.4323370253,
+    "ci_high":0.5673629142,
+    "auc_equivalent_vs_different":0.5395124717,
+    "ranks_classes_in_order":false
+  }
+}

@@ -16,6 +16,7 @@ data/*.duckdb
 !data/mercadona_prices.csv
 !data/supermarkets.parquet
 !data/supermarkets.provenance.json
+!data/external_pairs.csv
 !data/own_brands.csv
 
 
