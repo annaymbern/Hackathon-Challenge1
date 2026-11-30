@@ -1,0 +1,32 @@
+{
+  "built_at_utc": "2026-11-30T17:38:15+00:00",
+  "sources": {
+    "easycompra": {
+      "url": "https://raw.githubusercontent.com/elopositor/EasyCompra-datos/main",
+      "licence": "none stated; data belongs to the supermarkets and to Open Food Facts (ODbL)"
+    },
+    "opencesta_catalogue": {
+      "url": "https://raw.githubusercontent.com/ruvelro/opencesta/main/catalog/mercadona.parquet",
+      "licence": "ODbL 1.0"
+    }
+  },
+  "carrefour_included": false,
+  "rows_per_chain": {
+    "mercadona": 2945,
+    "dia": 759,
+    "lidl": 220,
+    "alimerka": 4468
+  },
+  "failures": {},
+  "rows": 8392,
+  "with_barcode": 2945,
+  "with_ingredients": 3101,
+  "with_price_per_unit": 7340,
+  "price_check": {
+    "not checked": 4602,
+    "agrees": 3738,
+    "disagrees": 38,
+    "drained weight": 14
+  },
+  "excluded_pet_or_household": 307
+}

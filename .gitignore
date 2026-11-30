@@ -14,6 +14,8 @@ data/*.duckdb
 !data/train_test_split.csv
 !data/yogurts_spain.parquet
 !data/mercadona_prices.csv
+!data/supermarkets.parquet
+!data/supermarkets.provenance.json
 !data/own_brands.csv
 
 
