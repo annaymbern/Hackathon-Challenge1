@@ -14,3 +14,4 @@ numpy>=1.26
 # Demo interface
 streamlit>=1.30
 
+zxing-cpp>=2.2
