@@ -61,6 +61,58 @@ python src/benchmark.py --methods all --split test  # prints the table
 The seed is fixed, so you should get the same numbers. Full results and the
 caveats are in [results/](results/) and [LOG.md](LOG.md).
 
+## The whole supermarket
+
+The yogurts were the proof of concept. The project now covers the full food
+shelf of five Spanish chains, from the daily snapshots of
+[OpenCesta](https://github.com/ruvelro/opencesta) and
+[EasyCompra](https://github.com/elopositor/EasyCompra-datos):
+
+| | Listed | Food | Shop's own categories | Food with ingredients |
+|---|---|---|---|---|
+| Mercadona | 4,920 | 3,541 | yes, 148 | 2,474 |
+| Dia | 5,569 | 4,438 | yes, 237 | 616 |
+| Ahorramas | 4,469 | 3,095 | no | no |
+| Alimerka | 4,468 | 4,262 | no | no |
+| Lidl | 220 | 172 | no | no |
+
+Plus three months of daily prices for Mercadona, Dia and Ahorramas
+(`data/price_history.parquet`), and every shop's price per kilo checked
+against its own pack size (`price_check` and `price_per_unit_safe`).
+
+```bash
+python src/supermarkets.py        # rebuild the catalogue, a few seconds
+python src/price_history.py       # rebuild the price history, about a minute
+```
+
+### How we measure it there
+
+The yogurt benchmark uses Open Food Facts tags. On the whole shelf we use
+something no method reads: the subcategory the shop itself filed the product
+under. Precision@3 on 1,000 products per test:
+
+| Method | Inside Mercadona | Inside Dia | Mercadona → Dia, same aisle |
+|---|---|---|---|
+| Random | 1.3% | 1.0% | 5.6% |
+| Shared word count | 56.8% | 60.4% | 46.1% |
+| Jaccard | 69.5% | 69.2% | 63.1% |
+| TF-IDF on word pieces | 69.0% | 70.4% | 66.1% |
+
+And on 347 Mercadona–Dia pairs that someone else judged
+(`src/external_benchmark.py`), ROC AUC: shared words 0.51, Jaccard 0.50,
+TF-IDF on word pieces 0.77. Counting words is a coin toss on the hard pairs,
+which our yogurt benchmark did not show.
+
+```bash
+python src/catalog_benchmark.py                  # the table above
+python src/external_benchmark.py                 # the AUCs
+python src/finetune_catalog.py                   # train on Mercadona only
+python src/catalog_benchmark.py --methods all    # adds the embedding models
+```
+
+Or in Colab:
+[03_whole_catalogue.ipynb](https://colab.research.google.com/github/annaymbern/Hackathon-Challenge1/blob/main/notebooks/03_whole_catalogue.ipynb)
+
 ## What is honest about it
 
 - **It never invents a price.** Only 8 of our 300 yogurts have one. The rest
@@ -85,7 +137,14 @@ caveats are in [results/](results/) and [LOG.md](LOG.md).
 | `src/finetune.py` | Trains the model on our products, holding the test set out first |
 | `src/benchmark.py` | Runs every method over the same products and prints the comparison |
 | `src/pricing.py` | Reads the quantity field and works out euros per kilo |
-| `src/mercadona_yogures.py` | Scrapes Mercadona prices. Written, not yet connected to the app |
+| `src/mercadona_yogures.py` | Our first Mercadona scraper, for yogurts. Superseded by `supermarkets.py` |
+| `src/supermarkets.py` | The five-chain catalogue: food filter, price cross-check, regional prices |
+| `src/price_history.py` | Daily prices since 28 August, stored only when they change |
+| `src/cross_chain_prices.py` | The same product at Mercadona and Dia: which is cheaper |
+| `src/catalog_benchmark.py` | The whole-shelf benchmark, judged by the shops' own categories |
+| `src/external_benchmark.py` | The benchmark on pairs labelled by OpenCesta, not by us |
+| `src/finetune_catalog.py` | Finetunes on Mercadona's subcategories, with same-aisle hard negatives |
+| `src/build_catalog.py` | Downloads 28 categories from Open Food Facts (needs a machine that can reach it) |
 | `app/app.py` | The demo |
 
 Rebuild the dataset from scratch, or try another category:
@@ -108,14 +167,21 @@ If you would rather not install anything, the whole pipeline runs in Colab:
 - [Open Prices](https://prices.openfoodfacts.org/), joined on the barcode.
   Coverage outside France is thin, which is why only 8 of our products have a
   price.
+- [OpenCesta](https://github.com/ruvelro/opencesta), ODbL. Daily snapshots of
+  Mercadona, Dia and Ahorramas, their judged Mercadona–Dia pairs, and their
+  matched equivalences. It respects robots.txt and refuses to evade bot
+  detection, which is why we chose it.
+- [EasyCompra](https://github.com/elopositor/EasyCompra-datos), no licence
+  stated. Ingredients for Mercadona and Dia, and the Lidl and Alimerka
+  catalogues. Carrefour is left out on purpose: see LOG.md, 30 Nov.
 - The finetuned model:
   [helenacollart/yogurt-similarity](https://huggingface.co/helenacollart/yogurt-similarity)
 
 ## What we would do next
 
-Connect the Mercadona scraper so more than 8 products have a price, check the
-29 products marked `core` in `data/eval_set.csv` by hand to see how often the
-Open Food Facts tags are wrong, and widen beyond yogurts.
+Run the embedding models on the whole-shelf benchmarks and train the
+catalogue model, then move the app from 300 yogurts to the full shelf, with
+the comparison across shops in the middle of it.
 
 Our decisions, including the ones that turned out wrong, are in
 [LOG.md](LOG.md).

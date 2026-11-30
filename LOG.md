@@ -3,6 +3,59 @@
 Patricia Cerdà, Helena Collart, Jana Biosca and Anna Ymbern
 This is our logbook. Every time we make an important decision, change direction or find a problem, we write it here: what we believed, what we found, what we decided and why. Newest entries go at the top.
 
+## 30 Nov 2026
+### From 300 yogurts to the whole supermarket
+
+- **What we believed:** the yogurt demo proved the idea, and making it bigger meant downloading more categories from Open Food Facts.
+- **What we found:** Open Food Facts has the ingredients but almost no prices. The prices, and the full catalogue of each shop, are already collected every day by two open projects, so we use theirs instead of writing more scrapers.
+- **Decided:** the catalogue now comes from OpenCesta (ODbL, same licence as Open Food Facts) and EasyCompra. OpenCesta's daily snapshot gives the full shelf of Mercadona, Dia and Ahorramas with yesterday's price and the shop's own categories. EasyCompra adds ingredient lists for Mercadona and Dia, and is our only source for Lidl and Alimerka.
+
+| | Listed | Food |
+|---|---|---|
+| Dia | 5,569 | 4,438 |
+| Mercadona | 4,920 | 3,541 |
+| Ahorramas | 4,469 | 3,095 |
+| Alimerka | 4,468 | 4,262 |
+| Lidl | 220 | 172 |
+| **Total** | **19,646** | **15,508** |
+
+- **Why we trust OpenCesta:** it publishes its rules. Public endpoints only, robots.txt respected, it says who it is in every request, and it refuses to dodge bot detection. Reading its snapshot means we send no request to any supermarket ourselves.
+- **Decided: Carrefour stays out.** EasyCompra gets Carrefour through a browser built to avoid being detected as a bot. OpenCesta tried Carrefour honestly, was blocked, and stopped. We side with stopping. The Carrefour rows also have no price per kilo, so they would not help the comparison anyway.
+
+### Cleaning we did not expect to need
+
+- **Not everything on a supermarket website is food.** Shampoo, bleach, nappies and cat food are in the same catalogue. Mercadona and Dia put every product in a category, so for them it is a lookup. Ahorramas, Alimerka and Lidl do not, so we trained a small classifier on the 10,489 products the other two shops had already filed. It gets 99.5% right on products it did not see, and lets 1.2% of non-food through. Cat food is also caught by name, because a model reads "paté de salmón para gatos" as food.
+- **The shops' price per kilo is sometimes wrong.** We recompute it from the price and the pack size and compare. 14,444 agree. The ones that do not taught us three things:
+    - Food sold in a liquid (tins, jars, pickles, mozzarella) is priced per kilo of drained weight. That is the law, not a mistake. 126 products.
+    - Ahorramas prices multipacks per litre of one can: a pack of four Red Bulls shows four times the real price per litre. 48 products. We correct those.
+    - 36 are just wrong, like a ham shoulder at 980 €/kg. The app will not use those to claim a saving.
+- **Mercadona's prices depend on the region**, for 162 of its 4,920 products. We show Madrid's and keep the cheapest and dearest region next to it.
+
+### Three months of prices
+
+OpenCesta keeps every daily snapshot since 28 August. We read all 93 of them (one day is missing) and kept only the days a price changed: 62,208 rows instead of 2.5 million. Over those three months, 845 Mercadona products changed price, 404 went up and 303 went down. The biggest moves are fresh produce in season (melon doubled).
+
+### Same product, two shops
+
+OpenCesta also matches Mercadona products to Dia ones. For the 141 pairs that are exactly the same branded product in the same size, 72 cost the same within 1%, 57 are cheaper at Mercadona and 12 at Dia. For the 335 pairs of own brands (Hacendado against Dia's), most cost exactly the same.
+
+### The benchmarks, and an uncomfortable result
+
+- **Checked the 29 core yogurts by hand**, with Claude doing the reading (the file says so in `checked_by`; Helena is going through them again). 24 have the right tag, 3 are partly right, 1 is wrong (a Lupilu baby fruit purée with no milk in it) and 1 is unclear. Of the 10 untagged ones, 5 could be classified, 3 are flavoured yogurts that none of our five types covers, and 2 are not yogurts at all. So the Open Food Facts tags are right about five times in six, and "flavoured" is a gap in our types.
+- **A test on labels we did not make.** OpenCesta published 347 Mercadona–Dia pairs judged as equivalent, substitute or different (by language models, with two human corrections). The "different" ones are hard: olive oil against olive pomace oil. On those, word overlap and Jaccard score an AUC of 0.51 and 0.50. That is a coin toss. Jaccard scored 74.5% on our yogurt benchmark, so **our own benchmark was easier than the real task.**
+- **A stronger simple method.** We added TF-IDF on pieces of words (three to five letters), which needs no model and no training. It scores **0.77** on the OpenCesta pairs. Any neural model now has to beat that, not word counting.
+- **A benchmark for the whole shelf.** Mercadona files its food in 148 subcategories and Dia in 237, decided by the shops themselves. A suggestion is right if the shop put it in the same subcategory. Precision@3 on 1,000 products:
+
+| | Mercadona | Dia | Mercadona → Dia (same aisle) |
+|---|---|---|---|
+| Random | 1.3% | 1.0% | 5.6% |
+| Word overlap | 56.8% | 60.4% | 46.1% |
+| Jaccard | 69.5% | 69.2% | 63.1% |
+| TF-IDF on word pieces | 69.0% | 70.4% | 66.1% |
+
+- Word overlap is weak inside one shop because it rewards sharing the brand: every Hacendado product shares "Hacendado".
+- **Still to run:** the embedding models on these benchmarks, and a model finetuned on Mercadona's subcategories (`notebooks/03_whole_catalogue.ipynb`). It trains only on Mercadona, so Dia tells us whether it learned something general or just Mercadona's filing. The rule from Work 3 stays: it has to beat the best simple method by 10 points, and we write it down if it does not.
+
 ## 26 Nov 2026 (evening)
 ### Prices, and a demo that does not look like a homework exercise
 
