@@ -308,7 +308,8 @@ language, find what is really the same product, and show what it costs per kilo.
             name = esc(products.loc[first]['product_name'], 60)
             st.markdown(f'<div class="verdict">Closest cheaper match: {name}, '
                         f'<b>{euros(gap)}/{reference[1]} less</b> ({cut:.0%}). '
-                        f'{len(options)} of the {len(ranked)} closest matches cost less.</div>',
+                        f'{len(options)} of the {len(ranked)} closest matches '
+                        f'{"costs" if len(options) == 1 else "cost"} less.</div>',
                         unsafe_allow_html=True)
             shown = options[:how_many]  # still closest first
             st.markdown('<div class="grid">' + ''.join(

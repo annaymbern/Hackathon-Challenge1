@@ -38,3 +38,6 @@ data/off_catalog/
 models/
 # Embedding cache, rebuilt on demand.
 data/embeddings/
+
+# Assembled by deploy/build_space.py, not source.
+deploy/space_build/
