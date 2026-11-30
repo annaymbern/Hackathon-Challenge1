@@ -64,6 +64,12 @@ def open_prices_spain(source=OPEN_PRICES):
     return con.execute(PRICE_SQL, [str(source)]).df()
 
 
+def _size_label(grams):
+    if grams is None or grams != grams or not grams > 0:
+        return ''
+    return f'{grams / 1000:g} kg' if grams >= 1000 else f'{grams:g} g'
+
+
 def main(open_prices_source=OPEN_PRICES):
     from pricing import parse_quantity_grams
     from supermarkets import load_supermarkets
@@ -109,11 +115,17 @@ def main(open_prices_source=OPEN_PRICES):
     table['price_per_kilo'] = table['shop_price_per_unit'].where(
         table['shop_unit'].isin(['kg', 'L']), None)
     table['price_per_kilo'] = table['price_per_kilo'].fillna(op_per_kilo.where(table['shop_price_eur'].isna()))
+    liquid = table['quantity'].fillna('').str.contains(r'\d\s*(?:ml|cl|l|litros?)\b', case=False)
+    table['price_unit'] = table['shop_unit'].where(table['shop_price_eur'].notna(),
+                                                   liquid.map({True: 'L', False: 'kg'}))
+    table.loc[table['price_per_kilo'].isna(), 'price_unit'] = None
     table['price_source'] = None
     table.loc[table['op_price_eur'].notna(), 'price_source'] = 'Open Prices'
     table.loc[table['in_mercadona'], 'price_source'] = 'Mercadona'
-    table['price_store'] = table['op_price_store'].where(table['price_source'] == 'Open Prices',
-                                                         'Mercadona')
+    # Open Prices stores the full street address; the shop's name is the part
+    # before the first comma.
+    short_store = table['op_price_store'].astype('string').str.split(',').str[0].str.strip()
+    table['price_store'] = short_store.where(table['price_source'] == 'Open Prices', 'Mercadona')
     table.loc[table['price_source'].isna(), 'price_store'] = None
     table['price_date'] = table['shop_price_date'].where(table['in_mercadona'], table.get('op_price_date'))
 
@@ -126,7 +138,8 @@ def main(open_prices_source=OPEN_PRICES):
         'barcode': missing['ean'], 'product_name': missing['name'],
         'brands': missing['brand'].fillna(''),
         'ingredients_text': missing['ingredients'].fillna(''),
-        'quantity': '', 'categories': '', 'countries_tags': 'en:spain',
+        'quantity': missing['pack_grams'].map(_size_label), 'categories': '',
+        'countries_tags': 'en:spain',
         'shop_name': missing['name'], 'shop_price_eur': missing['price_eur'],
         'shop_price_per_unit': missing['price_per_unit_safe'], 'shop_unit': missing['unit'],
         'price_check': missing['price_check'], 'price_min_eur': missing['price_min_eur'],
@@ -141,6 +154,7 @@ def main(open_prices_source=OPEN_PRICES):
     extra['has_ingredients'] = extra['ingredients_text'].str.len() >= 8
     extra['price_eur'] = extra['shop_price_eur']
     extra['price_per_kilo'] = extra['shop_price_per_unit'].where(extra['shop_unit'].isin(['kg', 'L']))
+    extra['price_unit'] = extra['shop_unit'].where(extra['price_per_kilo'].notna())
     extra['price_source'] = 'Mercadona'
     extra['price_store'] = 'Mercadona'
     extra['price_date'] = extra['shop_price_date']

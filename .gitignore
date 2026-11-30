@@ -33,3 +33,8 @@ data/*.duckdb
 
 # Per-category download checkpoints: rebuilt by src/build_catalog.py
 data/off_catalog/
+
+# Trained models are on the Hugging Face Hub, not in git (470 MB each).
+models/
+# Embedding cache, rebuilt on demand.
+data/embeddings/

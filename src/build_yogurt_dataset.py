@@ -89,7 +89,8 @@ CSV_PATH, DUCKDB_PATH, DUCKDB_TABLE = dataset_paths()
 
 # These are candidate labels from the team mapping, not verified ground truth.
 OWN_BRANDS = {'hacendado', 'carrefour', 'dia', 'eroski', 'milbona', 'pilos',
-              'auchan', 'alcampo', 'alipende', 'el corte ingles', 'consum'}
+              'auchan', 'alcampo', 'alipende', 'el corte ingles', 'consum',
+              'mercadona', 'deliplus', 'bosque verde', 'compy'}
 PRODUCT_FIELDS = ['code', 'product_name', 'product_name_es', 'brands',
                   'ingredients_text', 'ingredients_text_es', 'countries_tags',
                   'countries', 'categories_tags', 'categories', 'quantity', 'obsolete']
