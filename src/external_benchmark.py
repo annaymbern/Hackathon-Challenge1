@@ -107,7 +107,7 @@ def score_jaccard(left, right):
 
 
 def score_tfidf(left, right):
-    """Character pieces weighted by rarity, the same as in catalog_benchmark.py.
+    """Character pieces weighted by rarity, the same as in scoring.py.
 
     Fitted on the names of both sides of every pair, so the weights come from
     this vocabulary and not from the labels, which it never sees."""
@@ -169,10 +169,6 @@ def available_methods(include_models):
         finetuned = finetuned_model_name()
         if finetuned:
             methods['embeddings_finetuned'] = _embedding_scorer(finetuned)
-        from catalog_benchmark import catalog_model_name
-        catalogue_model = catalog_model_name()
-        if catalogue_model:
-            methods['embeddings_finetuned_catalog'] = _embedding_scorer(catalogue_model)
         from off_benchmark import off_model_name
         off_model = off_model_name()
         if off_model:

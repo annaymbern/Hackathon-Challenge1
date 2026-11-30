@@ -19,6 +19,10 @@ Dia is never used for training, so the Dia and across tests in
 catalog_benchmark.py measure whether what it learned carries over to a shop
 that names and files things differently.
 """
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent / 'src'))
+
 import argparse
 from pathlib import Path
 

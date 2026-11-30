@@ -1,6 +1,6 @@
 """Every food product Open Food Facts lists for Spain, from its official export.
 
-build_catalog.py does this through the search API, one page of 100 products
+extras/build_catalog.py did this through the search API, one page of 100 products
 every six and a half seconds. On 30 November the search API answered "page
 temporarily unavailable" to every request, and Open Food Facts asks people
 who need many products not to hammer it anyway: for bulk use it publishes the
@@ -24,7 +24,7 @@ is best at: the joins in sql/catalogue.sql, over the small files this writes.
 The output has the same columns as data/yogurts_spain.parquet, so everything
 that reads the yogurts (evaluation, pricing, the app) reads this too, plus:
 
-  top_category       which of the 28 supermarket categories in build_catalog.py
+  top_category       which of the 28 supermarket categories below (CATEGORIES)
                      the product falls in, or empty if none
   nutriscore_grade, nova_group, environmental_score_grade
                      what Open Food Facts already computes, for the
@@ -46,7 +46,6 @@ import pyarrow.parquet as pq
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / 'src'))
 
-from build_catalog import CATEGORIES  # noqa: E402
 from build_yogurt_dataset import own_brand_candidate  # noqa: E402
 
 REPO = 'openfoodfacts/product-database'
@@ -54,6 +53,20 @@ FILE = 'food.parquet'
 OUTPUT = PROJECT_ROOT / 'data' / 'off_spain.parquet'
 REPORT = PROJECT_ROOT / 'data' / 'off_spain.report.json'
 COUNTRY = 'en:spain'
+
+# The categories a Spanish supermarket shopper buys most often and where an own
+# brand usually competes with a national one, which is the case this tool is
+# for. They are Open Food Facts category tags. A wrong tag costs nothing: it
+# is counted first and skipped if empty.
+CATEGORIES = [
+    'en:yogurts', 'en:dairy-desserts', 'en:cheeses', 'en:milks',
+    'en:plant-based-milk-alternatives', 'en:butters', 'en:creams',
+    'en:breakfast-cereals', 'en:biscuits', 'en:breads', 'en:chocolates',
+    'en:pastas', 'en:rices', 'en:olive-oils', 'en:sauces', 'en:jams',
+    'en:hams', 'en:sausages', 'en:canned-fishes', 'en:canned-vegetables',
+    'en:fruit-juices', 'en:sodas', 'en:coffees', 'en:teas',
+    'en:crisps', 'en:ice-creams', 'en:frozen-foods', 'en:legumes',
+]
 COLUMNS = ['code', 'product_name', 'brands', 'ingredients_text', 'countries_tags',
            'categories_tags', 'quantity', 'obsolete', 'nutriscore_grade', 'nova_group',
            'environmental_score_grade', 'stores', 'labels_tags', 'last_modified_t',

@@ -44,19 +44,7 @@ CHECKPOINTS = PROJECT_ROOT / 'data' / 'off_catalog'
 OUTPUT = PROJECT_ROOT / 'data' / 'off_spain.parquet'
 REPORT = PROJECT_ROOT / 'data' / 'off_spain.report.json'
 
-# The categories a Spanish supermarket shopper buys most often and where an own
-# brand usually competes with a national one, which is the case this tool is
-# for. They are Open Food Facts category tags. A wrong tag costs nothing: it
-# is counted first and skipped if empty.
-CATEGORIES = [
-    'en:yogurts', 'en:dairy-desserts', 'en:cheeses', 'en:milks',
-    'en:plant-based-milk-alternatives', 'en:butters', 'en:creams',
-    'en:breakfast-cereals', 'en:biscuits', 'en:breads', 'en:chocolates',
-    'en:pastas', 'en:rices', 'en:olive-oils', 'en:sauces', 'en:jams',
-    'en:hams', 'en:sausages', 'en:canned-fishes', 'en:canned-vegetables',
-    'en:fruit-juices', 'en:sodas', 'en:coffees', 'en:teas',
-    'en:crisps', 'en:ice-creams', 'en:frozen-foods', 'en:legumes',
-]
+from build_off_export import CATEGORIES  # noqa: E402
 
 
 def count_products(category, country='en:spain'):

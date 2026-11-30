@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from catalog_benchmark import score_jaccard, score_random, score_tfidf, score_word_overlap
+from scoring import score_jaccard, score_random, score_tfidf, score_word_overlap
 from textprep import clean, product_text
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

@@ -36,6 +36,10 @@ Two rules that keep the numbers honest:
     python src/catalog_benchmark.py                   # methods that need no model
     python src/catalog_benchmark.py --methods all     # adds the embedding models
 """
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent / 'src'))
+
 import argparse
 import json
 from pathlib import Path
@@ -43,7 +47,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from textprep import clean, product_text, tokens
+from scoring import score_jaccard, score_random, score_tfidf, score_word_overlap
+from textprep import clean, product_text
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SPLIT_PATH = PROJECT_ROOT / 'data' / 'catalog_split.csv'
@@ -125,53 +130,6 @@ def build_split(table, path=SPLIT_PATH, fraction=TEST_FRACTION, seed=SEED):
     path.parent.mkdir(parents=True, exist_ok=True)
     split.to_csv(path, index=False, encoding='utf-8-sig')
     return split
-
-
-# Every method gives a matrix of scores, queries x candidates. Built with
-# sparse matrices so 1,000 queries against 4,000 products takes a second.
-
-def _word_matrix(texts, vocabulary=None):
-    from sklearn.feature_extraction.text import CountVectorizer
-    vectorizer = CountVectorizer(analyzer=lambda t: sorted(set(tokens(t))), binary=True,
-                                 vocabulary=vocabulary)
-    return vectorizer.fit_transform(texts), vectorizer
-
-
-def score_random(queries, candidates, rng):
-    return rng.random((len(queries), len(candidates)))
-
-
-def score_word_overlap(queries, candidates, rng=None):
-    both, _ = _word_matrix(list(queries) + list(candidates))
-    q, c = both[:len(queries)], both[len(queries):]
-    return (q @ c.T).toarray().astype(float)
-
-
-def score_jaccard(queries, candidates, rng=None):
-    both, _ = _word_matrix(list(queries) + list(candidates))
-    q, c = both[:len(queries)], both[len(queries):]
-    shared = (q @ c.T).toarray().astype(float)
-    sizes_q = np.asarray(q.sum(axis=1)).ravel()[:, None]
-    sizes_c = np.asarray(c.sum(axis=1)).ravel()[None, :]
-    union = sizes_q + sizes_c - shared
-    return np.divide(shared, union, out=np.zeros_like(shared), where=union > 0)
-
-
-def score_tfidf(queries, candidates, rng=None):
-    """Pieces of words, weighted by how rare they are.
-
-    Not a neural model, and that is the point: it is the strongest method we
-    could think of that needs no download and no training, so a neural model
-    has to beat it to justify itself. Pieces of three to five letters let
-    "yogur" match "yogures" and "desnatado" match "desnatada", which whole-word
-    overlap misses; rare pieces count for more than "hacendado".
-    """
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    vectorizer = TfidfVectorizer(analyzer='char_wb', ngram_range=(3, 5), sublinear_tf=True,
-                                 preprocessor=clean, min_df=2)
-    both = vectorizer.fit_transform(list(queries) + list(candidates))
-    q, c = both[:len(queries)], both[len(queries):]
-    return (q @ c.T).toarray()
 
 
 def _embedding_scorer(model_name):
