@@ -32,7 +32,10 @@ https://github.com/annaymbern/Hackathon-Challenge1
   cheese against cow's cheese), with MultipleNegativesRankingLoss.
 - One epoch, 11,873 examples, batch 32, learning rate 2e-5, texts cut at 64
   word pieces, word-embedding table frozen, seed 20261123
-  (`src/finetune_off.py --positives 1 --cpu-loop`).
+  (`src/finetune_off.py --positives 1 --plain-loop`).
+- Weights stored in half precision to halve the download. Against the full
+  precision model we trained, the vectors agree to a cosine of 0.999999 and
+  the top 3 suggestions are identical on the 300 products we checked.
 
 ## Results
 
