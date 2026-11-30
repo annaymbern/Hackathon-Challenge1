@@ -10,7 +10,7 @@
 -- Python functions registered as SQL functions:
 --   grams(quantity)      pack size in grams, from text like "4 x 125 g"
 --   own_brand(brands)    true for Hacendado, Dia, Carrefour...
---   size_label(grams)    750 -> '750 g', 1200 -> '1.2 kg'
+--   size_label(grams, unit)  750 -> '750 g', 1200 -> '1.2 kg', or ml and l for drinks
 
 
 -- 1. Mercadona's shelf, one row per barcode. Prices are Madrid's, from the
@@ -105,7 +105,7 @@ SELECT m.barcode,
        m.shop_name                                 AS product_name,
        coalesce(m.shop_brand, '')                  AS brands,
        coalesce(m.shop_ingredients, '')            AS ingredients_text,
-       size_label(m.pack_grams)                    AS quantity,
+       size_label(m.pack_grams, m.shop_unit)       AS quantity,
        coalesce(sm.top_category, '')               AS top_category,
        own_brand(coalesce(m.shop_brand, ''))       AS is_private_label,
        length(coalesce(m.shop_ingredients, '')) >= 8 AS has_ingredients,

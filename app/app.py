@@ -3,12 +3,17 @@
 Run it from the project root:
     streamlit run app/app.py
 
-The yogurt-only version of this page is still in app/yogurts.py.
+The yogurt-only version of this page is still in app/yogurts.py, and how the
+page looks, and why, is in app/look.py.
 
-The page is laid out like a supermarket shelf label, because that is the
-comparison a shopper already knows how to read: the product, the price, and
-underneath in small print the price per kilo, the only figure that lets you
-compare a 125 g pot with a four-pack.
+Three tabs, which are also the three parts of the demo:
+
+  Closest match   what the model thinks is the same thing, in order. This is
+                  the AI on its own, including its mistakes.
+  Cheaper         the close matches that cost less per kilo, with the saving.
+                  This is the reason anybody would use it.
+  Greener         the close matches with a better Eco-Score, Open Food Facts'
+                  environmental grade, and what they cost.
 
 What it refuses to fake, because its value is that someone would act on it
 standing in a shop:
@@ -25,19 +30,22 @@ import unicodedata
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 import streamlit as st
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / 'src'))
 sys.path.insert(0, str(PROJECT_ROOT / 'app'))
 
-from build_index import INDEX, app_catalogue, fingerprint  # noqa: E402
-from style import CSS, euros                               # noqa: E402
-from textprep import clean                                 # noqa: E402
+from build_index import INDEX, app_catalogue, fingerprint             # noqa: E402
+from look import (AISLE_ICONS, CSS, ECO_ORDER, eco_chip, euros, icon_layer,  # noqa: E402
+                  nutri_strip)
+from textprep import clean                                             # noqa: E402
 
-st.set_page_config(page_title='Same thing, for less', page_icon='🛒', layout='wide')
+st.set_page_config(page_title='Same thing, for less', page_icon='🏷️', layout='wide')
 st.markdown(CSS, unsafe_allow_html=True)
+
+POOL = 40      # how many close matches the Cheaper and Greener tabs choose from
+WEIGHT = 0.5   # half finetuned model, half TF-IDF: see the LOG, 30 Nov evening
 
 
 @st.cache_data(show_spinner='Reading the catalogue...')
@@ -76,32 +84,20 @@ def fold(text):
     return ''.join(c for c in text if not unicodedata.combining(c))
 
 
+def has(value):
+    if value is None:
+        return False
+    if isinstance(value, float) and np.isnan(value):
+        return False
+    return str(value).strip() not in ('', 'nan', 'None', '<NA>')
+
+
 def esc(value, limit=None):
-    text = '' if value is None or (isinstance(value, float) and value != value) else str(value).strip()
-    # Open Food Facts marks allergens as _leche_; on a label that is noise.
-    text = text.replace('_', '')
+    text = str(value).strip() if has(value) else ''
+    text = text.replace('_', '')  # Open Food Facts marks allergens as _leche_
     if limit and len(text) > limit:
         text = text[:limit].rstrip() + '…'
     return html.escape(text)
-
-
-def has(value):
-    return value is not None and not (isinstance(value, float) and np.isnan(value)) and value != ''
-
-
-GRADES = {'a': 'A', 'b': 'B', 'c': 'C', 'd': 'D', 'e': 'E', 'a-plus': 'A+'}
-
-
-def badges(row):
-    """Nutri-Score and Eco-Score, which Open Food Facts already computes."""
-    parts = []
-    nutri = GRADES.get(str(row.get('nutriscore_grade') or '').lower())
-    eco = GRADES.get(str(row.get('environmental_score_grade') or '').lower())
-    if nutri:
-        parts.append(f'<span class="own">Nutri-Score {nutri}</span>')
-    if eco:
-        parts.append(f'<span class="own">Eco-Score {eco}</span>')
-    return ''.join(parts)
 
 
 def per_unit(row):
@@ -111,165 +107,259 @@ def per_unit(row):
     return None, None
 
 
-def price_block(row, reference):
-    price = row.get('price_eur')
-    if not has(price):
-        return '<div class="price"><div class="nil">no price</div></div>'
-    store = row.get('price_store') or row.get('price_source') or ''
+def saving(row, reference):
+    """(euros less per unit, share less), or None if it cannot honestly be said."""
     value, unit = per_unit(row)
-    lines = [f'<div class="big">{euros(float(price))}</div>']
-    lines.append(f'<div class="kg">{euros(value)}/{unit}</div>' if value else
-                 '<div class="kg">size unknown</div>')
-    lines.append(f'<div class="kg">{esc(store, 28)}</div>')
     ref_value, ref_unit = reference
-    if value and ref_value and unit == ref_unit:
-        gap = value - ref_value
-        if gap < -0.01:
-            share = -gap / ref_value
-            lines.append(f'<div class="save">{euros(-gap)}/{unit} less ({share:.0%})</div>')
-        elif gap > 0.01:
-            lines.append(f'<div class="more">{euros(gap)}/{unit} more</div>')
-    return '<div class="price">' + ''.join(lines) + '</div>'
+    if value is None or ref_value is None or unit != ref_unit or ref_value <= 0:
+        return None
+    gap = ref_value - value
+    return (gap, gap / ref_value) if gap > 0.005 else None
 
 
-def describe(row):
-    bits = [esc(row.get('brands')) or 'unknown brand', esc(row.get('aisle')) or '']
+def eco_rank(grade):
+    grade = str(grade or '').lower()
+    return ECO_ORDER.index(grade) if grade in ECO_ORDER else None
+
+
+def photo(row):
+    """Opens the photo box; the caller closes it, after adding a sticker."""
+    layers = [icon_layer(AISLE_ICONS.get(row.get('aisle'), '🛒'))]
+    url = row.get('photo_url')
+    if has(url) and str(url).startswith('https://'):
+        layers.insert(0, f'url("{html.escape(str(url))}")')
+    return f'<div class="shot" style=\'background-image:{", ".join(layers)}\'>'
+
+
+def who(row):
+    bits = [esc(row.get('brands'), 40) or 'unknown brand']
+    if has(row.get('quantity')):
+        bits.append(esc(row.get('quantity'), 24))
     if row.get('data_source') and row['data_source'] != 'Open Food Facts':
-        bits.append('from Mercadona\'s website')
-    return ' · '.join(b for b in bits if b)
+        bits.append("from Mercadona's website")
+    return ' · '.join(bits)
 
 
-def suggestion(row, score, reference):
-    percent = max(0, min(100, round(score * 100)))
+def card(row, score, reference, sticker=''):
     own = '<span class="own">own brand</span>' if row.get('is_private_label') else ''
-    ingredients = esc(row.get('ingredients_text'), 170) or '<i>no ingredient list</i>'
+    percent = max(0, min(100, round(score * 100)))
+    value, unit = per_unit(row)
+    if has(row.get('price_eur')):
+        price = (f'<div class="price"><div class="big">{euros(float(row["price_eur"]))}</div>'
+                 f'<div class="kg">{euros(value) + "/" + unit if value else "size unknown"}</div></div>'
+                 f'<div class="where">{esc(row.get("price_store"), 24)}</div>')
+    else:
+        price = '<div class="price"><div class="nil">no price yet</div></div>'
     return f"""
-<div class="tag">
-  <div class="score"><div class="n">{percent}<span>%</span></div>
-    <div class="bar"><i style="width:{percent}%"></i></div></div>
-  <div>
-    <div class="name">{esc(row['product_name']) or '(no name)'}{own}{badges(row)}</div>
-    <div class="meta">{describe(row)}</div>
-    <div class="ing">{ingredients}</div>
+<div class="card">
+  {photo(row)}{sticker}</div>
+  <div class="body">
+    <div class="match"><b>{percent}%</b> match <span class="bar"><i style="width:{percent}%"></i></span></div>
+    <div class="name">{esc(row['product_name'], 90) or '(no name)'}{own}</div>
+    <div class="meta">{who(row)}</div>
+    <div class="scores">{nutri_strip(row.get('nutriscore_grade'))}{eco_chip(row.get('environmental_score_grade'))}</div>
+    <div class="foot">{price}</div>
   </div>
-  {price_block(row, reference)}
 </div>"""
 
 
-def history_line(row):
-    if not has(row.get('price_first')) or not has(row.get('price_eur')):
-        return ''
-    change = row.get('change_pct')
-    if not has(change) or abs(change) < 0.5:
-        return 'Same price since late August.'
-    return f"{'Up' if change > 0 else 'Down'} {abs(change):.0f}% since late August."
+def money_sticker(cut, unit='kg'):
+    return f'<div class="sticker">-{cut:.0%}<small>per {unit}</small></div>' if cut else ''
 
 
 def main():
     products = get_catalogue()
-    priced = products['price_eur'].notna()
+    priced = products['price_eur'].notna().to_numpy()
 
     with st.sidebar:
-        st.markdown('**Settings**')
-        how_many = st.slider('Suggestions', 1, 10, 4)
-        priced_only = st.toggle('Only products with a price', value=True,
-                                help='Mercadona sells about 3,500 of them, priced yesterday.')
-        same_aisle = st.toggle('Only from the same aisle', value=False)
+        st.markdown('**Filters**')
+        how_many = st.slider('Products to show', 2, 12, 6, step=2)
+        priced_only = st.toggle('Only products with a price', value=False,
+                                help='About 3,800 products have one, mostly from '
+                                     'Mercadona, priced yesterday.')
+        same_aisle = st.toggle('Only from the same aisle', value=True)
         own_only = st.toggle('Only own brands', value=False)
         st.markdown(
-            f'<div class="note">{len(products):,} products sold in Spain: every one in '
-            f'Open Food Facts with an ingredient list, plus everything Mercadona sells. '
-            f'{int(priced.sum()):,} have a price.<br><br>Products and ingredients: Open Food '
-            f'Facts (ODbL). Prices: Mercadona via OpenCesta (ODbL), and Open Prices.</div>',
+            '<div class="note">Products, ingredients, Nutri-Score and Eco-Score: Open Food '
+            'Facts (ODbL). Prices: Mercadona via OpenCesta (ODbL) and Open Prices. The match '
+            'figure is half our finetuned model, half TF-IDF on pieces of words.</div>',
             unsafe_allow_html=True)
 
-    st.markdown('<h1 class="masthead">Same thing, for less</h1>'
-                '<p class="standfirst">Find what you usually buy. We compare names and '
-                'ingredient lists, in any language, and show what the closest '
-                'alternatives cost per kilo.</p>', unsafe_allow_html=True)
+    st.markdown(f"""
+<div class="brandrow"><div class="brandmark">€</div>
+  <div class="brandname">Same thing, for less <span>· PAIBS Team 3</span></div></div>
+<h1 class="masthead">The same thing,<br><em>for less.</em></h1>
+<p class="standfirst">Find what you usually buy. We read the name and the ingredient list, in any
+language, find what is really the same product, and show what it costs per kilo.</p>
+<p class="facts"><b>{len(products):,}</b> products sold in Spain ·
+<b>{int(priced.sum()):,}</b> with a price from yesterday · from Open Food Facts and Mercadona</p>
+""", unsafe_allow_html=True)
 
     aisles = ['All aisles'] + sorted(products['aisle'].dropna().unique())
     left, right = st.columns([1, 2])
     aisle = left.selectbox('Aisle', aisles, index=aisles.index('Postres y yogures')
                            if 'Postres y yogures' in aisles else 0)
     search = right.text_input('Search', value='yogur griego',
-                              placeholder='e.g. yogur griego, aceite de oliva, Hacendado')
+                              placeholder='yogur griego, aceite de oliva, Hacendado...')
 
     pool = products if aisle == 'All aisles' else products[products['aisle'] == aisle]
     if search.strip():
         words = fold(search).split()
-        haystack = (pool['product_name'].map(fold) + ' ' + pool['brands'].map(fold))
+        haystack = pool['product_name'].map(fold) + ' ' + pool['brands'].map(fold)
         pool = pool[[all(w in h for w in words) for h in haystack]]
-    # Priced products first: the case where the tool does its whole job.
-    pool = pool.assign(_p=pool['price_eur'].isna()).sort_values(['_p', 'product_name']).head(300)
+    # Priced, well-known products first: the case where the tool does its job.
+    pool = pool.assign(_p=pool['price_eur'].isna(), _b=~pool['brands'].map(has))
+    pool = pool.sort_values(['_p', '_b', 'product_name']).head(400)
     if pool.empty:
-        st.info('Nothing matches. Try fewer words, or another aisle.')
+        st.info('Nothing matches that. Try fewer words, or "All aisles".')
         return
 
     def label(i):
         row = products.loc[i]
         price = f" · {euros(float(row['price_eur']))}" if has(row['price_eur']) else ''
-        return f"{row['product_name']} · {row['brands'] or 'unknown brand'}{price}"
+        brand = row['brands'] if has(row['brands']) else 'unknown brand'
+        return f"{row['product_name']} · {brand}{price}"
 
-    choice = st.selectbox(f'Your product ({len(pool)} shown)', pool.index, format_func=label)
+    choice = st.selectbox(f'Your product ({len(pool):,} found)', pool.index, format_func=label)
     query = products.loc[choice]
     reference = per_unit(query)
 
-    price_line = 'no price'
     if has(query['price_eur']):
-        price_line = euros(float(query['price_eur']))
-        if reference[0]:
-            price_line += f' · {euros(reference[0])}/{reference[1]}'
-        price_line += f" at {esc(query.get('price_store') or '')}"
+        value, unit = reference
+        change = query.get('change_pct')
+        history = ''
+        if has(query.get('price_first')) and has(change):
+            history = ('same price since August' if abs(change) < 0.5 else
+                       f"{'up' if change > 0 else 'down'} {abs(change):.0f}% since August")
+        tag = (f'<div class="pricetag"><div class="big">{euros(float(query["price_eur"]))}</div>'
+               f'<div class="kg">{euros(value) + "/" + unit if value else "size unknown"}</div>'
+               f'<div class="src">{esc(query.get("price_store"), 26)}'
+               f'{" · " + history if history else ""}</div></div>')
+    else:
+        tag = '<div class="pricetag none"><div class="big">No price yet</div></div>'
+
     st.markdown(f"""
 <div class="yours">
-  <div class="name">{esc(query['product_name'])}{badges(query)}</div>
-  <div class="meta">{describe(query)} · {esc(query.get('quantity')) or 'size not recorded'}
-    · {price_line}</div>
-  <div class="meta">{esc(history_line(query))}</div>
-  <div class="ing">{esc(query.get('ingredients_text'), 320) or '<i>no ingredient list</i>'}</div>
+  {photo(query)}</div>
+  <div>
+    <div class="name">{esc(query['product_name'])}</div>
+    <div class="meta">{who(query)} · {esc(query.get('aisle'))}</div>
+    <div class="scores" style="margin-top:.55rem">{nutri_strip(query.get('nutriscore_grade'))}{eco_chip(query.get('environmental_score_grade'))}</div>
+    <div class="ing">{esc(query.get('ingredients_text'), 260) or '<i>no ingredient list</i>'}</div>
+  </div>
+  {tag}
 </div>""", unsafe_allow_html=True)
 
     vectors = get_vectors(tuple(products['text']))
     if isinstance(vectors, Exception):
-        st.error('No suggestions: the model did not load.')
+        st.error('No suggestions: the product index did not load.')
         st.caption(str(vectors))
         return
+    pieces = get_pieces(tuple(products['text']))
 
     # Half the finetuned model, half TF-IDF on pieces of words. The model
     # knows what kind of product something is (68% on our benchmark against
     # 59% for TF-IDF); TF-IDF catches the one word that changes the product,
     # "integral", "griego", "de orujo", which the model tends to blur (0.77
     # against 0.59 on the OpenCesta pairs). The mix keeps most of both.
-    pieces = get_pieces(tuple(products['text']))
-    scores = 0.5 * (vectors @ vectors[choice]) \
-        + 0.5 * np.asarray((pieces @ pieces[choice].T).todense()).ravel()
+    scores = WEIGHT * (vectors @ vectors[choice]) \
+        + (1 - WEIGHT) * np.asarray((pieces @ pieces[choice].T).todense()).ravel()
+
     mask = np.ones(len(products), dtype=bool)
     mask[choice] = False
     # The same product in another size is not an alternative.
     mask &= products['product_name'].map(fold).to_numpy() != fold(query['product_name'])
     if priced_only:
-        mask &= priced.to_numpy()
+        mask &= priced
     if same_aisle and has(query.get('aisle')):
         mask &= (products['aisle'] == query['aisle']).to_numpy()
     if own_only:
-        mask &= products['is_private_label'].fillna(False).to_numpy()
-    scores = np.where(mask, scores, -np.inf)
-    top = np.argsort(-scores)[:how_many]
-    top = [i for i in top if np.isfinite(scores[i])]
+        mask &= products['is_private_label'].fillna(False).astype(bool).to_numpy()
+    ranked = [i for i in np.argsort(-np.where(mask, scores, -np.inf))[:POOL]
+              if mask[i]]
 
-    st.markdown('<div class="sectionhead">Closest alternatives</div>', unsafe_allow_html=True)
-    if not top:
-        st.info('Nothing left after the filters. Turn one off in the sidebar.')
-    else:
-        st.markdown(''.join(suggestion(products.loc[i], float(scores[i]), reference)
-                            for i in top), unsafe_allow_html=True)
+    closest, cheaper, greener = st.tabs(['Closest match', 'Cheaper', 'Greener'])
+
+    with closest:
+        st.markdown('<div class="tabnote">What the model thinks is the same product, closest '
+                    'first, before looking at price. Its mistakes show here too.</div>',
+                    unsafe_allow_html=True)
+        shown = ranked[:how_many]
+        cuts = {i: saving(products.loc[i], reference) for i in shown}
+        st.markdown('<div class="grid">' + ''.join(
+            card(products.loc[i], float(scores[i]), reference,
+                 money_sticker(cuts[i][1] if cuts[i] else None, reference[1])) for i in shown)
+            + '</div>', unsafe_allow_html=True)
+
+    with cheaper:
+        options = [(i, saving(products.loc[i], reference)) for i in ranked]
+        options = [(i, s) for i, s in options if s]
+        if reference[0] is None:
+            st.markdown('<div class="verdict neutral">This product has no price per kilo, so '
+                        'there is nothing to compare against. Pick one with a price, or look at '
+                        'the closest matches.</div>', unsafe_allow_html=True)
+        elif not options:
+            st.markdown('<div class="verdict neutral">None of the closest matches is cheaper '
+                        'per kilo. This one is already a good buy.</div>', unsafe_allow_html=True)
+        else:
+            # The verdict is about the closest cheaper match, not the biggest
+            # saving: a big saving on a different product is no saving.
+            first, (gap, cut) = options[0]
+            name = esc(products.loc[first]['product_name'], 60)
+            st.markdown(f'<div class="verdict">Closest cheaper match: {name}, '
+                        f'<b>{euros(gap)}/{reference[1]} less</b> ({cut:.0%}). '
+                        f'{len(options)} of the {len(ranked)} closest matches cost less.</div>',
+                        unsafe_allow_html=True)
+            shown = options[:how_many]  # still closest first
+            st.markdown('<div class="grid">' + ''.join(
+                card(products.loc[i], float(scores[i]), reference, money_sticker(s[1], reference[1]))
+                for i, s in shown) + '</div>', unsafe_allow_html=True)
+
+    with greener:
+        st.markdown('<div class="tabnote">The close matches that are at least as good for the '
+                    'planet as yours, by Eco-Score (A+ best, F worst), the environmental grade '
+                    'Open Food Facts computes from how a product is made, packed and shipped. '
+                    'Greenest first, then closest.</div>', unsafe_allow_html=True)
+        mine = eco_rank(query.get('environmental_score_grade'))
+        options = [i for i in ranked
+                   if eco_rank(products.loc[i].get('environmental_score_grade')) is not None
+                   and (mine is None
+                        or eco_rank(products.loc[i]['environmental_score_grade']) <= mine)]
+        options.sort(key=lambda i: (eco_rank(products.loc[i]['environmental_score_grade']),
+                                    -scores[i]))
+        if not options:
+            st.markdown('<div class="verdict neutral">None of the closest matches has an '
+                        'Eco-Score as good as this one.</div>', unsafe_allow_html=True)
+        else:
+            better = [i for i in options if mine is not None
+                      and eco_rank(products.loc[i]['environmental_score_grade']) < mine]
+            grade = lambda g: 'A+' if g == 'a-plus' else str(g).upper()  # noqa: E731
+            if mine is None:
+                line = f'Your product has no Eco-Score. These {len(options)} close matches do.'
+            elif better:
+                line = (f'<b>{len(better)} close match{"es" if len(better) > 1 else ""}</b> '
+                        f'score{"" if len(better) > 1 else "s"} better than your '
+                        f'{grade(query["environmental_score_grade"])}.')
+            else:
+                line = (f'Yours is already {grade(query["environmental_score_grade"])}. '
+                        f'<b>{len(options)} close matches</b> are just as green.')
+            st.markdown(f'<div class="verdict">{line}</div>', unsafe_allow_html=True)
+
+            def eco_sticker(i):
+                g = products.loc[i]['environmental_score_grade']
+                if mine is not None and eco_rank(g) < mine:
+                    return f'<div class="sticker eco">{grade(g)}<small>Eco-Score</small></div>'
+                return ''
+            st.markdown('<div class="grid">' + ''.join(
+                card(products.loc[i], float(scores[i]), reference, eco_sticker(i))
+                for i in options[:how_many]) + '</div>', unsafe_allow_html=True)
 
     st.markdown(
-        '<div class="note">Similarity compares names and ingredient lists, not taste. '
-        'A high figure means the products are close, not that they are the same. '
-        'Mercadona prices are Madrid\'s, from the day before; a saving is shown only '
-        'when both prices are per kilo or both per litre.</div>', unsafe_allow_html=True)
+        '<div class="note">The match figure compares names and ingredient lists, not taste: a high '
+        'figure means close, not identical. Mercadona prices are Madrid\'s, from the day before. A '
+        'saving is shown only when both prices are per kilo, or both per litre, and both passed our '
+        'cross-check against the pack size. The Eco-Score is computed by Open Food Facts, not by us.'
+        '</div>', unsafe_allow_html=True)
 
 
 if __name__ == '__main__':

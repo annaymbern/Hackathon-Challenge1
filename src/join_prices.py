@@ -42,10 +42,12 @@ REPORT = DATA / 'products.report.json'
 OPEN_PRICES = 'https://huggingface.co/datasets/openfoodfacts/open-prices/resolve/main/prices.parquet'
 
 
-def _size_label(grams):
+def _size_label(grams, unit='kg'):
+    """750 -> '750 g', 1200 -> '1.2 kg'; in millilitres and litres for drinks."""
     if grams is None or grams != grams or not grams > 0:
         return ''
-    return f'{grams / 1000:g} kg' if grams >= 1000 else f'{grams:g} g'
+    small, big = ('ml', 'l') if unit == 'L' else ('g', 'kg')
+    return f'{grams / 1000:g} {big}' if grams >= 1000 else f'{grams:g} {small}'
 
 
 def connect(open_prices_source=OPEN_PRICES):
@@ -69,7 +71,8 @@ def connect(open_prices_source=OPEN_PRICES):
                         ['VARCHAR'], 'DOUBLE', null_handling='special')
     con.create_function('own_brand', lambda b: bool(own_brand_candidate(b or '')),
                         ['VARCHAR'], 'BOOLEAN', null_handling='special')
-    con.create_function('size_label', _size_label, ['DOUBLE'], 'VARCHAR', null_handling='special')
+    con.create_function('size_label', _size_label, ['DOUBLE', 'VARCHAR'], 'VARCHAR',
+                        null_handling='special')
     return con
 
 
