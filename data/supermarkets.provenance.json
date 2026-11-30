@@ -1,32 +1,63 @@
 {
-  "built_at_utc": "2026-11-30T17:38:15+00:00",
+  "built_at_utc": "2026-11-30T17:48:53+00:00",
+  "prices_captured_on": "2026-11-29",
   "sources": {
-    "easycompra": {
-      "url": "https://raw.githubusercontent.com/elopositor/EasyCompra-datos/main",
-      "licence": "none stated; data belongs to the supermarkets and to Open Food Facts (ODbL)"
+    "opencesta_release": {
+      "url": "https://github.com/ruvelro/opencesta/releases/latest/download/prices.tar.gz",
+      "licence": "ODbL 1.0",
+      "chains": [
+        "ahorramas",
+        "dia",
+        "mercadona"
+      ]
     },
     "opencesta_catalogue": {
       "url": "https://raw.githubusercontent.com/ruvelro/opencesta/main/catalog/mercadona.parquet",
       "licence": "ODbL 1.0"
+    },
+    "easycompra": {
+      "url": "https://raw.githubusercontent.com/elopositor/EasyCompra-datos/main",
+      "licence": "none stated; data belongs to the supermarkets and to Open Food Facts (ODbL)",
+      "used_for": "ingredients and nutrition, and the whole catalogue of the chains OpenCesta does not cover"
     }
   },
   "carrefour_included": false,
   "rows_per_chain": {
-    "mercadona": 2945,
-    "dia": 759,
-    "lidl": 220,
-    "alimerka": 4468
+    "dia": 5569,
+    "mercadona": 4920,
+    "ahorramas": 4469,
+    "alimerka": 4468,
+    "lidl": 220
+  },
+  "food_per_chain": {
+    "dia": 4438,
+    "alimerka": 4262,
+    "mercadona": 3541,
+    "ahorramas": 3095,
+    "lidl": 172
   },
   "failures": {},
-  "rows": 8392,
-  "with_barcode": 2945,
-  "with_ingredients": 3101,
-  "with_price_per_unit": 7340,
+  "rows": 19646,
+  "food_rows": 15508,
+  "food_with_shop_category": 7979,
+  "food_with_barcode": 3541,
+  "food_with_ingredients": 3090,
+  "food_with_price_per_unit": 13729,
   "price_check": {
-    "not checked": 4602,
-    "agrees": 3738,
-    "disagrees": 38,
-    "drained weight": 14
+    "agrees": 14444,
+    "not checked": 4992,
+    "drained weight": 126,
+    "shop ignored pack size": 48,
+    "disagrees": 36
   },
-  "excluded_pet_or_household": 307
+  "mercadona_regional_prices": {
+    "products_in_all_zones": 4920,
+    "products_whose_price_depends_on_zone": 162
+  },
+  "food_classifier": {
+    "held_out_accuracy": 0.9948,
+    "non_food_shown_as_food": 0.012,
+    "trained_on": 10489
+  },
+  "not_food_marked": 4138
 }
