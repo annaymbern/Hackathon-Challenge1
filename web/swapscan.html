@@ -575,7 +575,7 @@ function renderSupers() {
   document.getElementById('supers').innerHTML = order.map(s => {
     const on = state.stores.has(s);
     const note = s === 'Mercadona'
-      ? 'OpenCesta prices from the previous day, in Madrid'
+      ? 'OpenCesta prices from the previous day'
       : 'Prices reported by users on Open Prices';
     return `<button class="super-card ${on ? '' : 'off'}" onclick="toggleStore(${JSON.stringify(s).replace(/"/g,"'")})">
       <span class="tick">${on ? '✓' : ''}</span>
