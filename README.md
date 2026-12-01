@@ -160,3 +160,8 @@ purpose: see LOG.md, 30 Nov.
 
 Our decisions, including the ones that turned out wrong, are in
 [LOG.md](LOG.md).
+
+
+## Reading the benchmark
+
+Precision@3 is the share of the top three suggestions that match the query product’s Open Food Facts category, averaged across queries. Two products in the same category can still differ in ingredients, flavour, or dietary suitability.
