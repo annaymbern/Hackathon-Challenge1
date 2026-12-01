@@ -3,6 +3,25 @@
 Patricia Cerdà, Helena Collart, Jana Biosca and Anna Ymbern
 This is our logbook. Every time we make an important decision, change direction or find a problem, we write it here: what we believed, what we found, what we decided and why. Newest entries go at the top.
 
+## 1 Dec 2026 (evening)
+### A second model: estimating the Eco-Score that is missing
+
+- **What we believed:** the Greener tab was limited by the data, because only 992 priced products have an Eco-Score.
+- **What we found:** 6,468 products in the app have none (4,450 "unknown" in Open Food Facts, 2,018 from Mercadona's website). The Eco-Score is built mostly from the product's category and labels, which we already have as text, so it can be learned.
+- **What we built:** `src/ecoscore_model.py`, a classifier on our product vectors, TF-IDF on pieces of words (name, ingredients, labels) and the aisle. Trained on 13,902 products, measured on 3,476 held out. Results in `results/ecoscore.txt`.
+
+| Method | Exact grade | Within one grade | Macro F1 |
+|---|---|---|---|
+| Most common grade | 26.2% | 56.6% | 5.9% |
+| Most common grade in the aisle | 38.4% | 73.6% | 28.5% |
+| Our vectors + aisle | 49.3% | 83.7% | 48.6% |
+| TF-IDF + aisle | 56.6% | 88.6% | 56.7% |
+| **Our vectors + TF-IDF + aisle** | **57.0%** | **89.5%** | **57.0%** |
+
+- **+18.6 points over the aisle baseline** (95% interval about ±1.7). When the model is at least 60% sure, it is right 70% of the time.
+- **Same lesson as the search:** our vectors alone lose to TF-IDF, and adding them gains only 0.4 points, which is within the noise.
+- **Still open:** the estimates are not in the app yet. If we add them, they must say "estimated" and show the confidence, because an invented grade is as bad as an invented price. Only confident estimates (1,462 priced products) would be shown.
+
 ## 30 Nov 2026 (night)
 ### How we get the data, then and now
 
