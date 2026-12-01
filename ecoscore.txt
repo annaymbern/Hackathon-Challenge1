@@ -1,0 +1,14 @@
+Eco-Score estimate, held-out 20% of the products that have one
+train 13,902  test 3,476  seed 42
+
+                        Method  Accuracy  Within one grade  Macro F1
+                Majority grade     26.2%             56.6%      5.9%
+Most common grade in the aisle     38.4%             73.6%     28.5%
+           Our vectors + aisle     49.3%             83.7%     48.6%
+                TF-IDF + aisle     56.6%             88.6%     56.7%
+  Our vectors + TF-IDF + aisle     57.0%             89.5%     57.0%
+
+Accuracy has a 95% interval of about +/- 1.7% at this test size.
+Used for the estimates: Our vectors + TF-IDF + aisle
+On the test products, 49% get a confidence of 60% or more, and those are right 70% of the time.
+Estimated 6,468 products; 51% with confidence of 60% or more.
