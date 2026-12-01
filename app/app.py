@@ -249,16 +249,20 @@ def scan_panel(products):
         if not code:
             st.caption('No barcode found in that photo. Try closer, or type the number.')
     # A new code is looked up once; the same code on later reruns keeps its result.
+
     if code != st.session_state.get('seen_code', ''):
         st.session_state['seen_code'] = code
         st.session_state['scan_pick'] = find_barcode(products, code) if code else None
+        st.session_state['scan_missing'] = bool(code) and st.session_state['scan_pick'] is None
     hit = st.session_state.get('scan_pick')
-    if code and hit is None:
+    if code and st.session_state.get('scan_missing'):
         digits = ''.join(c for c in code if c.isdigit())
         st.warning(f'Barcode {digits} is not in our catalogue yet.')
         st.markdown(f'Look it up on [Open Food Facts](https://world.openfoodfacts.org/product/{digits}).')
     elif hit is not None:
         st.success(f'Found {esc(products.loc[hit, "product_name"], 60)}. Search above to go back to search.')
+    elif code:
+        st.caption('Showing your search. Type or scan a new barcode to switch back.')
     return hit
 
 
