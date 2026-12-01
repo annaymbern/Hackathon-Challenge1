@@ -217,7 +217,8 @@
   .demo button{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 11px;margin:6px 6px 0 0;font-size:12px;font-weight:600}
   .msg-box{padding:16px 22px 22px;font-size:14px;color:var(--muted)}
   .result{padding:22px}
-  .result .photo{aspect-ratio:4/3;cursor:default}
+  .result .photo{aspect-ratio:auto;height:210px;cursor:default}
+  @media(max-height:820px){.result .photo{height:160px}}
   .result h4{font-size:22px;font-weight:800;margin:6px 0 4px;line-height:1.2}
   .result .meta{color:var(--muted);font-size:13px;margin-bottom:14px}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -432,11 +433,13 @@ const GENERIC_PHOTO = [
   [/arroz/, 'photo-1586201375761-83865001e31c'], [/pollo/, 'photo-1604503468506-a8da13d82791'],
   [/agua/, 'photo-1548839140-29a749e1cf4d'], [/cafe/, 'photo-1447933601403-0c6688de566e'],
   [/detergente/, 'photo-1610557892470-55d9e80c0bce'], [/papel/, 'photo-1584556812952-905ffd0c611a'],
-  [/zumo|bebida/, 'photo-1600271886742-f049cd451bba'], [/pasta|espagueti|spaghetti|macarron/, 'photo-1551462147-37885acc3c41'],
+  [/chocolate/, 'LOCAL:fotos/generico_chocolate.png'], [/zumo|bebida/, 'photo-1600271886742-f049cd451bba'], [/pasta|espagueti|spaghetti|macarron/, 'photo-1551462147-37885acc3c41'],
 ];
 function genericPhoto(r) {
   const hit = GENERIC_PHOTO.find(([re]) => re.test(fold(r.n)));
-  return hit ? `https://images.unsplash.com/${hit[1]}?auto=format&fit=crop&w=1200&q=90` : '';
+  if (!hit) return '';
+  if (hit[1].startsWith('LOCAL:')) return hit[1].slice(6);
+  return `https://images.unsplash.com/${hit[1]}?auto=format&fit=crop&w=1200&q=90`;
 }
 function photo(r, cls) {
   const emoji = iconFor(r.a);
