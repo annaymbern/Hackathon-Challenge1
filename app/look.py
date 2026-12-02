@@ -230,6 +230,10 @@ p.sectnote {{ color: var(--muted); font-size: .9rem; margin: 0 0 1rem 0; max-wid
               color: #FFFFFF; box-shadow: 0 0 0 2px #FFFFFF; z-index: 1; }}
 .eco {{ display: inline-flex; align-items: center; gap: .3rem; font-size: .68rem; font-weight: 800;
        color: #FFFFFF; border-radius: 999px; padding: .18rem .55rem .18rem .45rem; }}
+/* An estimated grade: our model's guess, never dressed as the official one */
+.eco.est {{ background: #FFFFFF !important; border: 2px dashed currentColor;
+           padding: .08rem .5rem .08rem .4rem; }}
+.eco.est small {{ font-weight: 600; opacity: .85; }}
 
 /* Your list: real shelf prices, one pack each */
 .listing {{ background: var(--card); border: 1px solid var(--line); border-radius: 12px;
@@ -242,6 +246,11 @@ p.sectnote {{ color: var(--muted); font-size: .9rem; margin: 0 0 1rem 0; max-wid
 .listing .sum {{ display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0 .5rem 0;
                 font-weight: 800; border-top: 2px solid var(--ink); margin-top: .2rem; }}
 .listing .sum small {{ color: var(--muted); font-weight: 500; }}
+.listing .li .what {{ display: flex; flex-direction: column; gap: .15rem; }}
+.listing .li .swapline {{ font-size: .82rem; color: var(--save); font-weight: 700; }}
+.listing .li .swapline.none {{ color: var(--muted); font-weight: 500; }}
+.listing .li .p s {{ color: var(--muted); font-weight: 500; margin-right: .35rem; }}
+.listing .sum.save {{ border-top: 0; margin-top: 0; padding-top: .1rem; color: var(--save); }}
 
 /* Where the prices come from */
 .chains {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .7rem; }}
@@ -284,9 +293,21 @@ def icon_layer(emoji):
 
 
 def hi_res(url):
-    """The full-size Open Food Facts front photo. The 400 px one is for grids."""
+    """The full-size photo, for the big views. Open Food Facts: the full front
+    photo instead of the 400 px one. Mercadona: its image server resizes on
+    request, so ask for 1200 px instead of the 300 px thumbnail."""
     url = str(url or '')
-    return url.replace('.400.jpg', '.full.jpg') if '.400.jpg' in url else url
+    if '.400.jpg' in url:
+        return url.replace('.400.jpg', '.full.jpg')
+    if 'imgix.net' in url:
+        return url.replace('h=300&w=300', 'h=1200&w=1200')
+    return url
+
+
+def grid_res(url):
+    """The photo for a card in a grid: Mercadona's at 600 px, sharp on any screen."""
+    url = str(url or '')
+    return url.replace('h=300&w=300', 'h=600&w=600') if 'imgix.net' in url else url
 
 
 def euros(value):
@@ -314,11 +335,20 @@ def grade_badge(grade):
 ECO_ORDER = ['a-plus', 'a', 'b', 'c', 'd', 'e', 'f']
 
 
-def eco_chip(grade):
+def eco_chip(grade, confidence=None):
+    """Open Food Facts' Eco-Score, or, with a confidence, our model's estimate.
+
+    An estimate is drawn hollow and says "est." and how sure the model is, so it
+    can never be mistaken for the official grade.
+    """
     grade = str(grade or '').lower()
     if grade not in ECO:
         return ''
     label = 'A+' if grade == 'a-plus' else grade.upper()
+    if confidence is not None:
+        return (f'<span class="eco est" style="color:{ECO[grade]}" '
+                f'title="Estimated by our model, {confidence:.0%} sure. Not an official Eco-Score.">'
+                f'&#127807; Eco {label} <small>est. {confidence:.0%}</small></span>')
     return (f'<span class="eco" style="background:{ECO[grade]}" title="Eco-Score {label}">'
             f'&#127807; Eco {label}</span>')
 

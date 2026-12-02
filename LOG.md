@@ -3,6 +3,19 @@
 Patricia Cerdà, Helena Collart, Jana Biosca and Anna Ymbern
 This is our logbook. Every time we make an important decision, change direction or find a problem, we write it here: what we believed, what we found, what we decided and why. Newest entries go at the top.
 
+## 2 Dec 2026 (before the demo)
+### The app, reviewed as if it were someone else's
+
+- **What we found:** the first screen opened on a product whose six closest matches had no price. The list only added up shelf prices, which any shopping app does. Mercadona's photos were 300 px thumbnails. The Eco-Score estimates from last night were not in the app. And the store cards said Ahorramas was "not matched yet" while the first product's price came from Ahorramás, through Open Prices.
+- **Decided:**
+  - The app is called **SwapScan**. "The same thing, for less" stays as its line.
+  - Products with a price are shown by default. The toggle still shows the model on all 24,391.
+  - It opens on Climent decaf ground coffee: its closest match (96%) is Hacendado's, 36% less per kilo. A brand you know against an own brand is the case the app is for.
+  - **The Greener tab now uses the Eco-Score estimates** where Open Food Facts has none, only at 60% confidence or more (right 70% of the time on held-out products). They are drawn hollow and marked "est." with the confidence, so they never pass for the official grade. 1,467 products with a price gain one. The estimates file is `data/ecoscore_estimates.csv`, made by `src/ecoscore_model.py`; regenerating it moved the accuracy by 0.1 points, so `results/ecoscore.txt` stays as it was.
+  - **The list now shows the saving:** each product next to its closest cheaper match of 80% or more, and what the list would cost with those swaps for the same amounts (your pack's weight at the match's price per kilo). Below 80% it proposes nothing: a saving on a different product is no saving.
+  - Mercadona photos are asked for at 600 px in the grid and 1,200 px in the big views.
+  - The Ahorramas card now says their full price lists are not matched, and that a few of their prices come through Open Prices.
+
 ## 2 Dec 2026
 ### How much does it actually save?
 

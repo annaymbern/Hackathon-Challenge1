@@ -1,4 +1,4 @@
-# Same thing, for less
+# SwapScan: the same thing, for less
 
 **Anna Ymbern, Pati Cerda, Helena Collart, Jana Biosca. Team 3, PAIBS**
 
@@ -30,7 +30,9 @@ oliva`, `Hacendado`), and choose it from the list. Three tabs:
 
 - **Closest match**: what the model thinks is the same product, mistakes included.
 - **Cheaper**: the close matches that cost less per kilo, with the saving.
-- **Greener**: the close matches with an Eco-Score at least as good as yours.
+- **Greener**: the close matches with an Eco-Score at least as good as yours. Where Open
+  Food Facts has no grade, our second model's estimate is shown, marked "est." with its
+  confidence, only when it is at least 60% sure.
 
 The first version, yogurts only, still runs: `streamlit run app/yogurts.py`.
 
