@@ -3,6 +3,7 @@
 Patricia Cerdà, Helena Collart, Jana Biosca and Anna Ymbern
 This is our logbook. Every time we make an important decision, change direction or find a problem, we write it here: what we believed, what we found, what we decided and why. Newest entries go at the top.
 
+
 ## 2 Dec 2026 (before the demo)
 ### The app, reviewed as if it were someone else's
 
@@ -15,6 +16,24 @@ This is our logbook. Every time we make an important decision, change direction 
   - **The list now shows the saving:** each product next to its closest cheaper match of 80% or more, and what the list would cost with those swaps for the same amounts (your pack's weight at the match's price per kilo). Below 80% it proposes nothing: a saving on a different product is no saving.
   - Mercadona photos are asked for at 600 px in the grid and 1,200 px in the big views.
   - The Ahorramas card now says their full price lists are not matched, and that a few of their prices come through Open Prices.
+
+## 2 Dec 2026 (morning)
+### Two tries at the one-word weakness, and why both failed
+
+- **The weakness:** on the OpenCesta pairs our model scores an AUC of 0.59 and TF-IDF 0.77. It blurs the one word that changes the product: olive oil against olive pomace oil ("orujo"), integral rice against white.
+
+- **Try 1, rarity (`src/word_conflict.py`):** words that only one name has, weighed by how rare they are in 37,000 product names (brand words dropped by a rule), learned next to TF-IDF and our model with 5-fold cross-validation repeated 20 times.
+  - **Result:** AUC 0.771 (0.70 to 0.84) against TF-IDF 0.769. No gain. The rarity signal alone scores 0.48, worse than a coin toss.
+  - **Why:** real matches also differ by rare words, because each chain writes names its own way ("sal yodada **fina**" against "sal yodada"). Rarity cannot tell a word that changes the product from one that only describes it.
+  - **Said openly:** our first brand rule let Dia's sub-brands through ("Fidias", "Temptation"), giving 0.758. We fixed the rule once, generally, and stopped: trying variants on 347 pairs would be fitting the test.
+
+- **Try 2, learned word weights (`src/learned_words.py`):** 180,396 look-alike pairs from Open Food Facts, labelled "same" when they share their most specific category and "different" when their categories differ and neither is inside the other. Each word gets its own learned weight. Settings chosen on Open Food Facts only; OpenCesta never seen in training.
+  - **Result:** inside Open Food Facts it works (0.808 against TF-IDF 0.621, on products held out of training). On OpenCesta it fails: 0.585 against 0.769.
+  - **Why, and this is the finding:** the model learned that "orujo" points to *same*. Open Food Facts labels 19 of its 26 olive pomace oils (77%) as plain "olive oils". The labels do not hold the distinction, so no model trained on them can learn it.
+
+- **What this says about our main model:** we finetuned and benchmarked it on those same Open Food Facts categories. They blur "orujo" and "oliva", so the model learned to blur them, and our 68.2% rewards it. The weakness comes from the labels, not only from the model.
+- **Decided:** the app stays as it is (the average of TF-IDF and our model). The next step is better labels, not a bigger model: a few hundred hard pairs checked by people (olive against pomace, integral against white, Greek against plain), then a model that reads both names together (a cross-encoder) trained on them.
+  
 
 ## 2 Dec 2026
 ### How much does it actually save?
