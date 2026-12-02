@@ -1,7 +1,16 @@
-# Project Log – Group 1
+# Project Log – Team 3
 
 Patricia Cerdà, Helena Collart, Jana Biosca and Anna Ymbern
 This is our logbook. Every time we make an important decision, change direction or find a problem, we write it here: what we believed, what we found, what we decided and why. Newest entries go at the top.
+
+## 2 Dec 2026
+### How much does it actually save?
+
+- **What we believed:** we had many numbers about the model and none about what a shopper gets out of it.
+- **What we built:** `src/savings.py` runs the Cheaper tab, with its default filters, on all 3,672 products with a price per kilo or litre. Results in `results/savings.txt`.
+- **What we found:** for 66% of them, one of the six closest matches costs less, with a median saving of 27% per kilo. Keeping only matches of 80% or more leaves 22% of products, and the saving is still 25%. The saving does not depend on how loose the match is.
+- **What we checked by hand:** 15 random cases. About half were a real substitute; the rest were the same kind of product but not the same thing (goat's milk for cow's milk). The 80% cut-off was chosen after seeing examples, so we report it as a check, not as a result.
+- **Decided:** the README opens with the 27%, and says next to it what a match does and does not mean.
 
 ## 1 Dec 2026 (evening)
 ### A second model: estimating the Eco-Score that is missing

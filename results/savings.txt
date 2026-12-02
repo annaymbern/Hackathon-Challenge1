@@ -1,0 +1,32 @@
+Savings: the Cheaper tab on every product with a price per kilo or litre
+3,672 products; same aisle, not the same product in another size, closest cheaper match in the same unit
+
+top 40   3,239 of 3,672 products (88%) have a cheaper close match.  Saving per kilo or litre: median 26%, mean 30%, middle half 12%-44%.  Median match 70%.
+top 6    2,432 of 3,672 products (66%) have a cheaper close match.  Saving per kilo or litre: median 27%, mean 30%, middle half 13%-44%.  Median match 73%.
+80%+       808 of 3,672 products (22%) have a cheaper close match.  Saving per kilo or litre: median 25%, mean 29%, middle half 13%-42%.  Median match 88%.
+
+By aisle, top 6 (aisles with at least 30 priced products):
+                               products with a cheaper match median saving
+aisle                                                                     
+Agua y refrescos                    261                  77%           46%
+Aceite, especias y salsas           183                  45%           38%
+Bodega                              320                  92%           32%
+Arroz, legumbres y pasta            122                  29%           29%
+Congelados                          265                  63%           28%
+Postres y yogures                   173                  55%           28%
+Panadería y pastelería              326                  68%           28%
+Fruta y verdura                     159                  85%           28%
+Azúcar, caramelos y chocolate       210                  56%           28%
+Cereales y galletas                 141                  46%           27%
+Conservas, caldos y cremas          151                  41%           27%
+Cacao, café e infusiones             92                  60%           26%
+Marisco y pescado                    79                  86%           25%
+Aperitivos                          185                  72%           23%
+Huevos, leche y mantequilla         152                  47%           23%
+Charcutería y quesos                389                  63%           22%
+Zumos                                64                  55%           21%
+Carne                               250                  90%           20%
+Pizzas y platos preparados          113                  82%           17%
+Bebé                                 37                  84%           13%
+
+Prices are shelf prices of the day before, mostly Mercadona. A close match is close in name and ingredients, not a promise of the same taste or quality.

@@ -9,6 +9,11 @@ Facts in Spain, plus everything Mercadona sells.
 
 **Try it online:** https://huggingface.co/spaces/helenacollart/same-thing-for-less
 
+**In one number:** for two in three products with a price, one of the six
+closest matches costs less, typically **27% less per kilo** (median, 2,432 of
+3,672 products). Keeping only matches of 80% or more, it is still 25%.
+[How we measured it](#how-much-it-saves).
+
 ## Run the demo
 
 ```bash
@@ -97,6 +102,7 @@ python src/off_benchmark.py --methods all        # everything; downloads our mod
 python src/external_benchmark.py --methods all
 python src/finetune_off.py --positives 1 --plain-loop   # retrain: 30 min on a laptop
 python src/build_index.py                        # the vectors the app reads
+python src/savings.py                            # how much the app saves
 ```
 
 Or in Colab, with nothing installed:
@@ -107,6 +113,27 @@ The model is published as
 The yogurt-only results that came first (88.6% for our yogurt model, on 66
 yogurts) are in [results/benchmark_full.txt](results/benchmark_full.txt) and
 in [LOG.md](LOG.md), together with why they were easier than this.
+
+## How much it saves
+
+`src/savings.py` runs the Cheaper tab on every product with a price per kilo
+or litre, with the app's default filters: same aisle, not the same product in
+another size, the closest match that is cheaper in the same unit.
+
+| Where the cheaper match is | Products with one | Median saving per kilo | Middle half |
+|---|---|---|---|
+| In the 40 closest (what the Cheaper tab searches) | 3,239 of 3,672 (88%) | 26% | 12% - 44% |
+| In the 6 closest (on screen by default) | 2,432 (66%) | 27% | 13% - 44% |
+| In the 6 closest, match 80% or more | 808 (22%) | 25% | 13% - 42% |
+
+The saving barely moves as the match gets stricter, so it is not coming from
+bad matches. But a close match is not always a substitute: in 15 random cases
+from the second row, about half were something you would really buy instead
+(Coca-Cola Light for Zero, one bread stick for a pack of three), and the rest
+were the same kind of product but not the same thing (goat's milk for cow's,
+pumpkin seeds for sunflower). That is the one-word problem from the second
+table above. Per aisle, and every product with its match: `results/savings.txt`,
+`results/savings.csv`.
 
 ## What is honest about it
 
@@ -134,6 +161,7 @@ in [LOG.md](LOG.md), together with why they were easier than this.
 | `src/external_benchmark.py` | The benchmark on pairs judged by OpenCesta, not by us |
 | `src/finetune_off.py` | Finetunes the model on the 28 categories |
 | `src/build_index.py` | Embeds the app's catalogue once |
+| `src/savings.py` | How much the Cheaper tab saves, over every priced product |
 | `app/app.py`, `app/look.py` | The demo, and how it looks and why |
 | `deploy/build_space.py` | Publishes the app on Hugging Face Spaces |
 | `extras/` | Side studies the app does not use, see [extras/README.md](extras/README.md) |
