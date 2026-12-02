@@ -27,7 +27,7 @@ FILES = [
     'app/app.py', 'app/look.py',
     'src/build_index.py', 'src/off_benchmark.py', 'src/scoring.py',
     'src/similarity.py', 'src/textprep.py',
-    'data/products.parquet', 'data/app_index.npz',
+    'data/products.parquet', 'data/app_index.npz', 'data/ecoscore_estimates.csv',
     '.streamlit/config.toml',
 ]
 

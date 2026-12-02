@@ -8,6 +8,8 @@ how much you would save. It covers 28 supermarket categories of Open Food
 Facts in Spain, plus everything Mercadona sells.
 
 **Try it online:** https://huggingface.co/spaces/helenacollart/same-thing-for-less
+(the version from before 2 December: no barcode scanner, no list and no
+estimated Eco-Score yet. Run it locally, below, for the current one.)
 
 **In one number:** for two in three products with a price, one of the six
 closest matches costs less, typically **27% less per kilo** (median, 2,432 of
@@ -24,15 +26,30 @@ streamlit run app/app.py
 ```
 
 That is everything. The data and the product vectors are in the repository,
-so the app needs no model download, no API key and no account. It opens in
-your browser: pick an aisle, type a product (`yogur griego`, `aceite de
-oliva`, `Hacendado`), and choose it from the list. Three tabs:
+so the app needs no model download, no API key and no account. To only run
+the app, `pip install -r deploy/space/requirements.txt` is enough and much
+lighter: it leaves out PyTorch, which only training needs.
+
+It opens in your browser on one example, Climent decaf ground coffee, whose
+closest match is Hacendado's at 36% less per kilo. Two ways in:
+
+- **Search**: pick an aisle, type a product (`yogur griego`, `aceite de
+  oliva`, `Hacendado`), and choose it from the list.
+- **Scan a barcode**: with the camera, or type the number under the stripes
+  (try `8480000105707`). The barcode is read with zxing-cpp.
+
+Then three tabs:
 
 - **Closest match**: what the model thinks is the same product, mistakes included.
 - **Cheaper**: the close matches that cost less per kilo, with the saving.
 - **Greener**: the close matches with an Eco-Score at least as good as yours. Where Open
   Food Facts has no grade, our second model's estimate is shown, marked "est." with its
   confidence, only when it is at least 60% sure.
+
+And **your list**: add products, and see each one next to its closest cheaper
+match of 80% or more, and what the list would cost with those swaps for the
+same amounts. By default only products with a price are shown; the sidebar
+turns that off to see the model on all 24,391.
 
 The first version, yogurts only, still runs: `streamlit run app/yogurts.py`.
 
@@ -164,10 +181,13 @@ table above. Per aisle, and every product with its match: `results/savings.txt`,
 | `src/finetune_off.py` | Finetunes the model on the 28 categories |
 | `src/build_index.py` | Embeds the app's catalogue once |
 | `src/savings.py` | How much the Cheaper tab saves, over every priced product |
+| `src/ecoscore_model.py` | The second model: estimates the Eco-Score where Open Food Facts has none, writes `data/ecoscore_estimates.csv` |
+| `src/word_conflict.py`, `src/learned_words.py` | Two tries at the one-word weakness (olive oil against olive pomace oil), see LOG.md, 2 Dec |
 | `app/app.py`, `app/look.py` | The demo, and how it looks and why |
+| `web/swapscan.html`, `web/fotos/` | A static prototype of the shopper's view, made from the same data: open the HTML with a double click, with the photos folder next to it |
 | `deploy/build_space.py` | Publishes the app on Hugging Face Spaces |
 | `extras/` | Side studies the app does not use, see [extras/README.md](extras/README.md) |
-| `src/build_yogurt_dataset.py`, `src/evaluation.py`, `src/benchmark.py`, `src/finetune.py`, `src/similarity.py`, `app/yogurts.py` | The yogurt version |
+| `src/build_yogurt_dataset.py`, `src/evaluation.py`, `src/benchmark.py`, `src/finetune.py`, `src/similarity.py`, `app/yogurts.py`, `app/style.py` | The yogurt version |
 
 ## Tools, and what each one is for
 

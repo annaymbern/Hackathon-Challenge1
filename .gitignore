@@ -24,6 +24,7 @@ data/*.duckdb
 !data/products.report.json
 !data/off_split.csv
 !data/own_brands.csv
+!data/ecoscore_estimates.csv
 
 
 # Local editor and OS files
