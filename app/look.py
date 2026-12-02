@@ -1,7 +1,7 @@
 """How the supermarket page looks.
 
 The references are the things a Spanish shopper already reads without
-thinking:
+thinking, and the scanner apps that people already trust:
 
   The shelf label. Product on the left, and on the right a yellow tag with the
   price in big condensed figures and the price per kilo in small print under
@@ -16,8 +16,18 @@ thinking:
   strip reads the same as on the pack. The Eco-Score, Open Food Facts'
   environmental grade, uses the same scale with a leaf.
 
+  The scanner. A phone screen with a yellow reticle over the barcode, and the
+  result under it: the product, its grade, and the switch. This is the demo's
+  first picture, and it shows the real product, not a stock photo.
+
   Scanner apps like Yuka, which put the alternative's photo first: you
-  recognise a product by its pack before you read its name.
+  recognise a product by its pack before you read its name. Photos are the
+  full-size Open Food Facts front photos, uploaded by people who hold the
+  pack. When there is none, the aisle's icon shows instead.
+
+What it does not borrow: stock photos of generic products, supermarket logos
+(their trademarks are not ours to reuse), and prices the data does not have.
+Each store is a colour and a name, and the counts are the real ones.
 
 One typeface, Archivo, in two widths: condensed and heavy for prices and
 headlines, like the figures on a shelf tag, normal for everything else.
@@ -29,6 +39,10 @@ FONT = ('https://fonts.googleapis.com/css2?'
 NUTRI = {'a': '#038141', 'b': '#85BB2F', 'c': '#FECB02', 'd': '#EE8100', 'e': '#E63E11'}
 ECO = {'a-plus': '#1E8F4E', 'a': '#2E9E5B', 'b': '#60AC0E', 'c': '#EEAE0E',
        'd': '#FF6F1E', 'e': '#DF1F1F', 'f': '#B0161C'}
+
+# Brand colours only: a dot and a name, never a copy of a logo.
+STORE_COLOURS = {'Mercadona': '#00843D', 'Lidl': '#0050AA', 'Dia': '#E30613',
+                 'Carrefour': '#004E9F'}
 
 CSS = f"""
 <style>
@@ -72,14 +86,56 @@ h1.masthead em {{ font-style: normal; background: var(--tag); padding: 0 .12em;
                   box-decoration-break: clone; -webkit-box-decoration-break: clone; }}
 p.standfirst {{ color: var(--muted); font-size: 1.05rem; max-width: 58ch;
                line-height: 1.5; margin: 0 0 .5rem 0; }}
-p.facts {{ color: var(--muted); font-size: .8rem; margin: 0 0 1.6rem 0; }}
+p.facts {{ color: var(--muted); font-size: .8rem; margin: 0 0 1.2rem 0; line-height: 1.5; }}
 p.facts b {{ color: var(--ink); font-weight: 600; }}
+
+h2.sect {{ font-weight: 900; font-stretch: 78%; font-size: 1.75rem; letter-spacing: -.01em;
+           color: var(--ink); margin: 2.4rem 0 .2rem 0; }}
+p.sectnote {{ color: var(--muted); font-size: .9rem; margin: 0 0 1rem 0; max-width: 70ch; }}
+
+/* The scanner: a phone with a reticle over the barcode and the result under it */
+.phone {{ background: var(--ink); border-radius: 34px; padding: 11px; max-width: 290px;
+         margin: .6rem auto 0 auto; transform: rotate(-2.5deg);
+         box-shadow: 0 24px 48px rgba(19,32,26,.24); }}
+.screen {{ background: var(--card); border-radius: 25px; overflow: hidden; }}
+.cam-view {{ position: relative; }}
+.cam-view .shot {{ height: 210px; border-radius: 0; }}
+.reticle {{ position: absolute; inset: 17% 12%; pointer-events: none; }}
+.reticle i {{ position: absolute; width: 22px; height: 22px; border: 0 solid var(--tag); }}
+.reticle .tl {{ top: 0; left: 0; border-top-width: 4px; border-left-width: 4px; border-radius: 5px 0 0 0; }}
+.reticle .tr {{ top: 0; right: 0; border-top-width: 4px; border-right-width: 4px; border-radius: 0 5px 0 0; }}
+.reticle .bl {{ bottom: 0; left: 0; border-bottom-width: 4px; border-left-width: 4px; border-radius: 0 0 0 5px; }}
+.reticle .br {{ bottom: 0; right: 0; border-bottom-width: 4px; border-right-width: 4px; border-radius: 0 0 5px 0; }}
+.reticle .beam {{ position: absolute; left: 4%; right: 4%; top: 50%; width: auto; height: 2px;
+                 border: 0; background: var(--tag); box-shadow: 0 0 10px var(--tag); }}
+.scan-res {{ padding: .75rem .85rem 1rem .85rem; }}
+.scan-res .top {{ display: flex; gap: .6rem; align-items: center; }}
+.gbadge {{ width: 38px; height: 38px; flex: none; border-radius: 10px; display: grid; place-items: center;
+          color: #FFFFFF; font-weight: 900; font-stretch: 70%; font-size: 1.25rem; }}
+.scan-res .nm {{ font-weight: 800; font-size: .92rem; line-height: 1.2; }}
+.scan-res .sm {{ color: var(--muted); font-size: .72rem; margin-top: .1rem; }}
+.swap {{ margin-top: .7rem; border: 2px solid var(--save); background: var(--save-soft);
+        border-radius: 12px; padding: .55rem .65rem; }}
+.swap .lbl {{ font-size: .68rem; font-weight: 700; color: var(--save); }}
+.swap .nm {{ font-weight: 800; font-size: .86rem; line-height: 1.2; margin-top: .15rem; }}
+.swap .save {{ margin-top: .3rem; font-weight: 900; font-stretch: 70%; font-size: 1.05rem; color: var(--save); }}
+.swap.none {{ border-color: var(--line); background: #F4F5F2; }}
+.swap.none .lbl {{ color: var(--muted); }}
+.swap.none .save {{ color: var(--muted); font-size: .8rem; font-weight: 600; font-stretch: 100%; }}
+
+/* The three things the page does, in order */
+.steps {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem;
+         margin: 1.6rem 0 .2rem 0; }}
+.step {{ background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--tag);
+        border-radius: 12px; padding: .85rem 1rem; }}
+.step b {{ display: block; font-weight: 800; font-stretch: 85%; font-size: 1.02rem; }}
+.step span {{ color: var(--muted); font-size: .82rem; line-height: 1.4; }}
 
 /* Your product: a shelf label */
 .yours {{
   display: grid; grid-template-columns: 120px minmax(0, 1fr) 190px; gap: 1.4rem;
   align-items: center; background: var(--card); border: 1px solid var(--line);
-  border-radius: 14px; padding: 1.2rem 1.2rem 1.2rem 1.2rem; margin: .6rem 0 1.4rem 0;
+  border-radius: 14px; padding: 1.2rem; margin: .6rem 0 .6rem 0;
 }}
 .yours .shot {{ width: 120px; height: 120px; }}
 .yours .name {{ font-size: 1.45rem; font-weight: 800; font-stretch: 88%;
@@ -161,7 +217,6 @@ p.facts b {{ color: var(--ink); font-weight: 600; }}
 .card .price .kg {{ font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }}
 .card .price .nil {{ font-size: .85rem; color: var(--muted); }}
 .card .where {{ font-size: .7rem; color: var(--muted); text-align: right; }}
-.card .more {{ font-size: .75rem; color: var(--muted); }}
 
 /* Score strips */
 .scores {{ display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }}
@@ -176,6 +231,31 @@ p.facts b {{ color: var(--ink); font-weight: 600; }}
 .eco {{ display: inline-flex; align-items: center; gap: .3rem; font-size: .68rem; font-weight: 800;
        color: #FFFFFF; border-radius: 999px; padding: .18rem .55rem .18rem .45rem; }}
 
+/* Your list: real shelf prices, one pack each */
+.listing {{ background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+           padding: .2rem 1rem; }}
+.listing .li {{ display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0;
+               border-bottom: 1px dashed var(--line); font-size: .92rem; }}
+.listing .li:last-child {{ border-bottom: 0; }}
+.listing .li .p {{ font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+.listing .li .p.nil {{ color: var(--muted); font-weight: 600; }}
+.listing .sum {{ display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0 .5rem 0;
+                font-weight: 800; border-top: 2px solid var(--ink); margin-top: .2rem; }}
+.listing .sum small {{ color: var(--muted); font-weight: 500; }}
+
+/* Where the prices come from */
+.chains {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .7rem; }}
+.chain {{ background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+         padding: .85rem 1rem; display: flex; flex-direction: column; gap: .15rem; }}
+.chain .wm {{ display: flex; align-items: center; gap: .45rem; font-weight: 900;
+             font-stretch: 72%; font-size: 1.05rem; }}
+.chain .dot {{ width: 11px; height: 11px; border-radius: 50%; flex: none; }}
+.chain .n {{ font-size: 1.55rem; font-weight: 900; font-stretch: 70%;
+            font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: .3rem; }}
+.chain .t {{ font-size: .74rem; color: var(--muted); line-height: 1.35; }}
+.chain.pending {{ border-style: dashed; background: transparent; }}
+.chain.pending .n {{ font-size: .95rem; font-weight: 700; font-stretch: 100%; color: var(--muted); }}
+
 .note {{ color: var(--muted); font-size: .78rem; line-height: 1.55;
         border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 2.4rem; max-width: 80ch; }}
 
@@ -185,6 +265,8 @@ section[data-testid="stSidebar"] {{ background: var(--card); border-right: 1px s
   .yours {{ grid-template-columns: 84px minmax(0, 1fr); }}
   .yours .shot {{ width: 84px; height: 84px; }}
   .pricetag {{ grid-column: 1 / -1; }}
+  .steps {{ grid-template-columns: 1fr; }}
+  .chains {{ grid-template-columns: 1fr 1fr; }}
 }}
 @media (prefers-reduced-motion: reduce) {{
   * {{ animation: none !important; transition: none !important; }}
@@ -201,6 +283,12 @@ def icon_layer(emoji):
     return f'url("data:image/svg+xml;utf8,{quote(svg)}")'
 
 
+def hi_res(url):
+    """The full-size Open Food Facts front photo. The 400 px one is for grids."""
+    url = str(url or '')
+    return url.replace('.400.jpg', '.full.jpg') if '.400.jpg' in url else url
+
+
 def euros(value):
     """1.79 -> '1,79 €', the way a Spanish shelf label writes it."""
     return f'{value:,.2f} €'.replace(',', '~').replace('.', ',').replace('~', '.')
@@ -213,6 +301,14 @@ def nutri_strip(grade):
     cells = ''.join(f'<i class="{"on" if g == grade else ""}" style="background:{c}">'
                     f'{g.upper()}</i>' for g, c in NUTRI.items())
     return f'<span class="nutri" title="Nutri-Score {grade.upper()}"><span class="lab">NUTRI</span>{cells}</span>'
+
+
+def grade_badge(grade):
+    """The single letter a scanner shows, in the Nutri-Score colour."""
+    grade = str(grade or '').lower()
+    if grade in NUTRI:
+        return f'<span class="gbadge" style="background:{NUTRI[grade]}">{grade.upper()}</span>'
+    return '<span class="gbadge" style="background:#B9C0B9">&ndash;</span>'
 
 
 ECO_ORDER = ['a-plus', 'a', 'b', 'c', 'd', 'e', 'f']

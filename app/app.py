@@ -1,4 +1,4 @@
-"""The demo: pick any product, see what else is the same thing and what it costs.
+"""The demo: scan a barcode or search, see what else is the same thing and what it costs.
 
 Run it from the project root:
     streamlit run app/app.py
@@ -6,7 +6,13 @@ Run it from the project root:
 The yogurt-only version of this page is still in app/yogurts.py, and how the
 page looks, and why, is in app/look.py.
 
-Three tabs, which are also the three parts of the demo:
+Two ways in, one place to look:
+
+  Search          pick a product by name, in an aisle.
+  Scan a barcode  point the camera at the barcode, or type its number. The
+                  barcode is read from the photo with zxing-cpp.
+
+Then three tabs, which are also the three parts of the demo:
 
   Closest match   what the model thinks is the same thing, in order. This is
                   the AI on its own, including its mistakes.
@@ -15,16 +21,20 @@ Three tabs, which are also the three parts of the demo:
   Greener         the close matches with a better Eco-Score, Open Food Facts'
                   environmental grade, and what they cost.
 
+And a list: add the products you buy, and see what they cost at shelf price.
+
 What it refuses to fake, because its value is that someone would act on it
 standing in a shop:
 
   It never invents a price. Products without one say so, and a saving is
   only shown when both prices are per kilo (or both per litre) and both
-  passed the cross-check in supermarkets.py.
+  passed the cross-check in supermarkets.py. The store counts are read from
+  the data, not typed in.
   It never calls two products identical. It says how close they are.
   It says where every product and every price came from.
 """
 import html
+import io
 import sys
 import unicodedata
 from pathlib import Path
@@ -37,8 +47,8 @@ sys.path.insert(0, str(PROJECT_ROOT / 'src'))
 sys.path.insert(0, str(PROJECT_ROOT / 'app'))
 
 from build_index import INDEX, app_catalogue, fingerprint             # noqa: E402
-from look import (AISLE_ICONS, CSS, ECO_ORDER, eco_chip, euros, icon_layer,  # noqa: E402
-                  nutri_strip)
+from look import (AISLE_ICONS, CSS, ECO_ORDER, STORE_COLOURS,  # noqa: E402
+                  eco_chip, euros, grade_badge, hi_res, icon_layer, nutri_strip)
 from textprep import clean                                             # noqa: E402
 
 st.set_page_config(page_title='Same thing, for less', page_icon='🏷️', layout='wide')
@@ -122,13 +132,19 @@ def eco_rank(grade):
     return ECO_ORDER.index(grade) if grade in ECO_ORDER else None
 
 
-def photo(row):
-    """Opens the photo box; the caller closes it, after adding a sticker."""
+def shot(row, inner='', hi=False):
+    """A product photo box, with `inner` drawn on top of it.
+
+    The photo is the top layer and the aisle's icon sits under it, so a missing
+    photo shows the icon, never a broken-image box. `hi` asks for the full-size
+    photo, for the big views; grids use the 400 px one.
+    """
     layers = [icon_layer(AISLE_ICONS.get(row.get('aisle'), '🛒'))]
     url = row.get('photo_url')
     if has(url) and str(url).startswith('https://'):
-        layers.insert(0, f'url("{html.escape(str(url))}")')
-    return f'<div class="shot" style=\'background-image:{", ".join(layers)}\'>'
+        layers.insert(0, f'url("{html.escape(hi_res(url) if hi else str(url))}")')
+    return (f'<div class="shot" style=\'background-image:{", ".join(layers)}\'>'
+            f'{inner}</div>')
 
 
 def who(row):
@@ -152,7 +168,7 @@ def card(row, score, reference, sticker=''):
         price = '<div class="price"><div class="nil">no price yet</div></div>'
     return f"""
 <div class="card">
-  {photo(row)}{sticker}</div>
+  {shot(row, sticker)}
   <div class="body">
     <div class="match"><b>{percent}%</b> match <span class="bar"><i style="width:{percent}%"></i></span></div>
     <div class="name">{esc(row['product_name'], 90) or '(no name)'}{own}</div>
@@ -167,39 +183,98 @@ def money_sticker(cut, unit='kg'):
     return f'<div class="sticker">-{cut:.0%}<small>per {unit}</small></div>' if cut else ''
 
 
-def main():
-    products = get_catalogue()
-    priced = products['price_eur'].notna().to_numpy()
+def phone(row, alt, alt_saving, reference):
+    """The scanner in the hero: your product, and the switch if there is one."""
+    reticle = ('<div class="reticle"><i class="tl"></i><i class="tr"></i>'
+               '<i class="bl"></i><i class="br"></i><i class="beam"></i></div>')
+    if alt is None:
+        swap = ''
+    elif alt_saving:
+        gap, cut = alt_saving
+        swap = (f'<div class="swap"><div class="lbl">Switch to</div>'
+                f'<div class="nm">{esc(alt["product_name"], 44)}</div>'
+                f'<div class="save">{euros(gap)}/{reference[1]} less · {cut:.0%}</div></div>')
+    else:
+        swap = (f'<div class="swap none"><div class="lbl">Closest match</div>'
+                f'<div class="nm">{esc(alt["product_name"], 44)}</div>'
+                f'<div class="save">No cheaper price for it yet</div></div>')
+    return (f'<div class="phone"><div class="screen">'
+            f'<div class="cam-view">{shot(row, reticle, hi=True)}</div>'
+            f'<div class="scan-res"><div class="top">{grade_badge(row.get("nutriscore_grade"))}'
+            f'<div><div class="nm">{esc(row["product_name"], 44)}</div>'
+            f'<div class="sm">{esc(row.get("brands"), 30) or "unknown brand"}</div></div></div>'
+            f'{swap}</div></div></div>')
 
-    with st.sidebar:
-        st.markdown('**Filters**')
-        how_many = st.slider('Products to show', 2, 12, 6, step=2)
-        priced_only = st.toggle('Only products with a price', value=False,
-                                help='About 3,800 products have one, mostly from '
-                                     'Mercadona, priced yesterday.')
-        same_aisle = st.toggle('Only from the same aisle', value=True)
-        own_only = st.toggle('Only own brands', value=False)
-        st.markdown(
-            '<div class="note">Products, ingredients, Nutri-Score and Eco-Score: Open Food '
-            'Facts (ODbL). Prices: Mercadona via OpenCesta (ODbL) and Open Prices. The match '
-            'figure is half our finetuned model, half TF-IDF on pieces of words.</div>',
-            unsafe_allow_html=True)
 
-    st.markdown(f"""
-<div class="brandrow"><div class="brandmark">€</div>
-  <div class="brandname">Same thing, for less <span>· PAIBS Team 3</span></div></div>
-<h1 class="masthead">The same thing,<br><em>for less.</em></h1>
-<p class="standfirst">Find what you usually buy. We read the name and the ingredient list, in any
-language, find what is really the same product, and show what it costs per kilo.</p>
-<p class="facts"><b>{len(products):,}</b> products sold in Spain ·
-<b>{int(priced.sum()):,}</b> with a price from yesterday · from Open Food Facts and Mercadona</p>
-""", unsafe_allow_html=True)
+# ---------------------------------------------------------------- the scanner
 
+def read_barcode(photo):
+    """The first barcode in a camera photo, as text, or None."""
+    import zxingcpp
+    from PIL import Image
+    image = Image.open(io.BytesIO(photo.getvalue())).convert('RGB')
+    found = zxingcpp.read_barcodes(image)
+    return found[0].text if found else None
+
+
+def find_barcode(products, code):
+    """The catalogue row with this barcode, or None. EAN-8, UPC-A and EAN-13 all
+    become 13 digits, so a UPC typed with its leading zero still matches."""
+    digits = ''.join(c for c in str(code) if c.isdigit())
+    if not digits:
+        return None
+    column = products['barcode'].astype(str).str.zfill(13)
+    hits = products.index[column == digits.zfill(13)]
+    return int(hits[0]) if len(hits) else None
+
+
+def drop_scan():
+    """Searching again puts the page back in search: the last thing touched wins."""
+    st.session_state.pop('scan_pick', None)
+
+
+def scan_panel(products):
+    """The camera, or a typed number. Returns the product's row index, or None."""
+    st.caption('Point the camera at the barcode, flat and in good light. Or type the number '
+               'under the stripes.')
+    photo = st.camera_input('Camera', label_visibility='collapsed', key='camera')
+    typed = st.text_input('Or type the barcode', placeholder='for example 8076802085738',
+                          key='typed_code')
+    code = typed.strip()
+    if not code and photo is not None:
+        try:
+            code = read_barcode(photo) or ''
+        except Exception:  # a corrupt or empty photo should not break the page
+            code = ''
+        if not code:
+            st.caption('No barcode found in that photo. Try closer, or type the number.')
+    # A new code is looked up once; the same code on later reruns keeps its result.
+
+    if code != st.session_state.get('seen_code', ''):
+        st.session_state['seen_code'] = code
+        st.session_state['scan_pick'] = find_barcode(products, code) if code else None
+        st.session_state['scan_missing'] = bool(code) and st.session_state['scan_pick'] is None
+    hit = st.session_state.get('scan_pick')
+    if code and st.session_state.get('scan_missing'):
+        digits = ''.join(c for c in code if c.isdigit())
+        st.warning(f'Barcode {digits} is not in our catalogue yet.')
+        st.markdown(f'Look it up on [Open Food Facts](https://world.openfoodfacts.org/product/{digits}).')
+    elif hit is not None:
+        st.success(f'Found {esc(products.loc[hit, "product_name"], 60)}. Search above to go back to search.')
+    elif code:
+        st.caption('Showing your search. Type or scan a new barcode to switch back.')
+    return hit
+
+
+# --------------------------------------------------------------- the search
+
+def pick_by_search(products):
+    """The aisle, the words and the product. Returns the row index, or None."""
     aisles = ['All aisles'] + sorted(products['aisle'].dropna().unique())
     left, right = st.columns([1, 2])
-    aisle = left.selectbox('Aisle', aisles, index=aisles.index('Postres y yogures')
-                           if 'Postres y yogures' in aisles else 0)
-    search = right.text_input('Search', value='yogur griego',
+    aisle = left.selectbox('Aisle', aisles, on_change=drop_scan,
+                           index=aisles.index('Postres y yogures') if 'Postres y yogures' in aisles else 0)
+    search = right.text_input('Search', value='yogur griego', on_change=drop_scan,
                               placeholder='yogur griego, aceite de oliva, Hacendado...')
 
     pool = products if aisle == 'All aisles' else products[products['aisle'] == aisle]
@@ -212,7 +287,7 @@ language, find what is really the same product, and show what it costs per kilo.
     pool = pool.sort_values(['_p', '_b', 'product_name']).head(400)
     if pool.empty:
         st.info('Nothing matches that. Try fewer words, or "All aisles".')
-        return
+        return None
 
     def label(i):
         row = products.loc[i]
@@ -220,7 +295,128 @@ language, find what is really the same product, and show what it costs per kilo.
         brand = row['brands'] if has(row['brands']) else 'unknown brand'
         return f"{row['product_name']} · {brand}{price}"
 
-    choice = st.selectbox(f'Your product ({len(pool):,} found)', pool.index, format_func=label)
+    return st.selectbox(f'Your product ({len(pool):,} found)', pool.index, format_func=label,
+                        on_change=drop_scan)
+
+
+def headline(products):
+    priced = products['price_eur'].notna()
+    mercadona = int((priced & (products['price_store'] == 'Mercadona')).sum())
+    st.markdown(f"""
+<div class="brandrow"><div class="brandmark">€</div>
+  <div class="brandname">Same thing, for less <span>· PAIBS Team 3</span></div></div>
+<h1 class="masthead">Don't buy blind.<br><em>Scan it.</em></h1>
+<p class="standfirst">Scan a barcode or search for what you usually buy. We find the product that is
+really the same, in any language, and show what it costs per kilo next to its closest cheaper match.</p>
+<p class="facts"><b>{len(products):,}</b> products we can compare, with an ingredient list or a price · <b>{int(priced.sum()):,}</b> with a price,
+<b>{mercadona:,}</b> of them at Mercadona, from the day before · Open Food Facts, OpenCesta and Open Prices</p>
+""", unsafe_allow_html=True)
+
+
+def steps():
+    st.markdown("""
+<div class="steps">
+  <div class="step"><b>Scan or search</b><span>A barcode, a name or an aisle.</span></div>
+  <div class="step"><b>See what is the same</b><span>The closest products, in order, with a match figure.</span></div>
+  <div class="step"><b>Switch when it is cheaper</b><span>Only when both prices per kilo are checked.</span></div>
+</div>""", unsafe_allow_html=True)
+
+
+def add_to_list(index):
+    if 'list' not in st.session_state:
+        st.session_state['list'] = []
+    if index not in st.session_state['list']:
+        st.session_state['list'].append(index)
+
+
+def clear_list():
+    st.session_state['list'] = []
+
+
+def render_list(products):
+    items = st.session_state.get('list', [])
+    if not items:
+        return
+    rows, total, known = [], 0.0, 0
+    for i in items:
+        row = products.loc[i]
+        if has(row['price_eur']):
+            price = float(row['price_eur'])
+            total += price
+            known += 1
+            cell = f'<span class="p">{euros(price)}</span>'
+        else:
+            cell = '<span class="p nil">no price yet</span>'
+        brand = esc(row.get('brands'), 24)
+        rows.append(f'<div class="li"><span>{esc(row["product_name"], 60)}'
+                    f'{" <small>" + brand + "</small>" if brand else ""}</span>{cell}</div>')
+    summary = (f'<div class="sum"><span>Known prices <small>({known} of {len(items)} items)</small>'
+               f'</span><span>{euros(total)}</span></div>')
+    st.markdown('<h2 class="sect">Your list</h2>'
+                '<p class="sectnote">Shelf prices, one pack each. Products without a price are not added up.</p>'
+                f'<div class="listing">{"".join(rows)}{summary}</div>', unsafe_allow_html=True)
+    st.button('Clear list', on_click=clear_list)
+
+
+def render_chains(products):
+    priced = products[products['price_eur'].notna()]
+    counts = priced['price_store'].value_counts()
+    mercadona = int(counts.get('Mercadona', 0))
+    cards = [f'<div class="chain"><div class="wm"><span class="dot" '
+             f'style="background:{STORE_COLOURS["Mercadona"]}"></span>Mercadona</div>'
+             f'<div class="n">{mercadona:,}</div>'
+             f'<div class="t">Prices from OpenCesta, the day before. Matched by barcode.</div></div>']
+    for store, n in [(s, int(c)) for s, c in counts.items() if s != 'Mercadona'][:4]:
+        colour = STORE_COLOURS.get(store, '#65706A')
+        cards.append(f'<div class="chain"><div class="wm"><span class="dot" style="background:{colour}">'
+                     f'</span>{esc(store, 22)}</div><div class="n">{n:,}</div>'
+                     f'<div class="t">Open Prices: shoppers report them, with the date and the store.</div></div>')
+    cards.append('<div class="chain pending"><div class="wm">Dia, Alimerka, Ahorramas</div>'
+                 '<div class="n">Not matched yet</div>'
+                 '<div class="t">They publish prices but no barcodes. We will match them by name, '
+                 'with a stated confidence, or not at all.</div></div>')
+    st.markdown('<h2 class="sect">Where the prices come from</h2>'
+                '<p class="sectnote">Only what we have checked. Each store is counted from the data '
+                'above, not typed in.</p>'
+                f'<div class="chains">{"".join(cards)}</div>', unsafe_allow_html=True)
+
+
+# --------------------------------------------------------------------- page
+
+def main():
+    products = get_catalogue()
+    priced = products['price_eur'].notna().to_numpy()
+
+    with st.sidebar:
+        st.markdown('**Filters**')
+        how_many = st.slider('Products to show', 2, 12, 6, step=2)
+        priced_only = st.toggle('Only products with a price', value=False,
+                                help='About 3,800 products have one, mostly from Mercadona, '
+                                     'from the day before.')
+        same_aisle = st.toggle('Only from the same aisle', value=True)
+        own_only = st.toggle('Only own brands', value=False)
+        st.markdown(
+            '<div class="note">Products, ingredients, Nutri-Score and Eco-Score: Open Food '
+            'Facts (ODbL). Prices: Mercadona via OpenCesta (ODbL) and Open Prices. The match '
+            'figure is half our finetuned model, half TF-IDF on pieces of words.</div>',
+            unsafe_allow_html=True)
+
+    hero_left, hero_right = st.columns([1.3, 1], gap='large')
+    with hero_left:
+        headline(products)
+        search_tab, scan_tab = st.tabs(['Search', 'Scan a barcode'])
+        with search_tab:
+            choice = pick_by_search(products)
+        with scan_tab:
+            scanned = scan_panel(products)
+    phone_slot = hero_right.empty()   # filled once the product is known
+
+    if scanned is not None:
+        choice = scanned
+    if choice is None:
+        return
+
+    steps()
     query = products.loc[choice]
     reference = per_unit(query)
 
@@ -239,8 +435,9 @@ language, find what is really the same product, and show what it costs per kilo.
         tag = '<div class="pricetag none"><div class="big">No price yet</div></div>'
 
     st.markdown(f"""
+<h2 class="sect">Your product</h2>
 <div class="yours">
-  {photo(query)}</div>
+  {shot(query, hi=True)}
   <div>
     <div class="name">{esc(query['product_name'])}</div>
     <div class="meta">{who(query)} · {esc(query.get('aisle'))}</div>
@@ -249,9 +446,11 @@ language, find what is really the same product, and show what it costs per kilo.
   </div>
   {tag}
 </div>""", unsafe_allow_html=True)
+    st.button('Add to my list', on_click=add_to_list, args=(choice,))
 
     vectors = get_vectors(tuple(products['text']))
     if isinstance(vectors, Exception):
+        phone_slot.markdown(phone(query, None, None, reference), unsafe_allow_html=True)
         st.error('No suggestions: the product index did not load.')
         st.caption(str(vectors))
         return
@@ -278,6 +477,19 @@ language, find what is really the same product, and show what it costs per kilo.
     ranked = [i for i in np.argsort(-np.where(mask, scores, -np.inf))[:POOL]
               if mask[i]]
 
+    # The cheaper close matches, closest first. Both the scanner and the
+    # Cheaper tab read this list.
+    cheap = [(i, saving(products.loc[i], reference)) for i in ranked]
+    cheap = [(i, s) for i, s in cheap if s]
+    if cheap:
+        alt, alt_cut = cheap[0]
+    elif ranked:
+        alt, alt_cut = ranked[0], None
+    else:
+        alt, alt_cut = None, None
+    phone_slot.markdown(phone(query, products.loc[alt] if alt is not None else None, alt_cut, reference),
+                        unsafe_allow_html=True)
+
     closest, cheaper, greener = st.tabs(['Closest match', 'Cheaper', 'Greener'])
 
     with closest:
@@ -292,8 +504,7 @@ language, find what is really the same product, and show what it costs per kilo.
             + '</div>', unsafe_allow_html=True)
 
     with cheaper:
-        options = [(i, saving(products.loc[i], reference)) for i in ranked]
-        options = [(i, s) for i, s in options if s]
+        options = cheap
         if reference[0] is None:
             st.markdown('<div class="verdict neutral">This product has no price per kilo, so '
                         'there is nothing to compare against. Pick one with a price, or look at '
@@ -354,6 +565,9 @@ language, find what is really the same product, and show what it costs per kilo.
             st.markdown('<div class="grid">' + ''.join(
                 card(products.loc[i], float(scores[i]), reference, eco_sticker(i))
                 for i in options[:how_many]) + '</div>', unsafe_allow_html=True)
+
+    render_list(products)
+    render_chains(products)
 
     st.markdown(
         '<div class="note">The match figure compares names and ingredient lists, not taste: a high '

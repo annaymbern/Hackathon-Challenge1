@@ -31,6 +31,16 @@ This is our logbook. Every time we make an important decision, change direction 
 - **Same lesson as the search:** our vectors alone lose to TF-IDF, and adding them gains only 0.4 points, which is within the noise.
 - **Still open:** the estimates are not in the app yet. If we add them, they must say "estimated" and show the confidence, because an invented grade is as bad as an invented price. Only confident estimates (1,462 priced products) would be shown.
 
+## 1 Dec 2026
+### The scanner, reviewed before it goes to main
+
+- **What we added:** a second way in. Next to search, you can scan a barcode with the camera or type its number (read with zxing-cpp). Also a shopping list that adds up only the shelf prices we have, and a section that counts prices per store from the data.
+- **The review:** Anna went through the branch before merging, as we agreed in our workflow. Searching, typing a Mercadona barcode, an unknown barcode and the list all worked.
+- **What we found:** one bug. After scanning a product and going back to search, the scanner tab said "Barcode … is not in our catalogue yet", for a product it had just found. In a demo, that looks like the app contradicting itself.
+- **Decided:** the warning now appears only when a barcode really is missing. Going back to search says "Showing your search" instead.
+- **Checked on the store cards:** Dia, Alimerka and Ahorramas really have no barcodes in our data, so "not matched yet" is true, not a placeholder.
+- **Still open:** barcode reading was tested on generated images, where it works until the code fills less than about a fifth of the photo. It still needs a test with a real phone and a real pack before we merge.
+
 ## 30 Nov 2026 (night)
 ### How we get the data, then and now
 
