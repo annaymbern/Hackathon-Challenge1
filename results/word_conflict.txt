@@ -1,0 +1,26 @@
+Word-conflict re-ranker on the OpenCesta pairs (347; 63 "different")
+Learned rows: 5-fold cross-validation, repeated 20 times; each pair is scored by a model that did not see it.
+
+                              Method   AUC 95% interval  Equivalent vs different Spread over repeats
+                TF-IDF (best so far) 0.769 0.70 to 0.84                    0.841                    
+                           Our model 0.588 0.51 to 0.66                    0.644                    
+  Average of the two (the app today) 0.731 0.66 to 0.80                    0.810                    
+Rare word only one has (no learning) 0.476 0.39 to 0.56                    0.551                    
+             Learned: TF-IDF + model 0.760 0.69 to 0.83                    0.832        0.75 to 0.76
+ Learned: TF-IDF + model + rare word 0.771 0.70 to 0.84                    0.830        0.76 to 0.77
+
+Share of the "different" pairs that land in the bottom 20% of scores:
+  the app today 44%, TF-IDF 51%, re-ranker 52%
+
+Weights the re-ranker learns (on standardised features, all 347 pairs):
+  TF-IDF                               +0.94
+  our model                            +0.10
+  rarest word only one has             +0.59
+  share of rare meaning only one has   -0.47
+
+"Different" pairs the re-ranker pushes down the most (percentile before -> after):
+  Yogur griego con fresa Hacendado              | Yogur griego con nueces Dia Fidias 4 x 125 g  | 54% -> 31%  words: nueces fresa
+  Yogur griego con mango Hacendado              | Yogur griego natural ligero Dia Fidias 4 x 12 | 40% -> 18%  words: ligero mango natural
+  Tortitas de maíz con chocolate Hacendado      | Tortitas de maíz Dia Naturmundo 130 g         | 80% -> 59%  words: chocolate
+  Patatas fritas sabor chili y lima Hacendado   | Patatas fritas artesanas sabor mejillón Dia S | 28% -> 8%  words: mejillon chili artesanas lima
+  Bebida de avena con chocolate sin azúcares añ | Bebida de avena 0% azúcares Dia Vegedia 1 L   | 63% -> 44%  words: anadidos chocolate
