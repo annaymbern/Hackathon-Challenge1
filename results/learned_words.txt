@@ -1,0 +1,18 @@
+Learned word weights: trained on Open Food Facts pairs, tested on OpenCesta
+Open Food Facts: 34,875 products, 180,396 look-alike pairs (56% same category), 6,037 words with their own weight.
+Held-out Open Food Facts pairs (split by product): learned 0.808, TF-IDF 0.621  (C=1.0, chosen here)
+
+OpenCesta, 347 pairs never seen in training:
+                                   Method   AUC 95% interval  Equivalent vs different
+ TF-IDF (best so far, from the benchmark) 0.769 0.70 to 0.84                    0.841
+                TF-IDF, this script's own 0.752 0.68 to 0.82                    0.797
+Average of TF-IDF and our model (the app) 0.731 0.66 to 0.80                    0.810
+          Learned word weights (headline) 0.585 0.50 to 0.67                    0.576
+Pairs with at least one learned word: 92%
+
+Words that most make two products different when only one has them:
+  fritada, tapenada, crostonets, almendritas, sanl, espleta, rad, dijon, yarroz, naturarte, toreras, siurana, kernal, fettine, marineiras
+Words that matter least (or point to "same"):
+  kepchup, natilla, artoz, basmatic, aikas, hpp, rallados, espaghetti, humus, rubi
+Weight of some words (negative = makes them different):
+  orujo +0.43, integral -0.34, griego -1.16, desnatado +0.22, light +0.21, extrafino +0.19, fina -0.08, sabor -0.01, natural +0.04
